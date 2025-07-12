@@ -1,0 +1,33 @@
+
+
+1. Nav bar
+2. Create course details page
+3. Create Universities page
+4. Create dummy hero section
+5. Contact form
+6. Journey with Ace
+7. Sitemap
+8. Universities mini section
+9. Exam login page
+10. Hero section animation
+11. Left section with menu - Exam
+12. Option to see available exams
+13. exam page
+14. Admin panel to manager users?
+15. Assign users to courses
+
+
+100
+CAT
+GATE
+NET
+RRB
+SSC
+TNPSC
+UPSC(not now)
+Pondicherry govt exams [ VAO DT now , UDC LDC later ]
+Banking
+
+
+Mock 50
+
