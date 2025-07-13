@@ -6,6 +6,9 @@
     Button name change
     Click should go to each section
 2. Create course details page
+    done
+    add sitemap later
+    modify nav bar color later
 3. Create Universities page
 4. Create dummy hero section
 5. Contact form

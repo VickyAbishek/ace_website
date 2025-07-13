@@ -2,42 +2,36 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 
-export interface NavLink { label: string; href: string }
+const NAV_LINKS = [
+  { label: 'Consultancy', href: '/consultancy' },
+  { label: 'Training', href: '/courses' },
+  { label: 'Contact Us', href: '/contact' },
+]
 
-export interface NavBarProps {
-  logoSrc?: string
-  logoAlt?: string
-  title?: string
-  navLinks?: NavLink[]
-  ctaText?: string
-  ctaHref?: string
-}
+const LOGO_SRC = '/logo.png'
+const LOGO_ALT = 'Logo'
+const TITLE = 'Ace Group of Institutions'
+const CTA_TEXT = 'Contact Us'
+const CTA_HREF = '/contact'
 
-const NavBar: React.FC<NavBarProps> = ({
-  logoSrc = '/logo.png',
-  logoAlt = 'Logo',
-  title = 'Company',
-  navLinks = [],
-  ctaText = 'Contact Us',
-  ctaHref = '#',
-}) => (
-  <nav className="w-full flex items-center justify-between px-8 py-4 bg-white shadow-md fixed top-0 left-0 z-50">
+const NavBar: React.FC = () => (
+  <nav className="w-full flex items-center justify-between px-8 py-4 bg-red-200 shadow-md fixed top-0 left-0 z-50">
     <Link href="/" className="flex items-center gap-2">
       <div className="relative w-8 h-8 overflow-visible">
         <Image
-          src={logoSrc}
-          alt={logoAlt}
+          src={LOGO_SRC}
+          alt={LOGO_ALT}
           fill
           className="dark:invert transform scale-150"
           style={{ objectFit: 'contain' }}
         />
       </div>
       <span className="text-lg font-semibold">
-        {title}
+        {TITLE}
       </span>
     </Link>
     <ul className="flex items-center gap-8">
-      {navLinks.map(link => (
+      {NAV_LINKS.map(link => (
         <li key={link.href}>
           <Link
             href={link.href}
@@ -49,10 +43,10 @@ const NavBar: React.FC<NavBarProps> = ({
       ))}
     </ul>
     <Link
-      href={ctaHref}
+      href={CTA_HREF}
       className="bg-red-600 text-white px-4 py-2 rounded-[10px] hover:bg-red-700 transition"
     >
-      {ctaText}
+      {CTA_TEXT}
     </Link>
   </nav>
 )
