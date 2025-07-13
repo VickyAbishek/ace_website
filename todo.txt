@@ -14,6 +14,7 @@
 8. Universities mini section
 9. Exam login page
 10. Hero section animation
+    almost done and okay with current changes
 11. Left section with menu - Exam
 12. Option to see available exams
 13. exam page

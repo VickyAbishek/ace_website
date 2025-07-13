@@ -6,15 +6,18 @@ export default function Map() {
   // longitude state for full 360° rotation
   const [long, setLong] = useState(20)
 
-  useEffect(() => {
-    let frame: number
-    const animate = () => {
-      setLong(prev => (prev + 0.2) % 360)
-      frame = requestAnimationFrame(animate)
-    }
-    frame = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(frame)
-  }, [])
+  // The useEffect isn't useless, but serves a different purpose than your current rotation.
+  // It would rotate the MAP PROJECTION itself (countries moving across the globe)
+  // Currently your rotation is just rotating the entire container with CSS.
+//   useEffect(() => {
+//     let frame: number
+//     const animate = () => {
+//       setLong(prev => (prev + 0.2) % 360)
+//       frame = requestAnimationFrame(animate)
+//     }
+//     frame = requestAnimationFrame(animate)
+//     return () => cancelAnimationFrame(frame)
+//   }, [])
 
   return (
     <ComposableMap

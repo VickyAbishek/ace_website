@@ -1,5 +1,5 @@
 'use client'
-import React, { Suspense } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import Image from 'next/image';
 import dynamic from 'next/dynamic'
 
@@ -7,10 +7,27 @@ import dynamic from 'next/dynamic'
 const Map = dynamic(() => import('./Map'), { ssr: false })
 
 const HeroSection = () => {
+  // cycle through top 10 study destinations
+    const countries = [
+      'USA','UK','Canada','Australia',
+      'Germany','France','Japan','Singapore',
+      'Netherlands','Sweden'
+    ]
+    const [idx, setIdx] = useState(0)
+    useEffect(() => {
+      const id = setInterval(
+        () => setIdx(i => (i + 1) % countries.length),
+        1000
+      )
+      return () => clearInterval(id)
+    }, [])
   return (
-    <section className="w-screen h-screen bg-gradient-to-br from-red-100 via-red-50 to-white flex pt-20 px-24 pb-24">
+    //  - dont remove this comment
+    <section className="min-w-screen min-h-screen bg-gradient-to-br from-red-100 via-red-50 to-white flex flex-col lg:flex-row pt-32 sm:pt-28 md:pt-24 lg:pt-20 px-4 sm:px-8 lg:px-24 pb-8 lg:pb-24">
+        {/* <HatPaths /> */}
+    
       {/* Left Section: Text Content */}
-      <div className="w-1/2 h-full flex flex-col justify-center pr-8 pl-32">
+      <div className="w-full lg:w-1/2 h-auto flex flex-col justify-center pr-0 lg:pr-8 pl-0 lg:pl-32">
         <div className="text-left">
           <div className="inline-block bg-white shadow-md rounded-full px-4 py-1 text-sm font-semibold text-red-500">
             #1 Overseas Education Consultancy
@@ -30,8 +47,10 @@ const HeroSection = () => {
           <div className="mt-8 flex gap-4">
             <button className="bg-red-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-red-700 transition">
               Book Free Consultation
-            </button>    
-
+            </button>
+            <button className="bg-white text-red-600 px-6 py-3 rounded-md font-semibold border border-red-600 hover:bg-red-50 transition">
+              Learn More
+            </button>
           </div>
 
           <HeroStats />
@@ -54,20 +73,42 @@ const HeroSection = () => {
        {/* <div className="w-1/2 h-full flex items-center justify-center  border-gray-400"> */}
        {/* <Map />
       </div> */}
-      <div className="lg:w-1/2 mt-16 lg:mt-0 relative flex justify-center pt-20">
-            <div className="w-[32rem] h-[32rem] rounded-full bg-gray-100 p-6 shadow-2xl globe overflow-hidden">
-              <Suspense
-                fallback={
-                  <div className="w-full h-full bg-gray-200 rounded-full animate-pulse" />
-                }
-              >
-                <Map />
-              </Suspense>
-            </div>
-          </div>
+      <div className="w-full lg:w-1/2 flex justify-center pt-8 lg:pt-20 relative">
+        <div className="w-[16rem] h-[16rem] sm:w-[20rem] sm:h-[20rem] md:w-[24rem] md:h-[24rem] lg:w-[32rem] lg:h-[32rem] rounded-full bg-gray-100 p-3 sm:p-6 shadow-2xl globe overflow-hidden">
+          <Suspense
+            fallback={ <div className="w-full h-full bg-gray-200 rounded-full animate-pulse" /> } >
+          <Map />
+          </Suspense>
+        </div>
+        {/* overlay cards */}
+        <HeroOverlayCards countries={countries} idx={idx} />
+      </div>
+          
     </section>
   );
 };
+
+// --- Overlay Cards Component ---
+function HeroOverlayCards({ countries, idx }: { countries: string[]; idx: number }) {
+  return (
+    <>
+      <div className="absolute top-10 left-20 bg-gradient-to-br from-red-100 to-red-200 px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition-transform float1">
+        <p className="text-base font-semibold text-red-900">
+          Study in {countries[idx]}
+        </p>
+        <p className="text-sm text-gray-800">500+ Universities</p>
+      </div>
+      <div className="absolute top-64 right-8 bg-gradient-to-br from-red-100 to-red-200 px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition-transform float2">
+        <p className="text-base font-semibold text-red-900">Scholarships</p>
+        <p className="text-sm text-gray-800">$10M+ Awarded</p>
+      </div>
+      <div className="absolute bottom-10 right-24 bg-gradient-to-br from-red-100 to-red-200 px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition-transform float3">
+        <p className="text-base font-semibold text-red-900">Visa Support</p>
+        <p className="text-sm text-gray-800">99% Approval Rate</p>
+      </div>
+    </>
+  );
+}
 
 // --- Stats Component ---
 function HeroStats() {
