@@ -348,7 +348,7 @@ export default function CoursesGrid() {
       <NavBar />
       <ScrollDownButton />
       {/* Hero/Intro Section */}
-      <section className="w-full bg-gradient-to-br from-blue-800 via-red-400 to-gray-300 py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mt-16">
+      <section className="w-full bg-gradient-to-br from-blue-400 via-red-300 to-gray-400 py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mt-16">
         <div className="w-full max-w-3xl" style={{ maxWidth: '60%' }}>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-center mb-4">
             Ace Your Exams with Expert <span className="text-blue-900">Offline Coaching</span>

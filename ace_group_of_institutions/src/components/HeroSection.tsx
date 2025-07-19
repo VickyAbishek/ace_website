@@ -23,7 +23,7 @@ const HeroSection = () => {
     }, [])
   return (
     //  - dont remove this comment
-    <section className="min-w-screen min-h-screen bg-gradient-to-br from-red-100 via-red-50 to-white flex flex-col lg:flex-row pt-32 sm:pt-28 md:pt-24 lg:pt-20 px-4 sm:px-8 lg:px-24 pb-8 lg:pb-24">
+    <section className="min-w min-h bg-gradient-to-br from-red-100 via-red-50 to-white flex flex-col lg:flex-row pt-32 sm:pt-28 md:pt-24 lg:pt-20 px-4 sm:px-8 lg:px-24 pb-8 lg:pb-24">
         {/* <HatPaths /> */}
     
       {/* Left Section: Text Content */}
