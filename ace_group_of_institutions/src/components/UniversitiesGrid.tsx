@@ -1,31 +1,7 @@
 'use client'
 import React, { useState } from 'react'
 import NavBar from './NavBar'
-
-const universitiesData = [
-  {
-    name: "University of Oxford",
-    country: "UK",
-    location: "Oxford, England",
-    courses: 120,
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    name: "Harvard University",
-    country: "USA",
-    location: "Cambridge, MA, USA",
-    courses: 110,
-    image: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    name: "University of Toronto",
-    country: "Canada",
-    location: "Toronto, Canada",
-    courses: 90,
-    image: "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=600&q=80",
-  },
-  // ...add more universities as needed
-]
+import universitiesData from '../data/universities.json'
 
 const countries = [
   { name: "All Countries", code: "ALL", flag: "🌐", count: 0 },
@@ -39,6 +15,28 @@ const countries = [
   { name: "New Zealand", code: "NZ", flag: "🇳🇿", count: 18 },
 ]
 
+// Color palette from the image (green, red, orange, blue, purple)
+const cardColors = [
+  'bg-green-400', 'bg-red-400', 'bg-orange-400', 'bg-blue-500', 'bg-purple-400'
+]
+const dotColors = [
+  'bg-green-500', 'bg-pink-500', 'bg-orange-500', 'bg-blue-600', 'bg-purple-500'
+]
+
+// Helper for country color and icon
+const countryStyles: Record<string, { bg: string; dot: string }> = {
+  USA:      { bg: 'bg-green-400', dot: 'bg-green-500' },
+  UK:       { bg: 'bg-red-400',   dot: 'bg-pink-500' },
+  Canada:   { bg: 'bg-orange-400',dot: 'bg-orange-500' },
+  Australia:{ bg: 'bg-blue-500',  dot: 'bg-blue-600' },
+  Germany:  { bg: 'bg-purple-400',dot: 'bg-purple-500' },
+  France:   { bg: 'bg-pink-400',  dot: 'bg-pink-500' },
+  Singapore:{ bg: 'bg-orange-500',dot: 'bg-orange-600' },
+  'New Zealand': { bg: 'bg-blue-500', dot: 'bg-blue-700' },
+  // fallback
+  default:  { bg: 'bg-gray-400',  dot: 'bg-gray-500' }
+}
+
 export default function UniversitiesGrid() {
   const [search, setSearch] = useState('')
   const [country, setCountry] = useState('ALL')
@@ -47,16 +45,15 @@ export default function UniversitiesGrid() {
   const filteredUniversities = universitiesData.filter(u =>
     (country === 'ALL' || u.country === country) &&
     (u.name.toLowerCase().includes(search.toLowerCase()) ||
-      u.location.toLowerCase().includes(search.toLowerCase()))
+      u.country.toLowerCase().includes(search.toLowerCase()))
   )
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-15">
-      <NavBar />
+    <div className="min-h-screen bg-gray-50">
       {/* Hero/Intro Section */}
-      <section className="w-full bg-gradient-to-br from-blue-400 via-red-300 to-gray-400  py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mb-8">
+      <section className="w-full bg-gradient-to-br from-blue-800 via-purple-600 to-pink-400 py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mb-8">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-center mb-4">
-          Connect with leading <span className="text-blue-800">Colleges Globally</span>
+          Explore Our Supported <span className="text-yellow-300">Colleges Globally</span>
         </h1>
         <p className="text-lg sm:text-xl text-white/90 text-center mb-8 max-w-2xl">
           Discover world-class universities and shape your future with expert guidance
@@ -130,49 +127,40 @@ export default function UniversitiesGrid() {
       <section className="w-full max-w-6xl mx-auto px-2 sm:px-0 mt-10">
         <h2 className="text-2xl font-bold mb-4">All Universities</h2>
         <div className="mb-4 text-gray-600">{filteredUniversities.length} universities found</div>
-        {view === 'grid' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredUniversities.map((u, idx) => (
-              <div key={idx} className="bg-white rounded-2xl shadow-md p-4 flex flex-col items-center hover:shadow-xl transition-shadow duration-200">
-                <img
-                  src={u.image}
-                  alt={u.name}
-                  className="w-full h-40 object-cover rounded-xl mb-4"
-                  loading="lazy"
-                />
-                <div className="font-bold text-lg text-center">{u.name}</div>
-                <div className="text-xs text-gray-500 font-semibold mb-2 text-center">{u.location}</div>
-                <div className="text-xs text-gray-700 mb-2">{u.country}</div>
-                <div className="text-xs text-gray-700 mb-2">{u.courses} Courses</div>
-                <button className="bg-blue-600 text-white w-full py-2 rounded-lg font-semibold mt-auto hover:bg-blue-700 transition">
-                  View Details
-                </button>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-col gap-4">
-            {filteredUniversities.map((u, idx) => (
-              <div key={idx} className="bg-white rounded-2xl shadow-md p-4 flex items-center hover:shadow-xl transition-shadow duration-200">
-                <img
-                  src={u.image}
-                  alt={u.name}
-                  className="w-32 h-24 object-cover rounded-xl mr-6"
-                  loading="lazy"
-                />
-                <div className="flex-1">
-                  <div className="font-bold text-lg">{u.name}</div>
-                  <div className="text-xs text-gray-500 font-semibold mb-1">{u.location}</div>
-                  <div className="text-xs text-gray-700 mb-1">{u.country}</div>
-                  <div className="text-xs text-gray-700 mb-1">{u.courses} Courses</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {filteredUniversities.map((u, idx) => {
+            // Pick a random color for each card
+            const colorIdx = Math.floor(Math.random() * cardColors.length)
+            const bgColor = cardColors[colorIdx]
+            const dotColor = dotColors[colorIdx]
+            return (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl shadow p-6 flex flex-col gap-4 items-start relative"
+              >
+                {/* Colored Rectangle with Initial */}
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-bold ${bgColor}`}>
+                  {u.name[0]}
                 </div>
-                <button className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
-                  View Details
-                </button>
+                {/* Dots top right */}
+                <div className="absolute top-6 right-6 flex gap-1">
+                  <span className="w-2 h-2 rounded-full bg-pink-400 inline-block"></span>
+                  <span className="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
+                  <span className="w-2 h-2 rounded-full bg-purple-400 inline-block"></span>
+                </div>
+                {/* University Name */}
+                <div className="font-bold text-lg text-gray-900 mt-2">{u.name}</div>
+                {/* Country */}
+                <div className="flex items-center gap-2 mt-2">
+                  <span className={`w-3 h-3 rounded-full ${dotColor}`}></span>
+                  <span className="uppercase text-sm font-semibold text-gray-700">{u.country}</span>
+                </div>
+                {/* Corner decoration */}
+                <span className="absolute right-0 bottom-0 w-8 h-8 rounded-tl-2xl bg-purple-100"></span>
               </div>
-            ))}
-          </div>
-        )}
+            )
+          })}
+        </div>
       </section>
       {/* Success Stories Section */}
       <section className="w-full bg-[#f6f6fb] py-16 px-2 sm:px-0 flex flex-col items-center justify-center">

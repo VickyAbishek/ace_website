@@ -1,0 +1,4106 @@
+[
+  {
+    "name": "NEOMA Business School",
+    "country": "France"
+  },
+  {
+    "name": "Skema Business School",
+    "country": "France"
+  },
+  {
+    "name": "Clermont School of Business",
+    "country": "France"
+  },
+  {
+    "name": "École de Management Appliqué",
+    "country": "France"
+  },
+  {
+    "name": "ESCE International Business School",
+    "country": "France"
+  },
+  {
+    "name": "ESSCA School of Management",
+    "country": "France"
+  },
+  {
+    "name": "INSEEC Business School",
+    "country": "France"
+  },
+  {
+    "name": "Montpellier Business School",
+    "country": "France"
+  },
+  {
+    "name": "Istituto Marangoni",
+    "country": "France"
+  },
+  {
+    "name": "Rennes School of Business",
+    "country": "France"
+  },
+  {
+    "name": "KEDGE Business School",
+    "country": "France"
+  },
+  {
+    "name": "Burgundy School of Business",
+    "country": "France"
+  },
+  {
+    "name": "Paris School of Business",
+    "country": "France"
+  },
+  {
+    "name": "ICN Business School",
+    "country": "France"
+  },
+  {
+    "name": "Excelia Group, La Rochelle",
+    "country": "France"
+  },
+  {
+    "name": "EM Normandie",
+    "country": "France"
+  },
+  {
+    "name": "ESDES School of Business and Management",
+    "country": "France"
+  },
+  {
+    "name": "Schiller International University, Paris Campus",
+    "country": "France"
+  },
+  {
+    "name": "Institut supérieur du commerce de Paris - ISC, Paris",
+    "country": "France"
+  },
+  {
+    "name": "Ecole Ducasse, Paris",
+    "country": "France"
+  },
+  {
+    "name": "MJM Graphic Design",
+    "country": "France"
+  },
+  {
+    "name": "University of Central Florida",
+    "country": "USA"
+  },
+  {
+    "name": "Lehigh University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Arizona",
+    "country": "USA"
+  },
+  {
+    "name": "University of Cincinnati",
+    "country": "USA"
+  },
+  {
+    "name": "Rochester Institute of Technology",
+    "country": "USA"
+  },
+  {
+    "name": "University of North Texas",
+    "country": "USA"
+  },
+  {
+    "name": "(Kaplan) Arizona State University- Arizona",
+    "country": "USA"
+  },
+  {
+    "name": "University of Maryland Baltimore County",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) Johns Hopkins University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Pennsylvania (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "University of California, Los Angeles (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "Dartmouth College (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "University of California, Los Angeles Extension",
+    "country": "USA"
+  },
+  {
+    "name": "University of California Berkeley Extension",
+    "country": "USA"
+  },
+  {
+    "name": "University of California, Berkeley (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "Vanderbilt University (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "University of Michigan (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "Georgetown University (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "University of Texas at Austin (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "University of California, Irvine Division of Continuing Education",
+    "country": "USA"
+  },
+  {
+    "name": "Virginia Tech Language and Culture Institute",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) UMass Amherst",
+    "country": "USA"
+  },
+  {
+    "name": "(Kaplan) University of Connecticut",
+    "country": "USA"
+  },
+  {
+    "name": "University of California Riverside - College of Engineering",
+    "country": "USA"
+  },
+  {
+    "name": "University of California Riverside",
+    "country": "USA"
+  },
+  {
+    "name": "University of California Riverside Extension",
+    "country": "USA"
+  },
+  {
+    "name": "State University of New York at Buffalo (SUNY Buffalo)",
+    "country": "USA"
+  },
+  {
+    "name": "Stevens Institute of Technology",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) University of Illinois Chicago",
+    "country": "USA"
+  },
+  {
+    "name": "University of California, Santa Cruz, Silicon Valley Extension (Professional Education)",
+    "country": "USA"
+  },
+  {
+    "name": "New Jersey Institute of Technology",
+    "country": "USA"
+  },
+  {
+    "name": "University of Delaware",
+    "country": "USA"
+  },
+  {
+    "name": "Drexel University",
+    "country": "USA"
+  },
+  {
+    "name": "Marquette University",
+    "country": "USA"
+  },
+  {
+    "name": "Worcester Polytechnic Institute",
+    "country": "USA"
+  },
+  {
+    "name": "University of South Florida",
+    "country": "USA"
+  },
+  {
+    "name": "Southern Methodist University",
+    "country": "USA"
+  },
+  {
+    "name": "Florida International University, Florida",
+    "country": "USA"
+  },
+  {
+    "name": "Yeshiva University",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Saint Louis University",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) George Mason University",
+    "country": "USA"
+  },
+  {
+    "name": "(Kaplan) University of Oregon",
+    "country": "USA"
+  },
+  {
+    "name": "University of Oregon",
+    "country": "USA"
+  },
+  {
+    "name": "University of New Hampshire",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Long Beach",
+    "country": "USA"
+  },
+  {
+    "name": "University of Vermont (Only UG)",
+    "country": "USA"
+  },
+  {
+    "name": "University of Albany, The State University of New York, Albany (SUNY Albany)",
+    "country": "USA"
+  },
+  {
+    "name": "University of Denver, Colorado (Daniel’s College of Business only)",
+    "country": "USA"
+  },
+  {
+    "name": "(Kaplan) Arizona State University- California",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) The University of Oklahoma, Norman, Oklahoma",
+    "country": "USA"
+  },
+  {
+    "name": "Clark University",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) University of Utah",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) University of Alabama at Birmingham",
+    "country": "USA"
+  },
+  {
+    "name": "Virginia Commonwealth University",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Jefferson University, St, Philadelphia, Pennsylvania",
+    "country": "USA"
+  },
+  {
+    "name": "Miami University, Oxford",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) University of Dayton",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) University of the Pacific",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Oregon State University",
+    "country": "USA"
+  },
+  {
+    "name": "Colorado State University",
+    "country": "USA"
+  },
+  {
+    "name": "University of St. Thomas",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) James Madison University",
+    "country": "USA"
+  },
+  {
+    "name": "The University of Nebraska-Lincoln",
+    "country": "USA"
+  },
+  {
+    "name": "University of Kansas",
+    "country": "USA"
+  },
+  {
+    "name": "University of Massachusetts Lowell (UMass Lowell)",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Montclair State University",
+    "country": "USA"
+  },
+  {
+    "name": "Seattle University",
+    "country": "USA"
+  },
+  {
+    "name": "DePaul University",
+    "country": "USA"
+  },
+  {
+    "name": "Duquesne University",
+    "country": "USA"
+  },
+  {
+    "name": "(Kaplan) Simmons University",
+    "country": "USA"
+  },
+  {
+    "name": "The University of Alabama, Tuscaloosa",
+    "country": "USA"
+  },
+  {
+    "name": "Rowan University",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, San Bernardino",
+    "country": "USA"
+  },
+  {
+    "name": "The Catholic University of America",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) Louisiana State University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Louisville",
+    "country": "USA"
+  },
+  {
+    "name": "University of Idaho",
+    "country": "USA"
+  },
+  {
+    "name": "Ohio University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Tulsa",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Fresno",
+    "country": "USA"
+  },
+  {
+    "name": "Washington State University",
+    "country": "USA"
+  },
+  {
+    "name": "Washington State University - Vancouver (USA) Campus",
+    "country": "USA"
+  },
+  {
+    "name": "Washington State University - Tri-Cities Campus",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) Florida Atlantic University",
+    "country": "USA"
+  },
+  {
+    "name": "East Carolina University",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) Adelphi University",
+    "country": "USA"
+  },
+  {
+    "name": "Georgia State University",
+    "country": "USA"
+  },
+  {
+    "name": "Oklahoma State University - Stillwater",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Hofstra University",
+    "country": "USA"
+  },
+  {
+    "name": "Missouri University of Science and Technology",
+    "country": "USA"
+  },
+  {
+    "name": "University of North Carolina Wilmington",
+    "country": "USA"
+  },
+  {
+    "name": "San Francisco State University",
+    "country": "USA"
+  },
+  {
+    "name": "Ball State University",
+    "country": "USA"
+  },
+  {
+    "name": "Valparaiso University",
+    "country": "USA"
+  },
+  {
+    "name": "Xavier University",
+    "country": "USA"
+  },
+  {
+    "name": "Mississippi State University",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) University of Massachusetts Boston (UMass Boston)",
+    "country": "USA"
+  },
+  {
+    "name": "University of North Texas - Frisco",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Illinois State University",
+    "country": "USA"
+  },
+  {
+    "name": "University of New Mexico",
+    "country": "USA"
+  },
+  {
+    "name": "Kent State University",
+    "country": "USA"
+  },
+  {
+    "name": "Nova Southeastern University",
+    "country": "USA"
+  },
+  {
+    "name": "Florida Institute Of Technology",
+    "country": "USA"
+  },
+  {
+    "name": "University of North Florida",
+    "country": "USA"
+  },
+  {
+    "name": "Sacred Heart University",
+    "country": "USA"
+  },
+  {
+    "name": "Northern Arizona University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Missouri–St. Louis (UMSL)",
+    "country": "USA"
+  },
+  {
+    "name": "University of Massachusetts Dartmouth (UMass Dartmouth)",
+    "country": "USA"
+  },
+  {
+    "name": "Grand Valley State University, Michigan",
+    "country": "USA"
+  },
+  {
+    "name": "Gannon University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Colorado Denver",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) Lipscomb University",
+    "country": "USA"
+  },
+  {
+    "name": "Portland State University",
+    "country": "USA"
+  },
+  {
+    "name": "Central Michigan University",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Suffolk University",
+    "country": "USA"
+  },
+  {
+    "name": "The University of Memphis",
+    "country": "USA"
+  },
+  {
+    "name": "(Kaplan) Pace University",
+    "country": "USA"
+  },
+  {
+    "name": "Maryville University",
+    "country": "USA"
+  },
+  {
+    "name": "Middle Tennessee State University",
+    "country": "USA"
+  },
+  {
+    "name": "University of South Dakota",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, East Bay",
+    "country": "USA"
+  },
+  {
+    "name": "Texas State University",
+    "country": "USA"
+  },
+  {
+    "name": "Texas State University - Round Rock",
+    "country": "USA"
+  },
+  {
+    "name": "Western New England University",
+    "country": "USA"
+  },
+  {
+    "name": "Southern Illinois University Carbondale",
+    "country": "USA"
+  },
+  {
+    "name": "Tennessee Tech University",
+    "country": "USA"
+  },
+  {
+    "name": "Marymount University",
+    "country": "USA"
+  },
+  {
+    "name": "Montana State University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Toledo",
+    "country": "USA"
+  },
+  {
+    "name": "University of Nebraska at Omaha",
+    "country": "USA"
+  },
+  {
+    "name": "Wichita State University",
+    "country": "USA"
+  },
+  {
+    "name": "Oklahoma City University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Wisconsin Milwaukee, Wisconsin",
+    "country": "USA"
+  },
+  {
+    "name": "Marshall University",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) University of Hartford",
+    "country": "USA"
+  },
+  {
+    "name": "University of Tennessee at Chattanooga",
+    "country": "USA"
+  },
+  {
+    "name": "Radford University",
+    "country": "USA"
+  },
+  {
+    "name": "Indiana University of Pennsylvania",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) Cleveland State University",
+    "country": "USA"
+  },
+  {
+    "name": "Missouri State University",
+    "country": "USA"
+  },
+  {
+    "name": "Southern Illinois University Edwardsville",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) Long Island University Brooklyn (LIU Brooklyn)",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) Long Island University Post (LIU Post)",
+    "country": "USA"
+  },
+  {
+    "name": "Texas A & M University - Kingsville",
+    "country": "USA"
+  },
+  {
+    "name": "The University of Findlay",
+    "country": "USA"
+  },
+  {
+    "name": "Mississippi College",
+    "country": "USA"
+  },
+  {
+    "name": "University of South Alabama",
+    "country": "USA"
+  },
+  {
+    "name": "Western Kentucky University",
+    "country": "USA"
+  },
+  {
+    "name": "Eastern Michigan University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Central Arkansas",
+    "country": "USA"
+  },
+  {
+    "name": "University of Louisiana at Lafayette",
+    "country": "USA"
+  },
+  {
+    "name": "Kennesaw State University",
+    "country": "USA"
+  },
+  {
+    "name": "Wright State University",
+    "country": "USA"
+  },
+  {
+    "name": "Texas A & M University - Corpus Christi",
+    "country": "USA"
+  },
+  {
+    "name": "University of Colorado Colorado Springs",
+    "country": "USA"
+  },
+  {
+    "name": "Roosevelt University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Michigan-Flint",
+    "country": "USA"
+  },
+  {
+    "name": "University of Bridgeport",
+    "country": "USA"
+  },
+  {
+    "name": "Texas Wesleyan University",
+    "country": "USA"
+  },
+  {
+    "name": "Dallas Baptist University",
+    "country": "USA"
+  },
+  {
+    "name": "Saint Leo University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Mary Hardin-Baylor",
+    "country": "USA"
+  },
+  {
+    "name": "Yale University (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "Cornell University (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "Embry Riddle Aeronautical University (Prescott, Arizona)",
+    "country": "USA"
+  },
+  {
+    "name": "Kutztown University",
+    "country": "USA"
+  },
+  {
+    "name": "Murray State University",
+    "country": "USA"
+  },
+  {
+    "name": "San Jose State University",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Northridge",
+    "country": "USA"
+  },
+  {
+    "name": "(Study Group) Western Washington University",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Sacramento",
+    "country": "USA"
+  },
+  {
+    "name": "Embry Riddle Aeronautical University (Daytona Beach, Florida)",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Los Angeles",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Los Angeles - Extension",
+    "country": "USA"
+  },
+  {
+    "name": "(Navitas) Queens College",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Chico",
+    "country": "USA"
+  },
+  {
+    "name": "California State Polytechnic University, Pomona (College of the Extended University)",
+    "country": "USA"
+  },
+  {
+    "name": "New York Institute of Technology",
+    "country": "USA"
+  },
+  {
+    "name": "University of Wisconsin-Eau Claire",
+    "country": "USA"
+  },
+  {
+    "name": "Sonoma State University",
+    "country": "USA"
+  },
+  {
+    "name": "Claremont Graduate University",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Dominguez Hills",
+    "country": "USA"
+  },
+  {
+    "name": "The State University of New York at New Paltz (SUNY New Paltz)",
+    "country": "USA"
+  },
+  {
+    "name": "Minnesota State University, Mankato",
+    "country": "USA"
+  },
+  {
+    "name": "State University of New York Oswego (SUNY Oswego)",
+    "country": "USA"
+  },
+  {
+    "name": "South Dakota School of Mines & Technology1",
+    "country": "USA"
+  },
+  {
+    "name": "University of New Haven",
+    "country": "USA"
+  },
+  {
+    "name": "Fairleigh Dickinson University (USA)",
+    "country": "USA"
+  },
+  {
+    "name": "Weber State University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Wisconsin–La Crosse",
+    "country": "USA"
+  },
+  {
+    "name": "Purdue University - Northwest",
+    "country": "USA"
+  },
+  {
+    "name": "Marist University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Tampa",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Bakersfield",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Stanislaus",
+    "country": "USA"
+  },
+  {
+    "name": "Youngstown State University",
+    "country": "USA"
+  },
+  {
+    "name": "Western Illinois University - Macomb",
+    "country": "USA"
+  },
+  {
+    "name": "Western Illinois University - Quad Cities",
+    "country": "USA"
+  },
+  {
+    "name": "Webster University - (San Antonio, Texas)",
+    "country": "USA"
+  },
+  {
+    "name": "Webster University - (St. Louis, Missouri)",
+    "country": "USA"
+  },
+  {
+    "name": "Massachusetts College of Pharmacy and Health Sciences (MCPHS University)",
+    "country": "USA"
+  },
+  {
+    "name": "Rider University",
+    "country": "USA"
+  },
+  {
+    "name": "The University of Scranton",
+    "country": "USA"
+  },
+  {
+    "name": "Pittsburg State University",
+    "country": "USA"
+  },
+  {
+    "name": "University Of Central Oklahoma",
+    "country": "USA"
+  },
+  {
+    "name": "University of Wisconsin-Stout",
+    "country": "USA"
+  },
+  {
+    "name": "Troy University",
+    "country": "USA"
+  },
+  {
+    "name": "California State University, Channel Islands",
+    "country": "USA"
+  },
+  {
+    "name": "Roger Williams University, Bristol, Rhode Island",
+    "country": "USA"
+  },
+  {
+    "name": "Bryant University",
+    "country": "USA"
+  },
+  {
+    "name": "Southeast Missouri State University",
+    "country": "USA"
+  },
+  {
+    "name": "Lawrence Technological University (Michigan) and Pune Institute of Business Management (Pune)",
+    "country": "USA"
+  },
+  {
+    "name": "Lawrence Technological University",
+    "country": "USA"
+  },
+  {
+    "name": "Governors State University",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) Drew University",
+    "country": "USA"
+  },
+  {
+    "name": "Truman State University",
+    "country": "USA"
+  },
+  {
+    "name": "Auburn University at Montgomery",
+    "country": "USA"
+  },
+  {
+    "name": "Western Oregon University",
+    "country": "USA"
+  },
+  {
+    "name": "Southern Utah University, Cedar, Utah",
+    "country": "USA"
+  },
+  {
+    "name": "California Lutheran University",
+    "country": "USA"
+  },
+  {
+    "name": "(Shorelight) University of Illinois Springfield",
+    "country": "USA"
+  },
+  {
+    "name": "Southern New Hampshire University",
+    "country": "USA"
+  },
+  {
+    "name": "California Baptist University",
+    "country": "USA"
+  },
+  {
+    "name": "Northwest Missouri State University",
+    "country": "USA"
+  },
+  {
+    "name": "Saginaw Valley State University",
+    "country": "USA"
+  },
+  {
+    "name": "Johnson & Wales University",
+    "country": "USA"
+  },
+  {
+    "name": "Johnson & Wales University - Charlotte",
+    "country": "USA"
+  },
+  {
+    "name": "Slippery Rock University",
+    "country": "USA"
+  },
+  {
+    "name": "Milwaukee School of Engineering",
+    "country": "USA"
+  },
+  {
+    "name": "University of South Carolina Upstate",
+    "country": "USA"
+  },
+  {
+    "name": "Dakota State University",
+    "country": "USA"
+  },
+  {
+    "name": "York College of Pennsylvania",
+    "country": "USA"
+  },
+  {
+    "name": "Midwestern State University",
+    "country": "USA"
+  },
+  {
+    "name": "Park University",
+    "country": "USA"
+  },
+  {
+    "name": "State University of New York, Fredonia",
+    "country": "USA"
+  },
+  {
+    "name": "State University of New York, Geneseo (SUNY Geneseo)",
+    "country": "USA"
+  },
+  {
+    "name": "Southwest Minnesota State University",
+    "country": "USA"
+  },
+  {
+    "name": "Augustana University",
+    "country": "USA"
+  },
+  {
+    "name": "City University of Seattle",
+    "country": "USA"
+  },
+  {
+    "name": "Savannah College of Art and Design - Atlanta",
+    "country": "USA"
+  },
+  {
+    "name": "Savannah College of Art and Design - Savannah",
+    "country": "USA"
+  },
+  {
+    "name": "Saint Mary's College of California",
+    "country": "USA"
+  },
+  {
+    "name": "Hult International Business School Boston,San Francisco campus",
+    "country": "USA"
+  },
+  {
+    "name": "SUNY Polytechnic Institute",
+    "country": "USA"
+  },
+  {
+    "name": "Lewis University",
+    "country": "USA"
+  },
+  {
+    "name": "Bay Atlantic University",
+    "country": "USA"
+  },
+  {
+    "name": "Whittier College",
+    "country": "USA"
+  },
+  {
+    "name": "Santa Monica College",
+    "country": "USA"
+  },
+  {
+    "name": "Franklin University",
+    "country": "USA"
+  },
+  {
+    "name": "DeVry University",
+    "country": "USA"
+  },
+  {
+    "name": "New York Film Academy",
+    "country": "USA"
+  },
+  {
+    "name": "Lycoming College",
+    "country": "USA"
+  },
+  {
+    "name": "Trine University",
+    "country": "USA"
+  },
+  {
+    "name": "Academy of Art University",
+    "country": "USA"
+  },
+  {
+    "name": "Golden Gate University",
+    "country": "USA"
+  },
+  {
+    "name": "South University",
+    "country": "USA"
+  },
+  {
+    "name": "Full Sail University",
+    "country": "USA"
+  },
+  {
+    "name": "Santa Rosa Junior College",
+    "country": "USA"
+  },
+  {
+    "name": "Seattle Colleges",
+    "country": "USA"
+  },
+  {
+    "name": "(INTO) New England College",
+    "country": "USA"
+  },
+  {
+    "name": "Northwood University",
+    "country": "USA"
+  },
+  {
+    "name": "Northwest Executive Education - Northwood University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Wisconsin-Superior",
+    "country": "USA"
+  },
+  {
+    "name": "Green River College",
+    "country": "USA"
+  },
+  {
+    "name": "Santa Ana College",
+    "country": "USA"
+  },
+  {
+    "name": "Post University",
+    "country": "USA"
+  },
+  {
+    "name": "Rivier University",
+    "country": "USA"
+  },
+  {
+    "name": "College of Contra Costa - Diablo Valley College",
+    "country": "USA"
+  },
+  {
+    "name": "Foothill-De Anza College",
+    "country": "USA"
+  },
+  {
+    "name": "Upper Iowa University",
+    "country": "USA"
+  },
+  {
+    "name": "Westcliff University - San Francisco",
+    "country": "USA"
+  },
+  {
+    "name": "Westcliff University",
+    "country": "USA"
+  },
+  {
+    "name": "Shoreline Community College",
+    "country": "USA"
+  },
+  {
+    "name": "Central Methodist University",
+    "country": "USA"
+  },
+  {
+    "name": "Missouri Southern State University",
+    "country": "USA"
+  },
+  {
+    "name": "Berkeley College, New Jersey",
+    "country": "USA"
+  },
+  {
+    "name": "Berkeley College, New York",
+    "country": "USA"
+  },
+  {
+    "name": "Monroe University",
+    "country": "USA"
+  },
+  {
+    "name": "Tiffin University",
+    "country": "USA"
+  },
+  {
+    "name": "Woodbury University, Burbank, California",
+    "country": "USA"
+  },
+  {
+    "name": "University of the Potomac",
+    "country": "USA"
+  },
+  {
+    "name": "Felician University",
+    "country": "USA"
+  },
+  {
+    "name": "San Mateo College of Silicon Valley",
+    "country": "USA"
+  },
+  {
+    "name": "William Jessup University",
+    "country": "USA"
+  },
+  {
+    "name": "McMurry University",
+    "country": "USA"
+  },
+  {
+    "name": "Fisher College",
+    "country": "USA"
+  },
+  {
+    "name": "Charleston Southern University",
+    "country": "USA"
+  },
+  {
+    "name": "Finger Lakes Community College",
+    "country": "USA"
+  },
+  {
+    "name": "Franklin College",
+    "country": "USA"
+  },
+  {
+    "name": "Midway University",
+    "country": "USA"
+  },
+  {
+    "name": "Spartan College of Aeronautics and Technology (Only UG)",
+    "country": "USA"
+  },
+  {
+    "name": "College of Contra Costa - Los Medanos College",
+    "country": "USA"
+  },
+  {
+    "name": "College of Contra Costa - Contra Costa College",
+    "country": "USA"
+  },
+  {
+    "name": "Richard Bland College of William & Mary, Petersbur, Virginia",
+    "country": "USA"
+  },
+  {
+    "name": "Park University- Arizona1",
+    "country": "USA"
+  },
+  {
+    "name": "Indiana Wesleyan University",
+    "country": "USA"
+  },
+  {
+    "name": "Westcliff University - Dallas, Texas",
+    "country": "USA"
+  },
+  {
+    "name": "Stevenson University",
+    "country": "USA"
+  },
+  {
+    "name": "University of Science and Arts of Oklahoma",
+    "country": "USA"
+  },
+  {
+    "name": "Care Hope College",
+    "country": "USA"
+  },
+  {
+    "name": "Windermere Preparatory School",
+    "country": "USA"
+  },
+  {
+    "name": "The Village Boarding School",
+    "country": "USA"
+  },
+  {
+    "name": "North Broward Preparatory Boarding School",
+    "country": "USA"
+  },
+  {
+    "name": "Test University To check stud",
+    "country": "USA"
+  },
+  {
+    "name": "IMG Academy Florida (Summer Programs)",
+    "country": "USA"
+  },
+  {
+    "name": "Online Research Programs for High School Students",
+    "country": "USA"
+  },
+  {
+    "name": "KECK GRADUATE INSTITUTE (KGI)",
+    "country": "USA"
+  },
+  {
+    "name": "University of Technology Sydney",
+    "country": "Australia"
+  },
+  {
+    "name": "University of New South Wales, Sydney",
+    "country": "Australia"
+  },
+  {
+    "name": "The University of Adelaide",
+    "country": "Australia"
+  },
+  {
+    "name": "The University of Newcastle",
+    "country": "Australia"
+  },
+  {
+    "name": "Swinburne University of Technology",
+    "country": "Australia"
+  },
+  {
+    "name": "Deakin University",
+    "country": "Australia"
+  },
+  {
+    "name": "James Cook University, Townsville",
+    "country": "Australia"
+  },
+  {
+    "name": "Queensland University of Technology",
+    "country": "Australia"
+  },
+  {
+    "name": "UNSW College",
+    "country": "Australia"
+  },
+  {
+    "name": "The University of Queensland",
+    "country": "Australia"
+  },
+  {
+    "name": "UQ College",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Western Australia",
+    "country": "Australia"
+  },
+  {
+    "name": "UWA College in Partnership with INTO Perth",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Adelaide College",
+    "country": "Australia"
+  },
+  {
+    "name": "RMIT University",
+    "country": "Australia"
+  },
+  {
+    "name": "Macquarie University",
+    "country": "Australia"
+  },
+  {
+    "name": "Sydney Institute of Business & Technology.",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Wollongong",
+    "country": "Australia"
+  },
+  {
+    "name": "Curtin College",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Newcastle College of International Education",
+    "country": "Australia"
+  },
+  {
+    "name": "Deakin College",
+    "country": "Australia"
+  },
+  {
+    "name": "La Trobe University, Melbourne",
+    "country": "Australia"
+  },
+  {
+    "name": "La Trobe Sydney (Navitas)",
+    "country": "Australia"
+  },
+  {
+    "name": "La Trobe College",
+    "country": "Australia"
+  },
+  {
+    "name": "Griffith University",
+    "country": "Australia"
+  },
+  {
+    "name": "Griffith College",
+    "country": "Australia"
+  },
+  {
+    "name": "UP Education- Swinburne University of Technology",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Tasmania ECA Melbourne",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Tasmania",
+    "country": "Australia"
+  },
+  {
+    "name": "UP Education University of Tasmania",
+    "country": "Australia"
+  },
+  {
+    "name": "Flinders University",
+    "country": "Australia"
+  },
+  {
+    "name": "University of South Australia",
+    "country": "Australia"
+  },
+  {
+    "name": "Western Sydney University, Sydney City (Navitas)",
+    "country": "Australia"
+  },
+  {
+    "name": "Western Sydney University International College (Navitas)",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Canberra College",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Canberra,  Sydney Hills- ECA",
+    "country": "Australia"
+  },
+  {
+    "name": "Murdoch University, Perth",
+    "country": "Australia"
+  },
+  {
+    "name": "James Cook University, Brisbane",
+    "country": "Australia"
+  },
+  {
+    "name": "James Cook University, Cairns",
+    "country": "Australia"
+  },
+  {
+    "name": "CQUniversity, Brisbane",
+    "country": "Australia"
+  },
+  {
+    "name": "CQUniversity, Melbourne",
+    "country": "Australia"
+  },
+  {
+    "name": "CQUniversity, Sydney",
+    "country": "Australia"
+  },
+  {
+    "name": "CQUniversity, Rockhampton",
+    "country": "Australia"
+  },
+  {
+    "name": "Charles Darwin University International College- Up Education",
+    "country": "Australia"
+  },
+  {
+    "name": "Charles Darwin University",
+    "country": "Australia"
+  },
+  {
+    "name": "Victoria University Sydney- ECA",
+    "country": "Australia"
+  },
+  {
+    "name": "Victoria University Brisbane",
+    "country": "Australia"
+  },
+  {
+    "name": "Charles Sturt University, Sydney (Navitas)",
+    "country": "Australia"
+  },
+  {
+    "name": "Charles Sturt University Melbourne (Navitas)",
+    "country": "Australia"
+  },
+  {
+    "name": "University of the Sunshine Coast, Adelaide",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Notre Dame",
+    "country": "Australia"
+  },
+  {
+    "name": "Le Cordon Bleu, Sydney",
+    "country": "Australia"
+  },
+  {
+    "name": "Engineering Institute of Technology",
+    "country": "Australia"
+  },
+  {
+    "name": "International College of Management Sydney",
+    "country": "Australia"
+  },
+  {
+    "name": "Kaplan Business School",
+    "country": "Australia"
+  },
+  {
+    "name": "South Australia Institute of Business & Technology",
+    "country": "Australia"
+  },
+  {
+    "name": "Asia Pacific International College- ECA",
+    "country": "Australia"
+  },
+  {
+    "name": "UTS College",
+    "country": "Australia"
+  },
+  {
+    "name": "Le Cordon Bleu, Adelaide",
+    "country": "Australia"
+  },
+  {
+    "name": "Academy of Interactive Technology (Sydney/Melbourne)",
+    "country": "Australia"
+  },
+  {
+    "name": "Le Cordon Bleu, Melbourne",
+    "country": "Australia"
+  },
+  {
+    "name": "Ironwood Institute",
+    "country": "Australia"
+  },
+  {
+    "name": "Eynesbury College",
+    "country": "Australia"
+  },
+  {
+    "name": "Excelsia College",
+    "country": "Australia"
+  },
+  {
+    "name": "Higher Education Leadership Institute Melbourne- ECA",
+    "country": "Australia"
+  },
+  {
+    "name": "Analytics Institute of Australia",
+    "country": "Australia"
+  },
+  {
+    "name": "Australian College of Applied Professions",
+    "country": "Australia"
+  },
+  {
+    "name": "Edith Cowan College",
+    "country": "Australia"
+  },
+  {
+    "name": "ECA College of Health Sciences",
+    "country": "Australia"
+  },
+  {
+    "name": "Adelaide University",
+    "country": "Australia"
+  },
+  {
+    "name": "Russo Business School",
+    "country": "Australia"
+  },
+  {
+    "name": "Le Cordon Bleu, Perth",
+    "country": "Australia"
+  },
+  {
+    "name": "University of Windsor",
+    "country": "Canada"
+  },
+  {
+    "name": "New York Institute of Technology - NYIT ( Vancouver, Canada )",
+    "country": "Canada"
+  },
+  {
+    "name": "Thompson Rivers University - TRU",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Niagara Falls - UNF",
+    "country": "Canada"
+  },
+  {
+    "name": "Humber Polytechnic",
+    "country": "Canada"
+  },
+  {
+    "name": "Fanshawe College",
+    "country": "Canada"
+  },
+  {
+    "name": "Durham College",
+    "country": "Canada"
+  },
+  {
+    "name": "Niagara College",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Alberta in Partnership with Kaplan",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Waterloo",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Ottawa",
+    "country": "Canada"
+  },
+  {
+    "name": "Queen’s University, Canada",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Calgary Continuing Education4",
+    "country": "Canada"
+  },
+  {
+    "name": "Dalhousie University",
+    "country": "Canada"
+  },
+  {
+    "name": "Simon Fraser University through Fraser International College",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Victoria",
+    "country": "Canada"
+  },
+  {
+    "name": "York University",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Guelph",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Manitoba",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Manitoba through International College of Manitoba",
+    "country": "Canada"
+  },
+  {
+    "name": "Memorial University of Newfoundland - MUN",
+    "country": "Canada"
+  },
+  {
+    "name": "University of New Brunswick - UNB",
+    "country": "Canada"
+  },
+  {
+    "name": "University of New Brunswick - UNB (Saint John)",
+    "country": "Canada"
+  },
+  {
+    "name": "Carleton University",
+    "country": "Canada"
+  },
+  {
+    "name": "Toronto Metropolitan University - TMU",
+    "country": "Canada"
+  },
+  {
+    "name": "Toronto Metropolitan University through Toronto Metropolitan International College - TMUIC",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Regina",
+    "country": "Canada"
+  },
+  {
+    "name": "Brock University",
+    "country": "Canada"
+  },
+  {
+    "name": "Northern Alberta Institute of Technology - NAIT",
+    "country": "Canada"
+  },
+  {
+    "name": "Alexander College",
+    "country": "Canada"
+  },
+  {
+    "name": "Wilfrid Laurier International College - WLIC",
+    "country": "Canada"
+  },
+  {
+    "name": "Wilfrid Laurier University - WLU",
+    "country": "Canada"
+  },
+  {
+    "name": "Lakehead University - Thunder Bay Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Lakehead University - Orillia Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Trent University",
+    "country": "Canada"
+  },
+  {
+    "name": "Laurentian University",
+    "country": "Canada"
+  },
+  {
+    "name": "Ontario Tech University",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Winnipeg",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Northern British Columbia - UNBC",
+    "country": "Canada"
+  },
+  {
+    "name": "St. Francis Xavier University - StFX",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Prince Edward Island - UPE",
+    "country": "Canada"
+  },
+  {
+    "name": "Acadia University",
+    "country": "Canada"
+  },
+  {
+    "name": "Fairleigh Dickinson University – FDU ( Vancouver, Canada )",
+    "country": "Canada"
+  },
+  {
+    "name": "MacEwan University",
+    "country": "Canada"
+  },
+  {
+    "name": "Mount Allison University",
+    "country": "Canada"
+  },
+  {
+    "name": "Nipissing University",
+    "country": "Canada"
+  },
+  {
+    "name": "Mount Saint Vincent University - MSVU",
+    "country": "Canada"
+  },
+  {
+    "name": "Cape Breton University - CBU",
+    "country": "Canada"
+  },
+  {
+    "name": "Royal Roads University - RRU",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Lethbridge",
+    "country": "Canada"
+  },
+  {
+    "name": "University of Lethbridge through International College Calgary - UICC",
+    "country": "Canada"
+  },
+  {
+    "name": "Kwantlen Polytechnic University - KPU",
+    "country": "Canada"
+  },
+  {
+    "name": "Niagara University, Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Trinity Western University - TWU",
+    "country": "Canada"
+  },
+  {
+    "name": "British Columbia Institute of Technology - BCIT",
+    "country": "Canada"
+  },
+  {
+    "name": "City University",
+    "country": "Canada"
+  },
+  {
+    "name": "St. Thomas University",
+    "country": "Canada"
+  },
+  {
+    "name": "University of the Fraser Valley - UFV",
+    "country": "Canada"
+  },
+  {
+    "name": "Sheridan College - Hazel McCallion Campus (Mississauga)",
+    "country": "Canada"
+  },
+  {
+    "name": "Sheridan College - Davis Campus (Brampton)",
+    "country": "Canada"
+  },
+  {
+    "name": "Sheridan College - Trafalgar Campus (Oakville)",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Brantford Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Cambridge Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Guelph Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Doon Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Waterloo Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Milton Parkhill Drive Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Milton( Steeles Avenue East)",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Kitchener (Downtown) Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Conestoga College - Reuter Drive Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "George Brown College - GBC (Waterfront Campus)",
+    "country": "Canada"
+  },
+  {
+    "name": "George Brown College - GBC (Casa Loma Campus)",
+    "country": "Canada"
+  },
+  {
+    "name": "George Brown College - GBC (St. James Campus)",
+    "country": "Canada"
+  },
+  {
+    "name": "Southern Alberta Institute of Technology - SAIT",
+    "country": "Canada"
+  },
+  {
+    "name": "Capilano University",
+    "country": "Canada"
+  },
+  {
+    "name": "University Canada West - UCW",
+    "country": "Canada"
+  },
+  {
+    "name": "Saskatchewan Polytechnic, Prince Albert",
+    "country": "Canada"
+  },
+  {
+    "name": "Saskatchewan Polytechnic, Saskatoon",
+    "country": "Canada"
+  },
+  {
+    "name": "Saskatchewan Polytechnic, Moose Jaw",
+    "country": "Canada"
+  },
+  {
+    "name": "Saskatchewan Polytechnic, Regina",
+    "country": "Canada"
+  },
+  {
+    "name": "Douglas College",
+    "country": "Canada"
+  },
+  {
+    "name": "Seneca Polytechnic",
+    "country": "Canada"
+  },
+  {
+    "name": "Georgian College",
+    "country": "Canada"
+  },
+  {
+    "name": "Vancouver Film School - VFS",
+    "country": "Canada"
+  },
+  {
+    "name": "Vancouver Community College - VCC",
+    "country": "Canada"
+  },
+  {
+    "name": "Langara College",
+    "country": "Canada"
+  },
+  {
+    "name": "Bow Valley College - BVC",
+    "country": "Canada"
+  },
+  {
+    "name": "Fleming College",
+    "country": "Canada"
+  },
+  {
+    "name": "St. Lawrence College - SLC ( Brockville Campus )",
+    "country": "Canada"
+  },
+  {
+    "name": "St. Lawrence College - SLC (Cornwall Campus)",
+    "country": "Canada"
+  },
+  {
+    "name": "St. Lawrence College - SLC (Kingston Campus)",
+    "country": "Canada"
+  },
+  {
+    "name": "Cambrian College",
+    "country": "Canada"
+  },
+  {
+    "name": "Cambrian College – Toronto Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Selkirk College",
+    "country": "Canada"
+  },
+  {
+    "name": "North Island College - NIC",
+    "country": "Canada"
+  },
+  {
+    "name": "NorQuest College",
+    "country": "Canada"
+  },
+  {
+    "name": "Justice Institute of British Columbia - JIBC",
+    "country": "Canada"
+  },
+  {
+    "name": "OLDS College, Olds, Alberta16",
+    "country": "Canada"
+  },
+  {
+    "name": "College of New Caledonia - CNC ( Prince George Campus )",
+    "country": "Canada"
+  },
+  {
+    "name": "Lambton College - Ottawa Campu",
+    "country": "Canada"
+  },
+  {
+    "name": "Lambton College - Sarnia Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "College of the Rockies - COTR",
+    "country": "Canada"
+  },
+  {
+    "name": "Canadore College - West Parry Sound Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Canadore College - Commerce Court North Bay Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Canadore College - College Drive North Bay Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Medicine Hat College - MHC",
+    "country": "Canada"
+  },
+  {
+    "name": "Confederation College - Thunder Bay Campus",
+    "country": "Canada"
+  },
+  {
+    "name": "Lakeland College",
+    "country": "Canada"
+  },
+  {
+    "name": "Northern Lights College - NLC",
+    "country": "Canada"
+  },
+  {
+    "name": "Assiniboine College",
+    "country": "Canada"
+  },
+  {
+    "name": "Keyano College",
+    "country": "Canada"
+  },
+  {
+    "name": "Columbia College, Vancouver",
+    "country": "Canada"
+  },
+  {
+    "name": "Luther College High Schoo",
+    "country": "Canada"
+  },
+  {
+    "name": "Crandall University - Sussex",
+    "country": "Canada"
+  },
+  {
+    "name": "Crandall University",
+    "country": "Canada"
+  },
+  {
+    "name": "Manitoba Institute of Trades and Technology - MITT",
+    "country": "Canada"
+  },
+  {
+    "name": "LaSalle College, Vancouver",
+    "country": "Canada"
+  },
+  {
+    "name": "Providence University College",
+    "country": "Canada"
+  },
+  {
+    "name": "Booth University College, Winnipeg",
+    "country": "Canada"
+  },
+  {
+    "name": "Suncrest College",
+    "country": "Canada"
+  },
+  {
+    "name": "Great Plains College",
+    "country": "Canada"
+  },
+  {
+    "name": "Northern College, Timmins",
+    "country": "Canada"
+  },
+  {
+    "name": "Acsenda School of Management",
+    "country": "Canada"
+  },
+  {
+    "name": "LaSalle College, Montreal",
+    "country": "Canada"
+  },
+  {
+    "name": "North West College - Saskatchewan",
+    "country": "Canada"
+  },
+  {
+    "name": "International Business University (IBU)",
+    "country": "Canada"
+  },
+  {
+    "name": "King’s University College (University of Western Ontario)",
+    "country": "Canada"
+  },
+  {
+    "name": "Adler Universit",
+    "country": "Canada"
+  },
+  {
+    "name": "St. Clair College, Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "University of East London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Leicester",
+    "country": "UK"
+  },
+  {
+    "name": "University of Hertfordshire",
+    "country": "UK"
+  },
+  {
+    "name": "University of Surrey",
+    "country": "UK"
+  },
+  {
+    "name": "Coventry University, Coventry",
+    "country": "UK"
+  },
+  {
+    "name": "Coventry University, London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Roehampton",
+    "country": "UK"
+  },
+  {
+    "name": "Ravensbourne University London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Bristol",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Bristol",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Glasgow International College",
+    "country": "UK"
+  },
+  {
+    "name": "University of Glasgow",
+    "country": "UK"
+  },
+  {
+    "name": "University of Southampton",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) University of Southampton",
+    "country": "UK"
+  },
+  {
+    "name": "University of Southampton (Winchester)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Birmingham",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Birmingham",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Leeds, Leeds",
+    "country": "UK"
+  },
+  {
+    "name": "University of Leeds",
+    "country": "UK"
+  },
+  {
+    "name": "Durham University",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) Durham University, Durham",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) The University of Sheffield International College",
+    "country": "UK"
+  },
+  {
+    "name": "The University of Sheffield",
+    "country": "UK"
+  },
+  {
+    "name": "University of Nottingham",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Nottingham International College",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) Queen Mary University of London",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) Queen Mary University of London",
+    "country": "UK"
+  },
+  {
+    "name": "Queen Mary University of London",
+    "country": "UK"
+  },
+  {
+    "name": "Queen Mary University of London (Online)",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) Newcastle University",
+    "country": "UK"
+  },
+  {
+    "name": "Newcastle University",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) Lancaster University",
+    "country": "UK"
+  },
+  {
+    "name": "Lancaster University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Bath",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN Open Learning) University of Liverpool",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Liverpool International College",
+    "country": "UK"
+  },
+  {
+    "name": "University of Liverpool",
+    "country": "UK"
+  },
+  {
+    "name": "University of Exeter",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) University of Exeter",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) University of Reading",
+    "country": "UK"
+  },
+  {
+    "name": "University of York",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of York",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) Cardiff University International Study Centre",
+    "country": "UK"
+  },
+  {
+    "name": "Cardiff University",
+    "country": "UK"
+  },
+  {
+    "name": "Queen`s University Belfast",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) Queen's University Belfast",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) Loughborough University",
+    "country": "UK"
+  },
+  {
+    "name": "Loughborough University",
+    "country": "UK"
+  },
+  {
+    "name": "Loughborough University, London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Aberdeen",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Aberdeen International Study Centre",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Sussex, Falmer",
+    "country": "UK"
+  },
+  {
+    "name": "University of Sussex",
+    "country": "UK"
+  },
+  {
+    "name": "Heriot Watt University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Strathclyde",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Strathclyde International Study Centre",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Surrey International Study Centre",
+    "country": "UK"
+  },
+  {
+    "name": "University of Leicester (Online)",
+    "country": "UK"
+  },
+  {
+    "name": "Swansea University",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) The College, Swansea University",
+    "country": "UK"
+  },
+  {
+    "name": "University of East Anglia",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) University of East of Anglia",
+    "country": "UK"
+  },
+  {
+    "name": "Brunel University of London",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) London Brunel International College",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) City University of London",
+    "country": "UK"
+  },
+  {
+    "name": "City, University of London",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) University of Kent International College",
+    "country": "UK"
+  },
+  {
+    "name": "University of Kent",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) Birkbeck, University of London1",
+    "country": "UK"
+  },
+  {
+    "name": "Oxford Brookes University",
+    "country": "UK"
+  },
+  {
+    "name": "Oxford Brookes University (Online)",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) International College Dundee",
+    "country": "UK"
+  },
+  {
+    "name": "University of Dundee",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) Aston University",
+    "country": "UK"
+  },
+  {
+    "name": "Aston University",
+    "country": "UK"
+  },
+  {
+    "name": "Aston University, London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Stirling",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) University of Stirling",
+    "country": "UK"
+  },
+  {
+    "name": "University of Essex",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN Open Learning) University of Essex",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Essex International College",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) Bangor University International College",
+    "country": "UK"
+  },
+  {
+    "name": "Bangor University",
+    "country": "UK"
+  },
+  {
+    "name": "Royal Holloway University of London",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) Royal Holloway, University of London International Study Centre",
+    "country": "UK"
+  },
+  {
+    "name": "The University of Huddersfield",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Huddersfield",
+    "country": "UK"
+  },
+  {
+    "name": "The University of Huddersfield, London",
+    "country": "UK"
+  },
+  {
+    "name": "SOAS University of London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Hull, London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Hull, Hull",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) University of Hull",
+    "country": "UK"
+  },
+  {
+    "name": "CU (London, Greenwich",
+    "country": "UK"
+  },
+  {
+    "name": "CU (London, Dagenham)",
+    "country": "UK"
+  },
+  {
+    "name": "CU (Coventry)",
+    "country": "UK"
+  },
+  {
+    "name": "CU (Scarborough)",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) University of Bradford International College",
+    "country": "UK"
+  },
+  {
+    "name": "University of Bradford",
+    "country": "UK"
+  },
+  {
+    "name": "Northumbria University, London",
+    "country": "UK"
+  },
+  {
+    "name": "(QAHE) Northumbria University",
+    "country": "UK"
+  },
+  {
+    "name": "Northumbria University, Newcastle",
+    "country": "UK"
+  },
+  {
+    "name": "Northumbria University, Newcastle (Online)",
+    "country": "UK"
+  },
+  {
+    "name": "Ulster University, London Campus",
+    "country": "UK"
+  },
+  {
+    "name": "Ulster University, Birmingham Campus",
+    "country": "UK"
+  },
+  {
+    "name": "Ulster University, Manchester Campus",
+    "country": "UK"
+  },
+  {
+    "name": "Nottingham Trent University",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) Nottingham Trent International College",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) Manchester Metropolitan University International College",
+    "country": "UK"
+  },
+  {
+    "name": "Manchester Metropolitan University",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) University of Kingston International Study Centre",
+    "country": "UK"
+  },
+  {
+    "name": "Kingston University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Portsmouth, London",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) International College of Portsmouth",
+    "country": "UK"
+  },
+  {
+    "name": "University of Portsmouth",
+    "country": "UK"
+  },
+  {
+    "name": "Aberystwyth University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Plymouth",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) University of Plymouth International College",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) Goldsmiths University of London",
+    "country": "UK"
+  },
+  {
+    "name": "Goldsmiths, University of London",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) University of Greenwich International College",
+    "country": "UK"
+  },
+  {
+    "name": "University of Greenwich",
+    "country": "UK"
+  },
+  {
+    "name": "De Montfort University",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) De Montfort University International College",
+    "country": "UK"
+  },
+  {
+    "name": "Middlesex University",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) UWE Bristo",
+    "country": "UK"
+  },
+  {
+    "name": "University of the West of England, Bristol",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) Bournemouth University",
+    "country": "UK"
+  },
+  {
+    "name": "Keele University",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) Keele University International College",
+    "country": "UK"
+  },
+  {
+    "name": "Edinburgh Napier University",
+    "country": "UK"
+  },
+  {
+    "name": "(OXFORD INTERNATIONAL EDUCATION GROUP) Edinburgh Napier University International College",
+    "country": "UK"
+  },
+  {
+    "name": "London South Bank University",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) London South Bank University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Brighton",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) University of Brighton",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) Liverpool John Moores University, Liverpool",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) Hertfordshire International College",
+    "country": "UK"
+  },
+  {
+    "name": "University of Lincoln",
+    "country": "UK"
+  },
+  {
+    "name": "University of Salford",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) Robert Gordon University",
+    "country": "UK"
+  },
+  {
+    "name": "Robert Gordon University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Central Lancashire (Until September 2025)",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) University of Central Lancashire",
+    "country": "UK"
+  },
+  {
+    "name": "University of Central Lancashire (Until September 2025) (Online)",
+    "country": "UK"
+  },
+  {
+    "name": "London Metropolitan University",
+    "country": "UK"
+  },
+  {
+    "name": "(ECA) London Metropolitan University",
+    "country": "UK"
+  },
+  {
+    "name": "The University of Northampton1",
+    "country": "UK"
+  },
+  {
+    "name": "Sheffield Hallam University",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) Birmingham City University- International College",
+    "country": "UK"
+  },
+  {
+    "name": "Birmingham City University",
+    "country": "UK"
+  },
+  {
+    "name": "Leeds Beckett University",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) Leeds Beckett University, Leeds",
+    "country": "UK"
+  },
+  {
+    "name": "University of Wolverhampton",
+    "country": "UK"
+  },
+  {
+    "name": "Canterbury Christ Church University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Derby",
+    "country": "UK"
+  },
+  {
+    "name": "University of Reading",
+    "country": "UK"
+  },
+  {
+    "name": "Glion Institute of Higher Education",
+    "country": "UK"
+  },
+  {
+    "name": "Cranfield University",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) Anglia Ruskin University College",
+    "country": "UK"
+  },
+  {
+    "name": "Anglia Ruskin University (Chelmsford)",
+    "country": "UK"
+  },
+  {
+    "name": "Anglia Ruskin University (Cambridge)",
+    "country": "UK"
+  },
+  {
+    "name": "Anglia Ruskin University, London",
+    "country": "UK"
+  },
+  {
+    "name": "Anglia Ruskin University, Peterborough",
+    "country": "UK"
+  },
+  {
+    "name": "Anglia Ruskin University, Writtle",
+    "country": "UK"
+  },
+  {
+    "name": "Teesside University",
+    "country": "UK"
+  },
+  {
+    "name": "(STUDY GROUP) Teesside University International Study Centre1",
+    "country": "UK"
+  },
+  {
+    "name": "Teesside University (London)",
+    "country": "UK"
+  },
+  {
+    "name": "University of the West of Scotland, London",
+    "country": "UK"
+  },
+  {
+    "name": "University of the West of Scotland",
+    "country": "UK"
+  },
+  {
+    "name": "University of Staffordshire",
+    "country": "UK"
+  },
+  {
+    "name": "University of Staffordshire, London",
+    "country": "UK"
+  },
+  {
+    "name": "(QAHE) University of South Wales",
+    "country": "UK"
+  },
+  {
+    "name": "University of South Wales",
+    "country": "UK"
+  },
+  {
+    "name": "Cardiff Metropolitan University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Sunderland, Sunderland",
+    "country": "UK"
+  },
+  {
+    "name": "University of Sunderland, London",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) University of Sunderland",
+    "country": "UK"
+  },
+  {
+    "name": "University of Bedfordshire",
+    "country": "UK"
+  },
+  {
+    "name": "University of Chester",
+    "country": "UK"
+  },
+  {
+    "name": "University of Gloucestershire",
+    "country": "UK"
+  },
+  {
+    "name": "University of West London",
+    "country": "UK"
+  },
+  {
+    "name": "York St John University (York)",
+    "country": "UK"
+  },
+  {
+    "name": "York St John University (London)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Greater Manchester (Previously known as University of Bolton)",
+    "country": "UK"
+  },
+  {
+    "name": "Abertay University",
+    "country": "UK"
+  },
+  {
+    "name": "Liverpool Hope University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Suffolk, London",
+    "country": "UK"
+  },
+  {
+    "name": "St. Mary's University Twickenham, London1",
+    "country": "UK"
+  },
+  {
+    "name": "University of Wales Trinity Saint David, London",
+    "country": "UK"
+  },
+  {
+    "name": "University of Wales Trinity Saint David, Birmingham",
+    "country": "UK"
+  },
+  {
+    "name": "University of Wales Trinity Saint David, Swansea",
+    "country": "UK"
+  },
+  {
+    "name": "Leeds Trinity University",
+    "country": "UK"
+  },
+  {
+    "name": "(QAHE) Solent University",
+    "country": "UK"
+  },
+  {
+    "name": "Southampton Solent University",
+    "country": "UK"
+  },
+  {
+    "name": "University for the Creative Arts",
+    "country": "UK"
+  },
+  {
+    "name": "University College Birmingham",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Birmingham)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Chester)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Liverpool)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Manchester)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Norwich)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Online)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Sheffield",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Bristol)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Exeter)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Leeds)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (London, Bloomsbury)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Newcastle)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Nottingham)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Reading)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (Southampton)",
+    "country": "UK"
+  },
+  {
+    "name": "University of Law (London, Moorgate)",
+    "country": "UK"
+  },
+  {
+    "name": "BPP University",
+    "country": "UK"
+  },
+  {
+    "name": "Leeds Arts University",
+    "country": "UK"
+  },
+  {
+    "name": "Norwich University of the Arts",
+    "country": "UK"
+  },
+  {
+    "name": "Regent College London",
+    "country": "UK"
+  },
+  {
+    "name": "Regent's University London",
+    "country": "UK"
+  },
+  {
+    "name": "Bloomsbury Institute London",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) Manchester",
+    "country": "UK"
+  },
+  {
+    "name": "SP Jain London School of Management",
+    "country": "UK"
+  },
+  {
+    "name": "St George's, University of London",
+    "country": "UK"
+  },
+  {
+    "name": "The Engineering and Design Institute London",
+    "country": "UK"
+  },
+  {
+    "name": "Cambridge School of Visual & Performing Arts",
+    "country": "UK"
+  },
+  {
+    "name": "(NAVITAS) University Academy 92",
+    "country": "UK"
+  },
+  {
+    "name": "(KAPLAN) International College London",
+    "country": "UK"
+  },
+  {
+    "name": "(ONCAMPUS) Royal Veterinary College, University of London",
+    "country": "UK"
+  },
+  {
+    "name": "Bath Spa University",
+    "country": "UK"
+  },
+  {
+    "name": "University of Worcester",
+    "country": "UK"
+  },
+  {
+    "name": "De Montfort University, London",
+    "country": "UK"
+  },
+  {
+    "name": "Bath Spa University, London",
+    "country": "UK"
+  },
+  {
+    "name": "(MALVERN INTERNATIONAL) University of Wolverhampton",
+    "country": "UK"
+  },
+  {
+    "name": "(MALVERN INTERNATIONAL) University of Cumbria",
+    "country": "UK"
+  },
+  {
+    "name": "University of Leicester, Leicester, UK and The Apollo University, Chittoor, Andhra Pradesh, India",
+    "country": "UK"
+  },
+  {
+    "name": "University of South Wales, Newport, UK and RIIM, Pune, India",
+    "country": "UK"
+  },
+  {
+    "name": "Online Business School",
+    "country": "UK"
+  },
+  {
+    "name": "University of Cumbria",
+    "country": "UK"
+  },
+  {
+    "name": "University of Cumbria, Lancaster",
+    "country": "UK"
+  },
+  {
+    "name": "University of Cumbria, London",
+    "country": "UK"
+  },
+  {
+    "name": "BIMM University (Brighton)",
+    "country": "UK"
+  },
+  {
+    "name": "BIMM University (London)",
+    "country": "UK"
+  },
+  {
+    "name": "BIMM University (Birmingham)",
+    "country": "UK"
+  },
+  {
+    "name": "BIMM University (Bristol)",
+    "country": "UK"
+  },
+  {
+    "name": "BIMM University (Manchester)",
+    "country": "UK"
+  },
+  {
+    "name": "Health Science University",
+    "country": "UK"
+  },
+  {
+    "name": "(INTO) London World Education Centre",
+    "country": "UK"
+  },
+  {
+    "name": "Le - Cordon Bleu",
+    "country": "UK"
+  },
+  {
+    "name": "Istituto Marangoni",
+    "country": "UK"
+  },
+  {
+    "name": "Auckland University of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "University of Waikato",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Victoria University of Wellington",
+    "country": "New Zealand"
+  },
+  {
+    "name": "University of Auckland1",
+    "country": "New Zealand"
+  },
+  {
+    "name": "University of Canterbury",
+    "country": "New Zealand"
+  },
+  {
+    "name": "University of Otago",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Lincoln University",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Unitec Institute of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Massey University",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Wintec (Waikato Institute of Technology)",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Eastern Institute of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Otago Polytechnic",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Manukau Institute of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Universal College of Learning",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Nelson and Marlborough Institute of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Ara Institute of Canterbury",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Southern Institute of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Wellington Institute of Technology (WelTec)",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Whitireia New Zealand",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Western Institute of Technology at Taranaki (WITT)",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Toi Ohomai Institute of Technology",
+    "country": "New Zealand"
+  },
+  {
+    "name": "North Tec",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Pacific International Hotel Management School",
+    "country": "New Zealand"
+  },
+  {
+    "name": "New Zealand Management Academies (NZMA), Auckland",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Whitecliffe College",
+    "country": "New Zealand"
+  },
+  {
+    "name": "New Zealand Tertiary College (NZTC)",
+    "country": "New Zealand"
+  },
+  {
+    "name": "AcademyEX, Auckland",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Future Skills Academy",
+    "country": "New Zealand"
+  },
+  {
+    "name": "University of Waikato College",
+    "country": "New Zealand"
+  },
+  {
+    "name": "New Zealand Skills & Education",
+    "country": "New Zealand"
+  },
+  {
+    "name": "UC International College, Christchurch",
+    "country": "New Zealand"
+  },
+  {
+    "name": "New Zealand Industry Training Enterprise (NZITE)",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Le Cordon Bleu",
+    "country": "New Zealand"
+  },
+  {
+    "name": "New Zealand Airline Academy",
+    "country": "New Zealand"
+  },
+  {
+    "name": "Technical University of Munich, Singapore",
+    "country": "Singapore"
+  },
+  {
+    "name": "Singapore University of Technology and Design (SUTD)",
+    "country": "Singapore"
+  },
+  {
+    "name": "Curtin Singapore",
+    "country": "Singapore"
+  },
+  {
+    "name": "James Cook University (JCU) - Singapore",
+    "country": "Singapore"
+  },
+  {
+    "name": "PSB Academy",
+    "country": "Singapore"
+  },
+  {
+    "name": "SIM Global Education",
+    "country": "Singapore"
+  },
+  {
+    "name": "National University of Singapore(NUS)",
+    "country": "Singapore"
+  },
+  {
+    "name": "Management Development Institute of Singapore (MDIS)",
+    "country": "Singapore"
+  },
+  {
+    "name": "Kaplan Higher Education Academy (KHEA)",
+    "country": "Singapore"
+  },
+  {
+    "name": "EAIM- East Asia Institute of Management",
+    "country": "Singapore"
+  },
+  {
+    "name": "Kaplan Financial Education, Singapore",
+    "country": "Singapore"
+  },
+  {
+    "name": "Embry-Riddle Aeronautical University, Asia",
+    "country": "Singapore"
+  },
+  {
+    "name": "XCL World Academy",
+    "country": "Singapore"
+  },
+  {
+    "name": "S P Jain School of Global Management",
+    "country": "Singapore"
+  },
+  {
+    "name": "Nanyang Institute of Management",
+    "country": "Singapore"
+  },
+  {
+    "name": "Raffles College of Higher Education",
+    "country": "Singapore"
+  },
+  {
+    "name": "William Angliss",
+    "country": "Singapore"
+  },
+  {
+    "name": "University of Birmingham - Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "University of Wollongong - Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Heriot Watt University - Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Curtin University, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "BITS Pilani, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "De Montfort University, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Murdoch University - Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Rochester Institute of Technology Dubai (RIT Dubai)",
+    "country": "UAE"
+  },
+  {
+    "name": "American University of Ras Al Khaimah",
+    "country": "UAE"
+  },
+  {
+    "name": "Abu Dhabi University",
+    "country": "UAE"
+  },
+  {
+    "name": "Canadian University Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Middlesex University - Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Manipal Academy of Higher Education (MAHE), Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Istituto Marangoni, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "EM Normandie, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "University of Europe for Applied Sciences, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Dr. D. Y. Patil B-School, Dubai and Pune",
+    "country": "UAE"
+  },
+  {
+    "name": "American University in Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Hult International Business School (Dubai)",
+    "country": "UAE"
+  },
+  {
+    "name": "Emirates Aviation University",
+    "country": "UAE"
+  },
+  {
+    "name": "UK College of Business and Computing, Dubai1",
+    "country": "UAE"
+  },
+  {
+    "name": "Regent College, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Abu Dhabi Hospitality Academy Les Roches, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Global Business School, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Symbiosis International University, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "S P Jain School of Global Management- Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "University of Bolton Ras Al Khaimah, Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Bath Spa University, Ras Al-Khaimah",
+    "country": "UAE"
+  },
+  {
+    "name": "Institute of Business, Technology and Engineering (IBTE), Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "University of Hertfordshire, Sharjah",
+    "country": "UAE"
+  },
+  {
+    "name": "IDEA Academy Dubai",
+    "country": "UAE"
+  },
+  {
+    "name": "Trinity College Dublin",
+    "country": "Ireland"
+  },
+  {
+    "name": "University College Dublin",
+    "country": "Ireland"
+  },
+  {
+    "name": "University College Cork",
+    "country": "Ireland"
+  },
+  {
+    "name": "University of Galway, Ireland",
+    "country": "Ireland"
+  },
+  {
+    "name": "Dublin City University",
+    "country": "Ireland"
+  },
+  {
+    "name": "Maynooth University",
+    "country": "Ireland"
+  },
+  {
+    "name": "National College of Ireland",
+    "country": "Ireland"
+  },
+  {
+    "name": "Shannon College of Hotel Management",
+    "country": "Ireland"
+  },
+  {
+    "name": "University of Limerick",
+    "country": "Ireland"
+  },
+  {
+    "name": "Technological University Dublin",
+    "country": "Ireland"
+  },
+  {
+    "name": "RCSI University of Medicine and Health Sciences",
+    "country": "Ireland"
+  },
+  {
+    "name": "TUS: Midlands Midwest (Limerick)",
+    "country": "Ireland"
+  },
+  {
+    "name": "TUS: Midlands Midwest (Athlone)",
+    "country": "Ireland"
+  },
+  {
+    "name": "Munster Technological University",
+    "country": "Ireland"
+  },
+  {
+    "name": "Atlantic Technological University : Sligo",
+    "country": "Ireland"
+  },
+  {
+    "name": "Atlantic Technological University : Letterkenny",
+    "country": "Ireland"
+  },
+  {
+    "name": "Dublin Business School",
+    "country": "Ireland"
+  },
+  {
+    "name": "Griffith College",
+    "country": "Ireland"
+  },
+  {
+    "name": "Independent College, Dublin",
+    "country": "Ireland"
+  },
+  {
+    "name": "South East Technological University (SETU) : Carlow",
+    "country": "Ireland"
+  },
+  {
+    "name": "South East Technological University (SETU): Waterford",
+    "country": "Ireland"
+  },
+  {
+    "name": "Galway Business School",
+    "country": "Ireland"
+  },
+  {
+    "name": "Dublin International Foundation College",
+    "country": "Ireland"
+  },
+  {
+    "name": "(On Campus Ireland) UniHaven College",
+    "country": "Ireland"
+  },
+  {
+    "name": "Berlin School of Business and Innovation (BSBI), Berlin and Hamburg",
+    "country": "Germany"
+  },
+  {
+    "name": "SRH Berlin University of Applied Sciences",
+    "country": "Germany"
+  },
+  {
+    "name": "University of Europe for Applied Sciences",
+    "country": "Germany"
+  },
+  {
+    "name": "International University of Applied Sciences—IU",
+    "country": "Germany"
+  },
+  {
+    "name": "Arden University Berlin Study Center",
+    "country": "Germany"
+  },
+  {
+    "name": "EU Business School (Germany)",
+    "country": "Germany"
+  },
+  {
+    "name": "GISMA Business School Hochschule",
+    "country": "Germany"
+  },
+  {
+    "name": "Constructor University",
+    "country": "Germany"
+  },
+  {
+    "name": "Fresenius University of Applied Sciences",
+    "country": "Germany"
+  },
+  {
+    "name": "International School of Management",
+    "country": "Germany"
+  },
+  {
+    "name": "Macromedia University of Applied Sciences",
+    "country": "Germany"
+  },
+  {
+    "name": "CBS International Business School",
+    "country": "Germany"
+  },
+  {
+    "name": "SRH Hochschule Heidelberg, Heidelberg",
+    "country": "Germany"
+  },
+  {
+    "name": "Munich Business School",
+    "country": "Germany"
+  },
+  {
+    "name": "SRH Fernhochschule – The Distance Learning University",
+    "country": "Germany"
+  },
+  {
+    "name": "SRH Berlin University of Applied Sciences, Leipzig Campus",
+    "country": "Germany"
+  },
+  {
+    "name": "Northern Institute of Technology Management (NIT)",
+    "country": "Germany"
+  },
+  {
+    "name": "Steinbeis University",
+    "country": "Germany"
+  },
+  {
+    "name": "Media Design University of Applied Sciences",
+    "country": "Germany"
+  },
+  {
+    "name": "FOM Hochschule - University of Applied Sciences for Economics and Management",
+    "country": "Germany"
+  },
+  {
+    "name": "Lancaster University, Leipzig",
+    "country": "Germany"
+  },
+  {
+    "name": "EBS University",
+    "country": "Germany"
+  },
+  {
+    "name": "Schiller International University, Heidelberg Campus",
+    "country": "Germany"
+  },
+  {
+    "name": "ICN Business School, Berlin campus",
+    "country": "Germany"
+  },
+  {
+    "name": "PFH – Private University of Applied Sciences",
+    "country": "Germany"
+  },
+  {
+    "name": "EIIE Eurasia Institute for International Education GmbH",
+    "country": "Germany"
+  },
+  {
+    "name": "New European College",
+    "country": "Germany"
+  },
+  {
+    "name": "Halmstad University",
+    "country": "Sweeden"
+  },
+  {
+    "name": "Linnaeus University",
+    "country": "Sweeden"
+  },
+  {
+    "name": "Jonkoping University",
+    "country": "Sweeden"
+  },
+  {
+    "name": "Dalarna University",
+    "country": "Sweeden"
+  },
+  {
+    "name": "University of Skövde",
+    "country": "Sweeden"
+  },
+  {
+    "name": "Kristianstad University",
+    "country": "Sweeden"
+  },
+  {
+    "name": "Karlstad University, Karlstad",
+    "country": "Sweeden"
+  },
+  {
+    "name": "University West",
+    "country": "Sweeden"
+  },
+  {
+    "name": "University of Twente, Enschede",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Radboud University",
+    "country": "Netherlands"
+  },
+  {
+    "name": "TIO University of Applied Sciences",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Wittenborg University of Applied Sciences",
+    "country": "Netherlands"
+  },
+  {
+    "name": "The Hague University of Applied Sciences through The Hague Pathway College",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Global School for Entrepreneurship, Haarlem Campus",
+    "country": "Netherlands"
+  },
+  {
+    "name": "University of Twente through Twente Pathway College",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Webster Vienna Private University",
+    "country": "Austria"
+  },
+  {
+    "name": "Modul University",
+    "country": "Austria"
+  },
+  {
+    "name": "International Business School",
+    "country": "Austria"
+  },
+  {
+    "name": "Aarhus University",
+    "country": "Denmark"
+  },
+  {
+    "name": "University of Southern Denmark, Odense and Sonderborg Campus",
+    "country": "Denmark"
+  },
+  {
+    "name": "VIA University College",
+    "country": "Denmark"
+  },
+  {
+    "name": "IBA Kolding, Denmark",
+    "country": "Denmark"
+  },
+  {
+    "name": "LUT University, Lappeenranta",
+    "country": "Finland"
+  },
+  {
+    "name": "LAB University of Applied Sciences",
+    "country": "Finland"
+  },
+  {
+    "name": "Aalto University",
+    "country": "Finland"
+  },
+  {
+    "name": "University of Vaasa",
+    "country": "Finland"
+  },
+  {
+    "name": "University of Turku",
+    "country": "Finland"
+  },
+  {
+    "name": "Tampere University",
+    "country": "Finland"
+  },
+  {
+    "name": "University of Eastern Finland",
+    "country": "Finland"
+  },
+  {
+    "name": "University of Jyväskylä",
+    "country": "Finland"
+  },
+  {
+    "name": "Hanken School of Economics",
+    "country": "Finland"
+  },
+  {
+    "name": "Metropolia University of Applied Science",
+    "country": "Finland"
+  },
+  {
+    "name": "Turku University of Applied Sciences",
+    "country": "Finland"
+  },
+  {
+    "name": "Satakunta University of Applied Sciences - SAMK",
+    "country": "Finland"
+  },
+  {
+    "name": "Karelia University of Applied Sciences",
+    "country": "Finland"
+  },
+  {
+    "name": "Arcada University of Applied Sciences",
+    "country": "Finland"
+  },
+  {
+    "name": "Tampere University of Applied Sciences (TAMK), Tampere",
+    "country": "Finland"
+  },
+  {
+    "name": "University of Padua",
+    "country": "Italy"
+  },
+  {
+    "name": "LUISS Guido Carli",
+    "country": "Italy"
+  },
+  {
+    "name": "Guglielmo Marconi University",
+    "country": "Italy"
+  },
+  {
+    "name": "Istituto Marangoni",
+    "country": "Italy"
+  },
+  {
+    "name": "NABA-Nuova Accademia Di Belle Arti",
+    "country": "Italy"
+  },
+  {
+    "name": "DOMUS Academy",
+    "country": "Italy"
+  },
+  {
+    "name": "Istituto Europeo di Design - IED",
+    "country": "Italy"
+  },
+  {
+    "name": "Polimi Graduate School of Management",
+    "country": "Italy"
+  },
+  {
+    "name": "University of Debrecen",
+    "country": "Hungary"
+  },
+  {
+    "name": "University of Pecs",
+    "country": "Hungary"
+  },
+  {
+    "name": "Budapest University of Economics and Business",
+    "country": "Hungary"
+  },
+  {
+    "name": "Budapest Metropolitan University of Applied Science",
+    "country": "Hungary"
+  },
+  {
+    "name": "International Business School (IBS)",
+    "country": "Hungary"
+  },
+  {
+    "name": "Wekerle Business School",
+    "country": "Hungary"
+  },
+  {
+    "name": "Hungarian University of Sports Science",
+    "country": "Hungary"
+  },
+  {
+    "name": "University of Zurich",
+    "country": "Switzerland"
+  },
+  {
+    "name": "EU Business School, Switzerland",
+    "country": "Switzerland"
+  },
+  {
+    "name": "GLION Institute of Higher Education",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Swiss Hotel Management School (SHMS)",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Geneva Business School, Switzerland",
+    "country": "Switzerland"
+  },
+  {
+    "name": "International Institute in Geneva",
+    "country": "Switzerland"
+  },
+  {
+    "name": "American Institute of Applied Sciences in Switzerland",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Culinary Arts Academy (CAA)",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Hotel & Tourism Management Institute Switzerland (HTMi)",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Les Roches",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Swiss School of Business and Management (SSBM), Geneva",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Swiss Education Academy",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Business & Hotel Management School (BHMS)",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Cesar Ritz",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Swiss Educational College, Weggies",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Bella Vista Institute of Higher Education Switzerland, Altdorf",
+    "country": "Switzerland"
+  },
+  {
+    "name": "GLION Institute of Higher Education and S P Jain School of Global Management, India",
+    "country": "Switzerland"
+  },
+  {
+    "name": "International Management Institute",
+    "country": "Switzerland"
+  },
+  {
+    "name": "EHL Swiss School of Tourism and Hospitality",
+    "country": "Switzerland"
+  },
+  {
+    "name": "Hotel Institute Montreux (HIM)",
+    "country": "Switzerland"
+  },
+  {
+    "name": "EHL Hospitality Business School, Lausanne",
+    "country": "Switzerland"
+  },
+  {
+    "name": "UCAM International1",
+    "country": "Spain"
+  },
+  {
+    "name": "Universidad Europea",
+    "country": "Spain"
+  },
+  {
+    "name": "C3S Business School, Barcelona",
+    "country": "Spain"
+  },
+  {
+    "name": "Barcelona Technology School",
+    "country": "Spain"
+  },
+  {
+    "name": "EU Business School (Spain)",
+    "country": "Spain"
+  },
+  {
+    "name": "Swiss Business School",
+    "country": "Spain"
+  },
+  {
+    "name": "LCI Barcelona",
+    "country": "Spain"
+  },
+  {
+    "name": "Campus Spain",
+    "country": "Spain"
+  },
+  {
+    "name": "Instituto Europeo di Design - IED",
+    "country": "Spain"
+  },
+  {
+    "name": "Geneva Business School",
+    "country": "Spain"
+  },
+  {
+    "name": "Schiller International University, Madrid Campus",
+    "country": "Spain"
+  },
+  {
+    "name": "ENAE Business School",
+    "country": "Spain"
+  },
+  {
+    "name": "Les Roches, Marbella Campus",
+    "country": "Spain"
+  },
+  {
+    "name": "IHMGS, International Hotel Management Gastronomy School",
+    "country": "Spain"
+  },
+  {
+    "name": "Vilnius University",
+    "country": "Lithuania"
+  },
+  {
+    "name": "Kazimieras Simonavicius University, Vilnius",
+    "country": "Lithuania"
+  },
+  {
+    "name": "University of Nicosia",
+    "country": "Cyprus"
+  },
+  {
+    "name": "Neapolis University, Pafos",
+    "country": "Cyprus"
+  },
+  {
+    "name": "Frederick University Cyprus",
+    "country": "Cyprus"
+  },
+  {
+    "name": "Coventry University, Wroclaw",
+    "country": "Poland"
+  },
+  {
+    "name": "Warsaw University of Business and Psychology",
+    "country": "Poland"
+  },
+  {
+    "name": "Monash University, Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Heriot-Watt University - Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "University of Southampton, Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "University of Wollongong, Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "University of Nottingham - Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Taylor's University",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Swinburne University of Technology, Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Raffles University, Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "MDIS Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Asia Pacific University of Technology & Innovation, Kaula Lumpur",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Sunway Le Cordon Bleu (Renowned hospitality school)",
+    "country": "Malaysia"
+  },
+  {
+    "name": "Raffles College of Higher Education, Malaysia",
+    "country": "Malaysia"
+  },
+  {
+    "name": "United International College, China",
+    "country": "China"
+  },
+  {
+    "name": "University of Nottingham, Ningbo, China",
+    "country": "China"
+  },
+  {
+    "name": "Tokyo International University",
+    "country": "Japan"
+  },
+  {
+    "name": "Kudan Institute of Japanese language & Culture",
+    "country": "Japan"
+  },
+  {
+    "name": "International College of Liberal Arts, Kofu",
+    "country": "Japan"
+  },
+  {
+    "name": "National Research Nuclear University (MEPhI)",
+    "country": "Russia"
+  },
+  {
+    "name": "Synergy University, Moscow",
+    "country": "Russia"
+  },
+  {
+    "name": "George Mason University- Korea",
+    "country": "South Korea"
+  },
+  {
+    "name": "Woosong University, South Korea",
+    "country": "South Korea"
+  },
+  {
+    "name": "International University of Monaco",
+    "country": "Monacco"
+  }
+]
