@@ -1,21 +1,9 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import NavBar from './NavBar'
 import universitiesData from '../data/universities.json'
 
-const countries = [
-  { name: "All Countries", code: "ALL", flag: "🌐", count: 0 },
-  { name: "USA", code: "USA", flag: "🇺🇸", count: 125 },
-  { name: "UK", code: "UK", flag: "🇬🇧", count: 89 },
-  { name: "Canada", code: "CAN", flag: "🇨🇦", count: 67 },
-  { name: "Australia", code: "AUS", flag: "🇦🇺", count: 54 },
-  { name: "Germany", code: "GER", flag: "🇩🇪", count: 43 },
-  { name: "France", code: "FRA", flag: "🇫🇷", count: 38 },
-  { name: "Singapore", code: "SG", flag: "🇸🇬", count: 12 },
-  { name: "New Zealand", code: "NZ", flag: "🇳🇿", count: 18 },
-]
-
-
+// Static color arrays (outside component)
 const cardColors = [
   'bg-green-600', 
   'bg-pink-500', 
@@ -52,6 +40,35 @@ export default function UniversitiesGrid() {
   const [country, setCountry] = useState('ALL')
   const [view, setView] = useState<'grid' | 'list'>('grid')
 
+  // Move country generation inside the component as a useMemo hook
+  const countries = useMemo(() => {
+    // Count universities by country
+    const countryCount: Record<string, number> = {};
+    universitiesData.forEach(uni => {
+      countryCount[uni.country] = (countryCount[uni.country] || 0) + 1;
+    });
+    
+    // Create country objects with flags
+    const countryFlags: Record<string, string> = {
+      "USA": "🇺🇸", "UK": "🇬🇧", "Canada": "🇨🇦", "Australia": "🇦🇺", 
+      "Germany": "🇩🇪", "France": "🇫🇷", "Singapore": "🇸🇬", "New Zealand": "🇳🇿",
+      "India": "🇮🇳", "China": "🇨🇳", "Japan": "🇯🇵", "South Korea": "🇰🇷",
+      "Malaysia": "🇲🇾", "UAE": "🇦🇪", "Russia": "🇷🇺", "Spain": "🇪🇸",
+      "Italy": "🇮🇹", "Netherlands": "🇳🇱", "Sweden": "🇸🇪", "Switzerland": "🇨🇭"
+    };
+    
+    // Create country list with All Countries option first
+    return [
+      { name: "All Countries", code: "ALL", flag: "🌐", count: universitiesData.length },
+      ...Object.entries(countryCount).map(([name, count]) => ({
+        name,
+        code: name,
+        flag: countryFlags[name] || "🏳️",
+        count
+      })).sort((a, b) => b.count - a.count) // Sort by count descending
+    ];
+  }, []);
+
   const filteredUniversities = universitiesData.filter(u =>
     (country === 'ALL' || u.country === country) &&
     (u.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -60,10 +77,11 @@ export default function UniversitiesGrid() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <NavBar />
       {/* Hero/Intro Section */}
-      <section className="w-full bg-gradient-to-br from-blue-800 via-purple-600 to-pink-400 py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mb-8">
+      <section className="w-full bg-gradient-to-br from-blue-400 via-red-300 to-gray-400  py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mb-8 mt-12">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-center mb-4">
-          Explore Our Supported <span className="text-yellow-300">Colleges Globally</span>
+          Explore Our Supported <span className="text-blue-700">Colleges Globally</span>
         </h1>
         <p className="text-lg sm:text-xl text-white/90 text-center mb-8 max-w-2xl">
           Discover world-class universities and shape your future with expert guidance
@@ -142,23 +160,34 @@ export default function UniversitiesGrid() {
             const colorIdx = idx % cardColors.length
             const bgColor = cardColors[colorIdx]
             const dotColor = dotColors[colorIdx]
+            // Gradient backgrounds matching icon color
+            const gradients = [
+              'from-green-50 to-green-100',
+              'from-pink-50 to-pink-100',
+              'from-orange-50 to-orange-100',
+              'from-blue-50 to-blue-100',
+              'from-purple-50 to-purple-100',
+              'from-blue-100 to-blue-200'
+            ]
+            const gradient = gradients[colorIdx]
             // Get first valid alphabet for icon text
             const match = u.name.match(/[A-Za-z]/)
             const iconText = match ? match[0].toUpperCase() : '?'
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl shadow p-6 flex flex-col gap-4 items-start relative"
+                className={`group bg-white rounded-2xl shadow p-6 flex flex-col gap-4 items-start relative transition-transform duration-300 hover:rotate-[2deg] hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:${gradient}`}
+                style={{ perspective: '600px' }}
               >
                 {/* Colored Rectangle with Initial */}
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-bold ${bgColor} shadow-lg`}>
                   {iconText}
                 </div>
-                {/* Dots top right */}
+                {/* Animated Dots top right */}
                 <div className="absolute top-6 right-6 flex gap-1">
-                  <span className="w-2 h-2 rounded-full bg-pink-400 inline-block"></span>
-                  <span className="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
-                  <span className="w-2 h-2 rounded-full bg-purple-400 inline-block"></span>
+                  <span className="w-2 h-2 rounded-full bg-pink-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
+                  <span className="w-2 h-2 rounded-full bg-blue-400 inline-block transition-all duration-300 group-hover:animate-pulse"></span>
+                  <span className="w-2 h-2 rounded-full bg-purple-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
                 </div>
                 {/* University Name */}
                 <div className="font-bold text-lg text-gray-900 mt-2">{u.name}</div>
@@ -167,8 +196,10 @@ export default function UniversitiesGrid() {
                   <span className={`w-3 h-3 rounded-full ${dotColor}`}></span>
                   <span className="uppercase text-sm font-semibold text-gray-700">{u.country}</span>
                 </div>
-                {/* Corner decoration */}
-                <span className="absolute right-0 bottom-0 w-8 h-8 rounded-tl-2xl bg-purple-100"></span>
+                {/* Corner decoration – ¼ circle */}
+                <span
+                  className="absolute right-0 bottom-0 w-8 h-8 rounded-tl-3xl bg-purple-100 transition-all duration-100 group-hover:w-10 group-hover:h-10"
+                />
               </div>
             )
           })}
