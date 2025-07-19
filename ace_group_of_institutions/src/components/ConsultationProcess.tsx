@@ -9,7 +9,7 @@ export default function ConsultationProcess() {
       <NavBar />
       
       {/* Hero Section with Gradient Background */}
-      <section className="relative w-full bg-gradient-to-br from-pink-600 via-red-500 to-blue-700 py-24 px-4">
+      <section className="relative w-full bg-gradient-to-br from-pink-500 via-red-500 to-blue-600 py-24 px-4 mt-16">
         <div className="absolute inset-0 bg-black/20"></div> {/* Overlay for better text readability */}
         
         {/* Floating Dots/Circles for visual effect */}
@@ -54,7 +54,7 @@ export default function ConsultationProcess() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* College Branding Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105">
+            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
               <div className="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mb-6 mx-auto">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-pink-600">
                   <path d="M3 21h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18V7H3v2zm0-6v2h18V3H3z" fill="currentColor"/>
@@ -68,7 +68,7 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Loan Assistance Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105">
+            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
               <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6 mx-auto">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-blue-600">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1.93.82 1.62 2.02 1.62 1.19 0 1.78-.63 1.78-1.53 0-.9-.59-1.46-1.95-1.79l-1.42-.34c-1.96-.49-2.99-1.61-2.99-3.12 0-1.72 1.39-2.84 3.2-3.14V5h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39h-1.85c-.1-.92-.72-1.62-1.74-1.62-1.11 0-1.79.6-1.79 1.48 0 .81.6 1.31 1.95 1.64l1.42.35c1.99.48 2.99 1.61 2.99 3.16 0 1.79-1.39 2.87-3.16 3.16z" fill="currentColor"/>
@@ -82,7 +82,7 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Accommodation Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105">
+            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
               <div className="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mb-6 mx-auto">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-pink-600">
                   <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" fill="currentColor"/>
@@ -96,7 +96,7 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Expert Consulting Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105">
+            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
               <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6 mx-auto">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-blue-600">
                   <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
@@ -125,7 +125,7 @@ export default function ConsultationProcess() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Visa & Immigration */}
-            <div className="bg-white rounded-xl shadow-md p-6">
+            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
               <div className="mb-6 rounded-xl overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1556741533-6e6a62bd8b49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
@@ -172,7 +172,7 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Language & Test Prep */}
-            <div className="bg-white rounded-xl shadow-md p-6">
+            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
               <div className="mb-6 rounded-xl overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
@@ -218,7 +218,7 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Loan & Accommodation */}
-            <div className="bg-white rounded-xl shadow-md p-6">
+            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
               <div className="mb-6 rounded-xl overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
@@ -655,10 +655,10 @@ export default function ConsultationProcess() {
       
       {/* CTA Section */}
       <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto bg-gradient-to-r from-pink-500 to-blue-600 rounded-2xl p-10 text-center text-white shadow-xl">
+        <div className="max-w mx-auto bg-gradient-to-r from-pink-500 to-blue-600 rounded-2xl p-10 text-center text-white shadow-xl">
           <h2 className="text-3xl font-bold mb-4">Ready to Begin Your Education Journey?</h2>
           <p className="text-xl mb-8 opacity-90">
-            Schedule a free consultation with our education experts and take the first step towards your dream university.
+            Schedule a free consuldtation with our education experts and take the first step towards your dream university.
           </p>
           <button className="bg-white text-pink-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition duration-300">
             Book Free Consultation

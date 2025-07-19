@@ -15,9 +15,9 @@ const CTA_TEXT = 'Contact Us'
 const CTA_HREF = '/Contact'
 
 const NavBar: React.FC = () => (
-  <nav className="fixed top-0 left-0 w-full flex items-center justify-between px-8 py-4 bg-red-300 shadow-md z-50">
+  <nav className="fixed top-0 left-0 w-full flex items-center justify-between px-8 py-4 bg-white/20 backdrop-filter backdrop-blur-xl border-b border-white/30 shadow-[0_4px_30px_rgba(0,0,0,0.1)] z-50">
     {/* Logo/Title */}
-    <Link href="/" className="flex items-center gap-2">
+    <Link href="/" className="flex items-center gap-4"> {/* Increased gap from 2 to 4 */}
       <div className="relative w-8 h-8 overflow-visible">
         <Image
           src={LOGO_SRC}
@@ -27,7 +27,7 @@ const NavBar: React.FC = () => (
           style={{ objectFit: 'contain' }}
         />
       </div>
-      <span className="text-lg font-semibold">
+      <span className=" text-2xl font-semibold text-gray-800">
         {TITLE}
       </span>
     </Link>
@@ -38,9 +38,9 @@ const NavBar: React.FC = () => (
         <li key={link.href}>
           <Link
             href={link.href}
-            className="relative text-gray-700 hover:text-red-600 transition-colors duration-300
+            className="relative text-black font-medium hover:text-gray-900 transition-colors duration-300
                        after:content-[''] after:absolute after:left-0 after:bottom-[-4px]
-                       after:h-[2px] after:w-full after:bg-red-600
+                       after:h-[2px] after:w-full after:bg-pink-600
                        after:transform after:scale-x-0 after:origin-center
                        after:transition-transform after:duration-300
                        hover:after:scale-x-100"
@@ -54,7 +54,7 @@ const NavBar: React.FC = () => (
     {/* CTA Button */}
     <Link
       href={CTA_HREF}
-      className="bg-red-600 text-white px-4 py-2 rounded-[10px] hover:bg-red-700 transition"
+      className="bg-gradient-to-r from-red-600  to-red-400 text-black font-bold px-6 py-2 rounded-full shadow-md hover:shadow-lg hover:shadow-pink-200/30 hover:scale-105 transition-all duration-300"
     >
       {CTA_TEXT}
     </Link>

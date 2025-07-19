@@ -1,10 +1,24 @@
 
 1. Nav bar
-    Logo Alignment
-    Check for fonts
-    Compnay Name font color on hover
-    Button name change
-    Click should go to each section
+    Contact US button link & UI
+    Active Page Highlight
+Hero section
+    change country background image
+Journey content
+Form validation and sending
+Shortcuts correct data
+hero section content
+update success stories in Universities
+training page - give recent data
+consultancy page -
+    button & down arrow navigation
+    Available in Top Majors - UI
+    Update Step by Step process
+    reviews 
+    form 
+
+
+
 2. Create course details page
     done
     add sitemap later
