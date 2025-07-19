@@ -2,6 +2,8 @@
 import React, { useState, useMemo } from 'react'
 import NavBar from './NavBar'
 import universitiesData from '../data/universities.json'
+import ContactForm from './ContactForm'
+import NavigationShortcuts from './NavigationShortcuts'
 
 // Static color arrays (outside component)
 const cardColors = [
@@ -19,6 +21,16 @@ const dotColors = [
   'bg-blue-400',
   'bg-purple-400',
   'bg-blue-800'
+]
+
+// Array of title gradients
+const titleGradients = [
+  'from-green-600 to-green-800',
+  'from-pink-500 to-purple-600',
+  'from-orange-500 to-red-600',
+  'from-blue-500 to-blue-700',
+  'from-purple-500 to-purple-700',
+  'from-blue-600 to-indigo-700'
 ]
 
 // Helper for country color and icon
@@ -155,55 +167,129 @@ export default function UniversitiesGrid() {
       <section className="w-full max-w-6xl mx-auto px-2 sm:px-0 mt-10">
         <h2 className="text-2xl font-bold mb-4">All Universities</h2>
         <div className="mb-4 text-gray-600">{filteredUniversities.length} universities found</div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {filteredUniversities.map((u, idx) => {
-            const colorIdx = idx % cardColors.length
-            const bgColor = cardColors[colorIdx]
-            const dotColor = dotColors[colorIdx]
-            // Gradient backgrounds matching icon color
-            const gradients = [
-              'from-green-50 to-green-100',
-              'from-pink-50 to-pink-100',
-              'from-orange-50 to-orange-100',
-              'from-blue-50 to-blue-100',
-              'from-purple-50 to-purple-100',
-              'from-blue-100 to-blue-200'
-            ]
-            const gradient = gradients[colorIdx]
-            // Get first valid alphabet for icon text
-            const match = u.name.match(/[A-Za-z]/)
-            const iconText = match ? match[0].toUpperCase() : '?'
-            return (
-              <div
-                key={idx}
-                className={`group bg-white rounded-2xl shadow p-6 flex flex-col gap-4 items-start relative transition-transform duration-300 hover:rotate-[2deg] hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:${gradient}`}
-                style={{ perspective: '600px' }}
-              >
-                {/* Colored Rectangle with Initial */}
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-bold ${bgColor} shadow-lg`}>
-                  {iconText}
+        
+        {view === 'grid' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {filteredUniversities.map((u, idx) => {
+              const colorIdx = idx % cardColors.length
+              const bgColor = cardColors[colorIdx]
+              const dotColor = dotColors[colorIdx]
+              // Gradient backgrounds matching icon color
+              const gradients = [
+                'from-green-50 to-green-100',
+                'from-pink-50 to-pink-100',
+                'from-orange-50 to-orange-100',
+                'from-blue-50 to-blue-100',
+                'from-purple-50 to-purple-100',
+                'from-blue-100 to-blue-200'
+              ]
+              const gradient = gradients[colorIdx]
+              // Text gradient for title
+              const titleGradient = titleGradients[colorIdx]
+              // Get first valid alphabet for icon text
+              const match = u.name.match(/[A-Za-z]/)
+              const iconText = match ? match[0].toUpperCase() : '?'
+              return (
+                <div
+                  key={idx}
+                  className={`group bg-white rounded-2xl shadow p-6 flex flex-col gap-4 items-start relative transition-transform duration-300 hover:rotate-[2deg] hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:${gradient}`}
+                  style={{ perspective: '600px' }}
+                >
+                  {/* Colored Rectangle with Initial */}
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-bold ${bgColor} shadow-lg`}>
+                    {iconText}
+                  </div>
+                  {/* Animated Dots top right */}
+                  <div className="absolute top-6 right-6 flex gap-1">
+                    <span className="w-2 h-2 rounded-full bg-pink-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
+                    <span className="w-2 h-2 rounded-full bg-blue-400 inline-block transition-all duration-300 group-hover:animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-purple-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
+                  </div>
+                  {/* University Name with gradient text on hover */}
+                  <div className="font-bold text-lg text-gray-900 mt-2 transition-colors duration-300 group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:text-transparent group-hover:from-red-600 group-hover:via-blue-500 group-hover:to-purple-500">
+                    {u.name}
+                  </div>
+                  {/* Country */}
+                  <div className="flex items-center gap-2 mt-2">
+                    <span className={`w-3 h-3 rounded-full ${dotColor}`}></span>
+                    <span className="uppercase text-sm font-semibold text-gray-700">{u.country}</span>
+                  </div>
+                  {/* Corner decoration – ¼ circle */}
+                  <span
+                    className="absolute right-0 bottom-0 w-8 h-8 rounded-tl-3xl bg-purple-100 transition-all duration-100 group-hover:w-10 group-hover:h-10"
+                  />
                 </div>
-                {/* Animated Dots top right */}
-                <div className="absolute top-6 right-6 flex gap-1">
-                  <span className="w-2 h-2 rounded-full bg-pink-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
-                  <span className="w-2 h-2 rounded-full bg-blue-400 inline-block transition-all duration-300 group-hover:animate-pulse"></span>
-                  <span className="w-2 h-2 rounded-full bg-purple-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-6">
+            {filteredUniversities.map((u, idx) => {
+              const colorIdx = idx % cardColors.length
+              const bgColor = cardColors[colorIdx]
+              const dotColor = dotColors[colorIdx]
+              // Get first valid alphabet for icon text
+              const match = u.name.match(/[A-Za-z]/)
+              const iconText = match ? match[0].toUpperCase() : '?'
+              
+              // Get country style
+              const countryStyle = countryStyles[u.country] || countryStyles.default
+              
+              // Gradient backgrounds matching icon color for hover effects
+              const gradients = [
+                'from-green-50 to-green-100',
+                'from-pink-50 to-pink-100',
+                'from-orange-50 to-orange-100',
+                'from-blue-50 to-blue-100',
+                'from-purple-50 to-purple-100',
+                'from-blue-100 to-blue-200'
+              ]
+              const gradient = gradients[colorIdx]
+              
+              // Text gradient for title
+              const titleGradient = titleGradients[colorIdx]
+              
+              return (
+                <div
+                  key={idx}
+                  className={`group bg-white rounded-xl shadow-sm p-6 py-7 flex items-center justify-between relative transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:bg-gradient-to-br hover:${gradient}`}
+                  style={{ perspective: '600px' }}
+                >
+                  <div className="flex items-center gap-6">
+                    {/* Colored Rectangle with Initial */}
+                    <div className={`w-14 h-14 rounded-lg flex items-center justify-center text-white text-xl font-bold ${bgColor} shadow-lg transition-transform duration-300 group-hover:rotate-[8deg] transform`}>
+                      {iconText}
+                    </div>
+                    
+                    <div className="space-y-2">
+                      {/* University Name with gradient text on hover */}
+                      <div className="font-bold text-lg text-gray-900 transition-colors duration-300 group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:text-transparent group-hover:from-blue-600 group-hover:to-purple-500">
+                        {u.name}
+                      </div>
+                      {/* Country */}
+                      <div className="flex items-center gap-2">
+                        <span className={`w-3 h-3 rounded-full ${countryStyle.dot}`}></span>
+                        <span className="uppercase text-sm text-gray-700">{u.country}</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Animated Dots on the right side */}
+                  <div className="flex gap-1">
+                    <span className="w-2 h-2 rounded-full bg-pink-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
+                    <span className="w-2 h-2 rounded-full bg-blue-400 inline-block transition-all duration-300 group-hover:animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-purple-400 inline-block transition-all duration-300 group-hover:animate-bounce"></span>
+                  </div>
+                  
+                  {/* Corner decoration – ¼ circle */}
+                  <span
+                    className="absolute right-0 bottom-0 w-6 h-6 rounded-tl-3xl bg-purple-100 transition-all duration-100 group-hover:w-8 group-hover:h-8"
+                  />
                 </div>
-                {/* University Name */}
-                <div className="font-bold text-lg text-gray-900 mt-2">{u.name}</div>
-                {/* Country */}
-                <div className="flex items-center gap-2 mt-2">
-                  <span className={`w-3 h-3 rounded-full ${dotColor}`}></span>
-                  <span className="uppercase text-sm font-semibold text-gray-700">{u.country}</span>
-                </div>
-                {/* Corner decoration – ¼ circle */}
-                <span
-                  className="absolute right-0 bottom-0 w-8 h-8 rounded-tl-3xl bg-purple-100 transition-all duration-100 group-hover:w-10 group-hover:h-10"
-                />
-              </div>
-            )
-          })}
-        </div>
+              )
+            })}
+          </div>
+        )}
       </section>
       {/* Success Stories Section */}
       <section className="w-full bg-[#f6f6fb] py-16 px-2 sm:px-0 flex flex-col items-center justify-center">
@@ -301,7 +387,9 @@ export default function UniversitiesGrid() {
             </div>
           </div>
         </div>
+        
       </section>
+      <NavigationShortcuts  />
       {/* Floating Book Free Counseling Button */}
       <button
         className="fixed z-50 right-6 bottom-6 flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-white shadow-lg bg-gradient-to-r from-pink-500 to-blue-500 hover:from-pink-600 hover:to-blue-600 transition-all text-base"
