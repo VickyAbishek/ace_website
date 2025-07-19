@@ -15,12 +15,22 @@ const countries = [
   { name: "New Zealand", code: "NZ", flag: "🇳🇿", count: 18 },
 ]
 
-// Color palette from the image (green, red, orange, blue, purple)
+
 const cardColors = [
-  'bg-green-400', 'bg-red-400', 'bg-orange-400', 'bg-blue-500', 'bg-purple-400'
+  'bg-green-600', 
+  'bg-pink-500', 
+  'bg-orange-500',
+  'bg-blue-500',  
+  'bg-purple-500',
+  'bg-blue-700'
 ]
 const dotColors = [
-  'bg-green-500', 'bg-pink-500', 'bg-orange-500', 'bg-blue-600', 'bg-purple-500'
+  'bg-green-500',
+  'bg-pink-400',
+  'bg-orange-400',
+  'bg-blue-400',
+  'bg-purple-400',
+  'bg-blue-800'
 ]
 
 // Helper for country color and icon
@@ -129,18 +139,20 @@ export default function UniversitiesGrid() {
         <div className="mb-4 text-gray-600">{filteredUniversities.length} universities found</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {filteredUniversities.map((u, idx) => {
-            // Pick a random color for each card
-            const colorIdx = Math.floor(Math.random() * cardColors.length)
+            const colorIdx = idx % cardColors.length
             const bgColor = cardColors[colorIdx]
             const dotColor = dotColors[colorIdx]
+            // Get first valid alphabet for icon text
+            const match = u.name.match(/[A-Za-z]/)
+            const iconText = match ? match[0].toUpperCase() : '?'
             return (
               <div
                 key={idx}
                 className="bg-white rounded-2xl shadow p-6 flex flex-col gap-4 items-start relative"
               >
                 {/* Colored Rectangle with Initial */}
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-bold ${bgColor}`}>
-                  {u.name[0]}
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl font-bold ${bgColor} shadow-lg`}>
+                  {iconText}
                 </div>
                 {/* Dots top right */}
                 <div className="absolute top-6 right-6 flex gap-1">
