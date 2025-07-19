@@ -51,6 +51,7 @@ export default function UniversitiesGrid() {
   const [search, setSearch] = useState('')
   const [country, setCountry] = useState('ALL')
   const [view, setView] = useState<'grid' | 'list'>('grid')
+  const [showCounselingForm, setShowCounselingForm] = useState(false)
 
   // Move country generation inside the component as a useMemo hook
   const countries = useMemo(() => {
@@ -93,17 +94,17 @@ export default function UniversitiesGrid() {
       {/* Hero/Intro Section */}
       <section className="w-full bg-gradient-to-br from-blue-400 via-red-300 to-gray-400  py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mb-8 mt-12">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-center mb-4">
-          Explore Our Supported <span className="text-blue-700">Colleges Globally</span>
+          Discover Our Partner Colleges <span className="text-blue-700">Worldwide</span>
         </h1>
         <p className="text-lg sm:text-xl text-white/90 text-center mb-8 max-w-2xl">
           Discover world-class universities and shape your future with expert guidance
         </p>
         <div className="flex flex-col sm:flex-row gap-6 items-center justify-center text-white/90 text-lg">
           <span className="flex items-center gap-2">
-            🎓 <span className="font-bold">500+</span> Universities
+            🎓 <span className="font-bold">1000+</span> Universities
           </span>
           <span className="flex items-center gap-2">
-            👥 <span className="font-bold">50+</span> Countries
+            👥 <span className="font-bold">25+</span> Countries
           </span>
           <span className="flex items-center gap-2">
             📖 <span className="font-bold">1000+</span> Courses
@@ -111,8 +112,8 @@ export default function UniversitiesGrid() {
         </div>
       </section>
       {/* Search and Filters */}
-      <section className="w-full max-w-6xl mx-auto px-2 sm:px-0 mt-[-40px]">
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-white rounded-xl shadow p-4">
+      <section className="w-full max-w-7xl mx-auto px-2 sm:px-0 mt-[-40px]">
+        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-gray-100 rounded-xl shadow p-4">
           <input
             type="text"
             value={search}
@@ -147,7 +148,7 @@ export default function UniversitiesGrid() {
           </div>
         </div>
         {/* Country Filter Buttons */}
-        <div className="flex flex-wrap gap-2 mt-6">
+        <div className="flex flex-wrap gap-2 mt-6 rounded-xl">
           {countries.map(c => (
             <button
               key={c.code}
@@ -165,8 +166,10 @@ export default function UniversitiesGrid() {
       </section>
       {/* Universities List */}
       <section className="w-full max-w-6xl mx-auto px-2 sm:px-0 mt-10">
-        <h2 className="text-2xl font-bold mb-4">All Universities</h2>
-        <div className="mb-4 text-gray-600">{filteredUniversities.length} universities found</div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-2xl font-bold">All Universities</h2>
+          <div className="text-gray-600">{filteredUniversities.length} universities found</div>
+        </div>
         
         {view === 'grid' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -263,13 +266,13 @@ export default function UniversitiesGrid() {
                     
                     <div className="space-y-2">
                       {/* University Name with gradient text on hover */}
-                      <div className="font-bold text-lg text-gray-900 transition-colors duration-300 group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:text-transparent group-hover:from-blue-600 group-hover:to-purple-500">
+                      <div className="font-bold text-xl text-gray-900 transition-colors duration-300 group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:text-transparent group-hover:from-blue-600 group-hover:to-purple-500">
                         {u.name}
                       </div>
                       {/* Country */}
                       <div className="flex items-center gap-2">
                         <span className={`w-3 h-3 rounded-full ${countryStyle.dot}`}></span>
-                        <span className="uppercase text-sm text-gray-700">{u.country}</span>
+                        <span className="uppercase font-bold text-sm text-gray-700">{u.country}</span>
                       </div>
                     </div>
                   </div>
@@ -392,6 +395,7 @@ export default function UniversitiesGrid() {
       <NavigationShortcuts  />
       {/* Floating Book Free Counseling Button */}
       <button
+        onClick={() => setShowCounselingForm(true)}
         className="fixed z-50 right-6 bottom-6 flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-white shadow-lg bg-gradient-to-r from-pink-500 to-blue-500 hover:from-pink-600 hover:to-blue-600 transition-all text-base"
         style={{ minWidth: 220 }}
       >
@@ -407,6 +411,171 @@ export default function UniversitiesGrid() {
         </svg>
         Book Free Counseling
       </button>
+      
+      {/* Counseling Form Modal */}
+      {showCounselingForm && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-md relative animate-fadeIn">
+            <button 
+              onClick={() => setShowCounselingForm(false)}
+              className="absolute right-4 top-4 text-gray-500 hover:text-gray-700"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            
+            <div className="p-6">
+              <h2 className="text-2xl font-bold text-center text-purple-600 mb-6">Book Free Counseling</h2>
+              
+              <form className="space-y-4">
+                {/* Full Name Field */}
+                <div>
+                  <label htmlFor="fullName" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Full Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    required
+                  />
+                </div>
+                
+                {/* Email Address Field */}
+                <div>
+                  <label htmlFor="email" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    Email Address <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    required
+                  />
+                </div>
+                
+                {/* Phone Number Field */}
+                <div>
+                  <label htmlFor="phone" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    Phone Number <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter your phone number"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    required
+                  />
+                </div>
+                
+                {/* Preferred Country Field */}
+                <div>
+                  <label htmlFor="country" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    Preferred Country
+                  </label>
+                  <select
+                    id="country"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  >
+                    <option value="">Select a country</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Germany">Germany</option>
+                  </select>
+                </div>
+                
+                {/* Interested Course Field */}
+                <div>
+                  <label htmlFor="course" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Interested Course
+                  </label>
+                  <select
+                    id="course"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  >
+                    <option value="">Select a course</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Medicine">Medicine</option>
+                    <option value="Law">Law</option>
+                  </select>
+                </div>
+                
+                {/* Preferred Date Field */}
+                <div>
+                  <label htmlFor="date" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Preferred Date
+                  </label>
+                  <input
+                    type="date"
+                    id="date"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  />
+                </div>
+                
+                {/* Additional Message Field */}
+                <div>
+                  <label htmlFor="message" className="block mb-2 text-sm font-medium text-gray-700">Additional Message</label>
+                  <textarea
+                    id="message"
+                    rows={4}
+                    placeholder="Tell us about your goals, concerns, or any specific questions..."
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  ></textarea>
+                </div>
+                
+                <div className="flex gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowCounselingForm(false)}
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-medium rounded-lg"
+                  >
+                    Submit Request
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

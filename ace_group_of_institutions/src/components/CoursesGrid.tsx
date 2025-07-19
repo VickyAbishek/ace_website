@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import NavBar from './NavBar'
 import ScrollDownButton from './ScrollDownButton'
 import ReactDOM from 'react-dom'
+import NavigationShortcuts from './NavigationShortcuts'
 
 // --- Course Data JSON ---
 export const coursesData = [
@@ -514,7 +515,9 @@ export default function CoursesGrid() {
           onClose={() => setModalOpen(false)}
           course={selectedCourse}
         />
+        
       </section>
+      <NavigationShortcuts /> 
       <style jsx>{`
         @keyframes dropdown {
           0% {
