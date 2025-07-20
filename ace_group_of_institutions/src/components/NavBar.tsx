@@ -54,7 +54,7 @@ const NavBar: React.FC = () => (
     {/* CTA Button */}
     <Link
       href={CTA_HREF}
-      className="bg-gradient-to-r from-red-600  to-red-400 text-black font-bold px-6 py-2 rounded-full shadow-md hover:shadow-lg hover:shadow-pink-200/30 hover:scale-105 transition-all duration-300"
+      className="bg-gradient-to-r from-red-600  to-red-500 text-white font-bold px-6 py-2 rounded-full shadow-md hover:shadow-lg hover:shadow-pink-200/30 hover:scale-105 transition-all duration-300"
     >
       {CTA_TEXT}
     </Link>

@@ -45,22 +45,22 @@ export default function ConsultationProcess() {
       <section className="py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
-            Our <span className="text-pink-600">Comprehensive</span> Services
+            Our <span className="text-pink-600">Comprehensive</span> Consultancy Services
           </h2>
           <p className="text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            From initial consultation to successful enrollment, we provide end-to-end
-            support for your international education dreams.
+            From college selection to visa processing, we provide end-to-end support for
+            your educational journey.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* College Branding Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
-              <div className="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mb-6 mx-auto">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-pink-600">
-                  <path d="M3 21h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18V7H3v2zm0-6v2h18V3H3z" fill="currentColor"/>
+            <div className="bg-pink-100 rounded-xl shadow-sm p-6 transition-transform hover:scale-105 hover:shadow-xl">
+              <div className="w-16 h-16 rounded-full bg-pink-500 flex items-center justify-center mb-6 mx-auto">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" fill="currentColor"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-center mb-3">College Branding</h3>
+              <h3 className="text-xl font-bold text-center mb-3">College Branding & Selection</h3>
               <p className="text-gray-600 text-center">
                 We connect you with top-quality colleges known for their exceptional academic
                 standards and global reputation.
@@ -68,9 +68,9 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Loan Assistance Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
-              <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6 mx-auto">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-blue-600">
+            <div className="bg-blue-100 rounded-xl shadow-sm p-6 transition-transform hover:scale-105 hover:shadow-xl">
+              <div className="w-16 h-16 rounded-full bg-blue-500 flex items-center justify-center mb-6 mx-auto">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1.93.82 1.62 2.02 1.62 1.19 0 1.78-.63 1.78-1.53 0-.9-.59-1.46-1.95-1.79l-1.42-.34c-1.96-.49-2.99-1.61-2.99-3.12 0-1.72 1.39-2.84 3.2-3.14V5h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39h-1.85c-.1-.92-.72-1.62-1.74-1.62-1.11 0-1.79.6-1.79 1.48 0 .81.6 1.31 1.95 1.64l1.42.35c1.99.48 2.99 1.61 2.99 3.16 0 1.79-1.39 2.87-3.16 3.16z" fill="currentColor"/>
                 </svg>
               </div>
@@ -82,13 +82,13 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Accommodation Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
-              <div className="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mb-6 mx-auto">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-pink-600">
+            <div className="bg-green-100 rounded-xl shadow-sm p-6 transition-transform hover:scale-105 hover:shadow-xl">
+              <div className="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center mb-6 mx-auto">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
                   <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" fill="currentColor"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-center mb-3">Accommodation</h3>
+              <h3 className="text-xl font-bold text-center mb-3">Accommodation Support</h3>
               <p className="text-gray-600 text-center">
                 We assist in finding comfortable and convenient accommodation to make
                 your hassle-free stay.
@@ -96,9 +96,9 @@ export default function ConsultationProcess() {
             </div>
             
             {/* Expert Consulting Service */}
-            <div className="bg-white rounded-xl shadow-md p-6 transition-transform hover:scale-105 hover:shadow-2xl">
-              <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6 mx-auto">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-blue-600">
+            <div className="bg-purple-100 rounded-xl shadow-sm p-6 transition-transform hover:scale-105 hover:shadow-xl">
+              <div className="w-16 h-16 rounded-full bg-purple-500 flex items-center justify-center mb-6 mx-auto">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
                   <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
                 </svg>
               </div>
@@ -112,8 +112,58 @@ export default function ConsultationProcess() {
         </div>
       </section>
       
+      {/* Why Students Choose Us Section */}
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
+            Why Students Choose Us
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {/* Proven Track Record */}
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-teal-400 to-blue-400 flex items-center justify-center mb-6">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Proven Track Record</h3>
+              <p className="text-gray-600">
+                Over 5000 students successfully placed in top universities worldwide with a 95% success rate.
+              </p>
+            </div>
+            
+            {/* Expert Guidance */}
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-6">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Expert Guidance</h3>
+              <p className="text-gray-600">
+                Personalized consultation from experienced education counselors who understand your unique goals.
+              </p>
+            </div>
+            
+            {/* Global Network */}
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-orange-400 to-red-400 flex items-center justify-center mb-6">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Global Network</h3>
+              <p className="text-gray-600">
+                Strong partnerships with premier institutions across 8 countries ensuring quality education opportunities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
       {/* Specialized Support Services Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-red-50">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
             <span className="text-pink-600">Specialized</span> Support Services
@@ -268,7 +318,7 @@ export default function ConsultationProcess() {
       </section>
       
       {/* Premier Institutions Section */}
-      <section className="py-20 px-4 bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white">
+      {/* <section className="py-20 px-4 bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
             Premier Institutions <span className="text-pink-400">Across the Globe</span>
@@ -340,7 +390,7 @@ export default function ConsultationProcess() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
       
       {/* Available Top Majors Section */}
       <section className="py-20 px-4 bg-gray-50">
