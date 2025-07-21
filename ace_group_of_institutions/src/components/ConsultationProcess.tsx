@@ -1,11 +1,48 @@
 'use client'
-import React from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import NavBar from './NavBar'
 import NavigationShortcuts from './NavigationShortcuts'
 
 export default function ConsultationProcess() {
+  const [currentSection, setCurrentSection] = useState(0);
+  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+  const navbarHeight = 30; // Approximate height of the navbar in pixels
+
+  useEffect(() => {
+    // Initialize refs array with section elements
+    const sections = document.querySelectorAll('section');
+    sectionRefs.current = Array.from(sections);
+  }, []);
+
+  const scrollToNextSection = () => {
+    if (!sectionRefs.current.length) return;
+    
+    // Find current section based on scroll position
+    const scrollPosition = window.scrollY + navbarHeight; // Add some offset
+    let activeIndex = 0;
+    
+    sectionRefs.current.forEach((section, index) => {
+      if (!section) return;
+      if (section.offsetTop <= scrollPosition) {
+        activeIndex = index;
+      }
+    });
+    
+    // Scroll to next section
+    const nextIndex = Math.min(activeIndex + 1, sectionRefs.current.length - 1);
+    const nextSection = sectionRefs.current[nextIndex];
+    
+    if (nextSection) {
+      window.scrollTo({
+        top: nextSection.offsetTop - navbarHeight,
+        behavior: 'smooth'
+      });
+      setCurrentSection(nextIndex);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 relative">
       <NavBar />
       
       {/* Hero Section with Gradient Background */}
@@ -30,13 +67,13 @@ export default function ConsultationProcess() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="bg-white text-pink-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition duration-300">
+            <button className="bg-white text-red-600 px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition duration-300">
               Start Your Journey
             </button>
             
-            <button className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/10 transition duration-300">
+            {/* <button className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/10 transition duration-300">
               Learn More
-            </button>
+            </button> */}
           </div>
         </div>
       </section>
@@ -112,285 +149,80 @@ export default function ConsultationProcess() {
         </div>
       </section>
       
-      {/* Why Students Choose Us Section */}
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
-            Why Students Choose Us
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Proven Track Record */}
-            <div className="flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-teal-400 to-blue-400 flex items-center justify-center mb-6">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-4">Proven Track Record</h3>
-              <p className="text-gray-600">
-                Over 5000 students successfully placed in top universities worldwide with a 95% success rate.
-              </p>
-            </div>
-            
-            {/* Expert Guidance */}
-            <div className="flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-6">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
-                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-4">Expert Guidance</h3>
-              <p className="text-gray-600">
-                Personalized consultation from experienced education counselors who understand your unique goals.
-              </p>
-            </div>
-            
-            {/* Global Network */}
-            <div className="flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-orange-400 to-red-400 flex items-center justify-center mb-6">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-4">Global Network</h3>
-              <p className="text-gray-600">
-                Strong partnerships with premier institutions across 8 countries ensuring quality education opportunities.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      {/* Specialized Support Services Section */}
-      <section className="py-20 px-4 bg-red-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
-            <span className="text-pink-600">Specialized</span> Support Services
-          </h2>
-          <p className="text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            Beyond basic consultation, we provide comprehensive support services to
-            ensure your complete success.
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Visa & Immigration */}
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
-              <div className="mb-6 rounded-xl overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1556741533-6e6a62bd8b49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-                  alt="Visa & Immigration" 
-                  className="w-full h-48 object-cover"
-                />
-              </div>
-              
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center">
-                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" className="text-pink-600">
-                    <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-7 2h2.5v12H13V6zm-2 12H8.5V6H11v12zM4 6h2.5v12H4V6zm16 12h-2.5V6H20v12z" fill="currentColor"/>
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold">Visa & Immigration</h3>
-              </div>
-              
-              <p className="text-gray-600 mb-5">
-                Our dedicated visa and immigration team ensures you navigate the complexities of
-                the visa application process with ease and efficiency, guaranteeing a smooth
-                transition to your studies abroad.
-              </p>
-              
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Document preparation assistance</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Interview preparation coaching</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Application tracking support</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Language & Test Prep */}
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
-              <div className="mb-6 rounded-xl overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-                  alt="Language & Test Prep" 
-                  className="w-full h-48 object-cover"
-                />
-              </div>
-              
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" className="text-blue-600">
-                    <path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" fill="currentColor"/>
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold">Language & Test Prep</h3>
-              </div>
-              
-              <p className="text-gray-600 mb-5">
-                Get ahead with our expert guidance in language skills and test preparation to
-                enhance your study abroad experience with comprehensive training programs.
-              </p>
-              
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-blue-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>IELTS/TOEFL preparation</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-blue-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>GRE/GMAT coaching</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-blue-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Local language basics</span>
-                </li>
-              </ul>
-            </div>
-            
-            {/* Loan & Accommodation */}
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
-              <div className="mb-6 rounded-xl overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
-                  alt="Loan & Accommodation" 
-                  className="w-full h-48 object-cover"
-                />
-              </div>
-              
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center">
-                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" className="text-pink-600">
-                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" fill="currentColor"/>
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold">Loan & Accommodation</h3>
-              </div>
-              
-              <p className="text-gray-600 mb-5">
-                We assist with navigating loan options and securing comfortable
-                accommodation, crafted to meet your needs while studying abroad with
-                personalized support.
-              </p>
-              
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Education loan guidance</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Housing placement assistance</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
-                  </svg>
-                  <span>Budget planning support</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      
       {/* Premier Institutions Section */}
-      {/* <section className="py-20 px-4 bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white">
+      <section className="py-20 px-4 bg-red-50 text-white">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
-            Premier Institutions <span className="text-pink-400">Across the Globe</span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4 text-black">
+            Premier Institutions <span className="text-red-400">Across the Globe</span>
           </h2>
-          <p className="text-white/80 text-center mb-16 max-w-3xl mx-auto">
+          <p className="text-black/80 text-center mb-16 max-w-3xl mx-auto">
             Comprehensive support for institutions and services in top educational
             destinations worldwide.
           </p>
           
           <div className="mb-16 overflow-hidden rounded-xl shadow-2xl">
             <img 
-              src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+              src="/image.png"
               alt="University Campus" 
               className="w-full h-80 object-cover"
             />
           </div>
           
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 mb-16">
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇫🇷</div>
-              <div className="font-bold">France</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-8 mb-16">
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇫🇷</div>
+              <div className="font-bold text-black">France</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇬🇧</div>
-              <div className="font-bold">UK</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇬🇧</div>
+              <div className="font-bold text-black">UK</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇺🇸</div>
-              <div className="font-bold">USA</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇺🇸</div>
+              <div className="font-bold text-black">USA</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇨🇦</div>
-              <div className="font-bold">Canada</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇨🇦</div>
+              <div className="font-bold text-black">Canada</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇮🇪</div>
-              <div className="font-bold">Ireland</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇮🇪</div>
+              <div className="font-bold text-black">Ireland</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇦🇪</div>
-              <div className="font-bold">UAE</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇦🇪</div>
+              <div className="font-bold text-black">UAE</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇷🇺</div>
-              <div className="font-bold">Russia</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇷🇺</div>
+              <div className="font-bold text-black">Russia</div>
             </div>
-            <div className="bg-blue-800/50 rounded-xl p-4 text-center hover:bg-blue-700/50 transition-colors">
-              <div className="text-2xl mb-2">🇬🇪</div>
-              <div className="font-bold">Georgia</div>
+            <div className="text-center hover:scale-110 transition-all duration-300">
+              <div className="text-5xl mb-3">🇬🇪</div>
+              <div className="font-bold text-black">Georgia</div>
             </div>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-white mb-2">500+</div>
-              <div className="text-white/70">Partner Universities</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">500+</div>
+              <div className="text-black/70">Partner Universities</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-white mb-2">15K+</div>
-              <div className="text-white/70">Students Placed</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">15K+</div>
+              <div className="text-black/70">Students Placed</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-white mb-2">8</div>
-              <div className="text-white/70">Countries Covered</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">8</div>
+              <div className="text-black/70">Countries Covered</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-white mb-2">98%</div>
-              <div className="text-white/70">Success Rate</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">98%</div>
+              <div className="text-black/70">Success Rate</div>
             </div>
           </div>
         </div>
-      </section> */}
+      </section>
       
       {/* Available Top Majors Section */}
       <section className="py-20 px-4 bg-gray-50">
@@ -509,26 +341,180 @@ export default function ConsultationProcess() {
         </div>
       </section>
       
+      {/* Specialized Support Services Section */}
+      <section className="py-20 px-4 bg-red-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
+            <span className="text-pink-600">Specialized</span> Support Services
+          </h2>
+          <p className="text-gray-600 text-center mb-16 max-w-3xl mx-auto">
+            Beyond basic consultation, we provide comprehensive support services to
+            ensure your complete success.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Visa & Immigration */}
+            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1556741533-6e6a62bd8b49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                  alt="Visa & Immigration" 
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" className="text-pink-600">
+                    <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-7 2h2.5v12H13V6zm-2 12H8.5V6H11v12zM4 6h2.5v12H4V6zm16 12h-2.5V6H20v12z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold">Visa & Immigration</h3>
+              </div>
+              
+              <p className="text-gray-600 mb-5">
+                Our dedicated visa and immigration team ensures you navigate the complexities of
+                the visa application process with ease and efficiency, guaranteeing a smooth
+                transition to your studies abroad.
+              </p>
+              
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Document preparation assistance</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Interview preparation coaching</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Application tracking support</span>
+                </li>
+              </ul>
+            </div>
+            
+            {/* Language & Test Prep */}
+            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                  alt="Language & Test Prep" 
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" className="text-blue-600">
+                    <path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" fill="white"/>
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold">Language & Test Prep</h3>
+              </div>
+              
+              <p className="text-gray-600 mb-5">
+                Get ahead with our expert guidance in language skills and test preparation to
+                enhance your study abroad experience with comprehensive training programs.
+              </p>
+              
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-blue-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>IELTS/TOEFL preparation</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-blue-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>GRE/GMAT coaching</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-blue-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Local language basics</span>
+                </li>
+              </ul>
+            </div>
+            
+            {/* Loan & Accommodation */}
+            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl transition-transform hover:scale-105">
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                  alt="Loan & Accommodation" 
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" className="text-pink-600">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold">Loan & Accommodation</h3>
+              </div>
+              
+              <p className="text-gray-600 mb-5">
+                We assist with navigating loan options and securing comfortable
+                accommodation, crafted to meet your needs while studying abroad with
+                personalized support.
+              </p>
+              
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Education loan guidance</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Housing placement assistance</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-pink-500 shrink-0">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                  </svg>
+                  <span>Budget planning support</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      
       {/* Step by Step Process Section - New Timeline Design */}
       <section className="py-24 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">
-            Our <span className="text-pink-600">Step-by-Step</span> Process
+            Our <span className="text-pink-600">Comprehensive</span> Student Journey
           </h2>
           <p className="text-gray-600 text-center mb-20 max-w-3xl mx-auto">
-            A clear, structured approach to ensure your successful journey to international
-            education.
+            A structured roadmap from initial consultation to settling abroad - your complete international education journey simplified.
           </p>
           
           <div className="relative">
-            {/* Vertical Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-pink-500 via-blue-600 to-purple-500"></div>
+            {/* Vertical Line bg-gradient-to-b from-pink-500 via-red-600 to-red-700*/}
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-red-500 "></div>
             
             {/* Step 1 */}
             <div className="relative mb-16">
               <div className="flex items-center justify-center">
                 <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
-                  <div className="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                       <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-9 13H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z" fill="white"/>
                     </svg>
@@ -537,7 +523,7 @@ export default function ConsultationProcess() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                   <div className="md:text-right pr-0 md:pr-8 flex items-center justify-end">
-                    <div className="bg-pink-50 rounded-xl p-6 shadow-sm max-w-md ml-auto">
+                    <div className="bg-pink-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md ml-auto">
                       <h3 className="text-xl font-bold mb-2">1. Initial Consultation</h3>
                       <p className="text-gray-600">
                         We start with understanding your goals, preferences, and academic background 
@@ -554,7 +540,7 @@ export default function ConsultationProcess() {
             <div className="relative mb-16">
               <div className="flex items-center justify-center">
                 <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
-                  <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="white"/>
                     </svg>
@@ -564,7 +550,7 @@ export default function ConsultationProcess() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                   <div className="md:text-right pr-0 md:pr-8"></div>
                   <div className="pl-0 md:pl-8 flex items-center">
-                    <div className="bg-blue-50 rounded-xl p-6 shadow-sm max-w-md">
+                    <div className="bg-blue-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md">
                       <h3 className="text-xl font-bold mb-2">2. College Selection</h3>
                       <p className="text-gray-600">
                         Based on your profile, we identify and recommend the best-fit universities 
@@ -580,7 +566,7 @@ export default function ConsultationProcess() {
             <div className="relative mb-16">
               <div className="flex items-center justify-center">
                 <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
-                  <div className="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                       <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-2 8c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4 8H8v-1.5c0-1.1 2-2 4-2s4 .9 4 2V18z" fill="white"/>
                     </svg>
@@ -589,7 +575,7 @@ export default function ConsultationProcess() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                   <div className="md:text-right pr-0 md:pr-8 flex items-center justify-end">
-                    <div className="bg-pink-50 rounded-xl p-6 shadow-sm max-w-md ml-auto">
+                    <div className="bg-pink-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md ml-auto">
                       <h3 className="text-xl font-bold mb-2">3. Application Preparation</h3>
                       <p className="text-gray-600">
                         We guide you through the entire application process, including document 
@@ -602,13 +588,13 @@ export default function ConsultationProcess() {
               </div>
             </div>
             
-            {/* Step 4 */}
-            <div className="relative">
+            {/* Step 4 - Financial Planning */}
+            <div className="relative mb-16">
               <div className="flex items-center justify-center">
                 <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
-                  <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" fill="white"/>
+                      <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" fill="white"/>
                     </svg>
                   </div>
                 </div>
@@ -616,21 +602,149 @@ export default function ConsultationProcess() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                   <div className="md:text-right pr-0 md:pr-8"></div>
                   <div className="pl-0 md:pl-8 flex items-center">
-                    <div className="bg-blue-50 rounded-xl p-6 shadow-sm max-w-md">
-                      <h3 className="text-xl font-bold mb-2">4. Pre-Departure Support</h3>
+                    <div className="bg-green-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md">
+                      <h3 className="text-xl font-bold mb-2">4. Financial Planning</h3>
                       <p className="text-gray-600">
-                        Final preparations including visa processing, accommodation arrangements, 
-                        and pre-departure orientation sessions.
+                        We assist with scholarship applications and education loan options, helping you 
+                        secure the financial support needed for your international education.
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+            
+            {/* Step 5 - Visa Processing */}
+            <div className="relative mb-16">
+              <div className="flex items-center justify-center">
+                <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
+                  <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" fill="white"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                  <div className="md:text-right pr-0 md:pr-8 flex items-center justify-end">
+                    <div className="bg-purple-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md ml-auto">
+                      <h3 className="text-xl font-bold mb-2">5. Visa Processing</h3>
+                      <p className="text-gray-600">
+                        Our expert team guides you through the entire visa process, including document preparation,
+                        application submission, and interview preparation.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pl-0 md:pl-8"></div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Step 6 - Language & Test Training */}
+            <div className="relative mb-16">
+              <div className="flex items-center justify-center">
+                <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
+                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" fill="white"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                  <div className="md:text-right pr-0 md:pr-8"></div>
+                  <div className="pl-0 md:pl-8 flex items-center">
+                    <div className="bg-blue-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md">
+                      <h3 className="text-xl font-bold mb-2">6. Language & Test Training <span className="text-sm text-gray-500">(Optional)</span></h3>
+                      <p className="text-gray-600">
+                        If needed, we offer comprehensive preparation for language proficiency tests 
+                        like IELTS, TOEFL, and other standardized examinations.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Step 7 - Accommodation */}
+            <div className="relative">
+              <div className="flex items-center justify-center">
+                <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
+                  <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" fill="white"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                  <div className="md:text-right pr-0 md:pr-8 flex items-center justify-end">
+                    <div className="bg-orange-50 rounded-xl p-6 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 max-w-md ml-auto">
+                      <h3 className="text-xl font-bold mb-2">7. Accommodation Assistance</h3>
+                      <p className="text-gray-600">
+                        We help secure comfortable and convenient accommodation options that suit your
+                        budget and preferences for a smooth transition abroad.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pl-0 md:pl-8"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      
+
+      {/* Why Students Choose Us Section */}
+      <section className="py-20 px-4 bg-red-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
+            Why Students Choose Us
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {/* Proven Track Record */}
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-teal-400 to-blue-400 flex items-center justify-center mb-6">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Proven Track Record</h3>
+              <p className="text-gray-600">
+                Over 5000 students successfully placed in top universities worldwide with a 95% success rate.
+              </p>
+            </div>
+            
+            {/* Expert Guidance */}
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-6">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Expert Guidance</h3>
+              <p className="text-gray-600">
+                Personalized consultation from experienced education counselors who understand your unique goals.
+              </p>
+            </div>
+            
+            {/* Global Network */}
+            <div className="flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-orange-400 to-red-400 flex items-center justify-center mb-6">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-bold mb-4">Global Network</h3>
+              <p className="text-gray-600">
+                Strong partnerships with premier institutions across 8 countries ensuring quality education opportunities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
       <section className="bg-gray-100 py-20 px-4">
         <div className="max-w-6xl mx-auto">
@@ -715,6 +829,28 @@ export default function ConsultationProcess() {
           </button>
         </div>
       </section>
+      
+      {/* Floating Down Arrow */}
+      <button 
+        onClick={scrollToNextSection}
+        className="fixed bottom-6 right-6 z-40 bg-red-500 hover:bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl "
+        aria-label="Scroll to next section"
+      >
+        <svg 
+          xmlns="http://www.w3.org/2000/svg" 
+          className="h-6 w-6" 
+          fill="none" 
+          viewBox="0 0 24 24" 
+          stroke="currentColor"
+        >
+          <path 
+            strokeLinecap="round" 
+            strokeLinejoin="round" 
+            strokeWidth={2} 
+            d="M19 14l-7 7m0 0l-7-7m7 7V3" 
+          />
+        </svg>
+      </button>
       
       <NavigationShortcuts />
     </div>
