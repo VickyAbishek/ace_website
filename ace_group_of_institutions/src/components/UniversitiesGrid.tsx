@@ -52,6 +52,102 @@ export default function UniversitiesGrid() {
   const [country, setCountry] = useState('ALL')
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const [showCounselingForm, setShowCounselingForm] = useState(false)
+  
+  // Form state management
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    preferredCountry: '',
+    interestedCourse: '',
+    preferredDate: '',
+    message: ''
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{success?: boolean; message?: string} | null>(null)
+
+  // Handle form input changes
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [id]: value
+    }))
+  }
+
+  // Handle form submission
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setSubmitStatus(null)
+    
+    try {
+      // Simple validation
+      if (!formData.fullName || !formData.email || !formData.phone) {
+        throw new Error('Please fill in all required fields')
+      }
+      
+      // Email data structure
+      const emailData = {
+        to: "admissions@aceinstitutions.com", // Replace with your actual email
+        subject: "New Counseling Request",
+        html: `
+          <h2>New Counseling Request</h2>
+          <p><strong>Name:</strong> ${formData.fullName}</p>
+          <p><strong>Email:</strong> ${formData.email}</p>
+          <p><strong>Phone:</strong> ${formData.phone}</p>
+          <p><strong>Preferred Country:</strong> ${formData.preferredCountry || "Not specified"}</p>
+          <p><strong>Interested Course:</strong> ${formData.interestedCourse || "Not specified"}</p>
+          <p><strong>Preferred Date:</strong> ${formData.preferredDate || "Not specified"}</p>
+          <p><strong>Message:</strong> ${formData.message || "None"}</p>
+        `
+      }
+      
+      // Send email - you'll need to create this API endpoint
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(emailData),
+      })
+      
+      if (!response.ok) {
+        throw new Error('Failed to send email')
+      }
+      
+      // Success handling
+      setSubmitStatus({
+        success: true,
+        message: 'Thank you! Your counseling request has been submitted. We will contact you soon.'
+      })
+      
+      // Reset form after successful submission
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        preferredCountry: '',
+        interestedCourse: '',
+        preferredDate: '',
+        message: ''
+      })
+      
+      // Close the form after 3 seconds
+      setTimeout(() => {
+        setShowCounselingForm(false)
+        setSubmitStatus(null)
+      }, 3000)
+      
+    } catch (error) {
+      setSubmitStatus({
+        success: false,
+        message: error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   // Move country generation inside the component as a useMemo hook
   const countries = useMemo(() => {
@@ -429,7 +525,13 @@ export default function UniversitiesGrid() {
             <div className="p-6">
               <h2 className="text-2xl font-bold text-center text-purple-600 mb-6">Book Free Counseling</h2>
               
-              <form className="space-y-4">
+              {submitStatus && (
+                <div className={`p-4 mb-6 rounded-lg ${submitStatus.success ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'}`}>
+                  {submitStatus.message}
+                </div>
+              )}
+              
+              <form className="space-y-4" onSubmit={handleSubmit}>
                 {/* Full Name Field */}
                 <div>
                   <label htmlFor="fullName" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
@@ -442,6 +544,8 @@ export default function UniversitiesGrid() {
                   <input
                     type="text"
                     id="fullName"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
                     placeholder="Enter your full name"
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                     required
@@ -460,6 +564,8 @@ export default function UniversitiesGrid() {
                   <input
                     type="email"
                     id="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
                     placeholder="Enter your email"
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                     required
@@ -477,6 +583,8 @@ export default function UniversitiesGrid() {
                   <input
                     type="tel"
                     id="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
                     placeholder="Enter your phone number"
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                     required
@@ -485,7 +593,7 @@ export default function UniversitiesGrid() {
                 
                 {/* Preferred Country Field */}
                 <div>
-                  <label htmlFor="country" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                  <label htmlFor="preferredCountry" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -493,7 +601,9 @@ export default function UniversitiesGrid() {
                     Preferred Country
                   </label>
                   <select
-                    id="country"
+                    id="preferredCountry"
+                    value={formData.preferredCountry}
+                    onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                   >
                     <option value="">Select a country</option>
@@ -507,7 +617,7 @@ export default function UniversitiesGrid() {
                 
                 {/* Interested Course Field */}
                 <div>
-                  <label htmlFor="course" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                  <label htmlFor="interestedCourse" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
@@ -515,7 +625,9 @@ export default function UniversitiesGrid() {
                     Interested Course
                   </label>
                   <select
-                    id="course"
+                    id="interestedCourse"
+                    value={formData.interestedCourse}
+                    onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                   >
                     <option value="">Select a course</option>
@@ -529,7 +641,7 @@ export default function UniversitiesGrid() {
                 
                 {/* Preferred Date Field */}
                 <div>
-                  <label htmlFor="date" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
+                  <label htmlFor="preferredDate" className="flex items-center gap-2 mb-2 text-sm font-medium text-gray-700">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -540,7 +652,9 @@ export default function UniversitiesGrid() {
                   </label>
                   <input
                     type="date"
-                    id="date"
+                    id="preferredDate"
+                    value={formData.preferredDate}
+                    onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
@@ -551,6 +665,8 @@ export default function UniversitiesGrid() {
                   <textarea
                     id="message"
                     rows={4}
+                    value={formData.message}
+                    onChange={handleInputChange}
                     placeholder="Tell us about your goals, concerns, or any specific questions..."
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                   ></textarea>
@@ -566,9 +682,10 @@ export default function UniversitiesGrid() {
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-medium rounded-lg"
+                    disabled={isSubmitting}
+                    className={`flex-1 px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-medium rounded-lg ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
                   >
-                    Submit Request
+                    {isSubmitting ? 'Submitting...' : 'Submit Request'}
                   </button>
                 </div>
               </form>

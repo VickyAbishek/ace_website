@@ -1,6 +1,5 @@
-
 1. Nav bar
-    Contact US button link & UI
+    Contact US button link
     Active Page Highlight
 Hero section
     change country background image
@@ -14,9 +13,36 @@ consultancy page -
     button & down arrow navigation
     Available in Top Majors - UI
     Update Step by Step process
-    reviews 
+    reviews
     form 
 
+
+universities    
+    reviews
+    book free counsleling form link (email config pending)
+Nav Shortcuts
+    all data
+training
+    data
+consultancy
+    button click start journey
+    remove slow animation
+    flags
+    data
+    reviews
+    book button
+    download pdf
+main page
+    hero section data
+    images in options abroad
+    UI for world class institutions
+    book cosultation form sending email
+
+Others/end
+    SEO
+    privacy terms of services and cookies policy
+
+    
 
 
 2. Create course details page

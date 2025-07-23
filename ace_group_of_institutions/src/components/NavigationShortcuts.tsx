@@ -72,7 +72,7 @@ export default function NavigationShortcuts() {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </span>
-              123 Education Street, Academic District, Global City
+              Ground Floor, 166, Govindarasu Naicker St, opposite to shanmuga theatre, Kuyavarpalayam, Puducherry, 605013
             </li>
             <li className="flex items-start">
               <span className="mr-3 mt-1">
@@ -80,7 +80,7 @@ export default function NavigationShortcuts() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h2.28a2 2 0 011.789 1.106l1.387 2.773a2 2 0 01-.327 2.327l-1.1 1.1a16.001 16.001 0 006.586 6.586l1.1-1.1a2 2 0 012.327-.327l2.773 1.387A2 2 0 0121 18.72V21a2 2 0 01-2 2h-1C9.163 23 1 14.837 1 5V4a2 2 0 012-2z" />
                 </svg>
               </span>
-              +1 (555) 123-4567
+              +91 94888 19301
             </li>
             <li className="flex items-start">
               <span className="mr-3 mt-1">

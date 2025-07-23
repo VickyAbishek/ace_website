@@ -2,46 +2,40 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 
-const ribbonStyles: Record<string,string> = {
-  'Top 10': 'bg-red-400 text-gray-900',
-  'Fast-track': 'bg-teal-400 text-white',
-  'Scholarship': 'bg-green-400 text-white',
-};
-
 type CountryKey = 'USA' | 'UK' | 'Canada' | 'Australia'
 
-const universities: Record<CountryKey, { name: string; ribbons: string[]; logo: string }[]> = {
+const universities: Record<CountryKey, { name: string; logo: string }[]> = {
   USA: [
-    { name: 'Harvard University', ribbons: ['Top 10'], logo: '/unilogs/berkeley.png' },
-    { name: 'MIT', ribbons: ['Top 10','Fast-track'], logo: '/unilogs/berlin.png' },
-    { name: 'Stanford University', ribbons: ['Top 10'], logo: '/unilogs/birmingham.png' },
-    { name: 'Yale University', ribbons: [], logo: '/unilogs/leicester.png' },
-    { name: 'Princeton University', ribbons: [], logo: '/unilogs/seattle.png' },
-    { name: 'Columbia University', ribbons: ['Scholarship'], logo: '/unilogs/ucla.png' },
+    { name: 'Harvard University', logo: '/unilogs/berkeley.png' },
+    { name: 'MIT', logo: '/unilogs/berlin.png' },
+    { name: 'Stanford University', logo: '/unilogs/birmingham.png' },
+    { name: 'Yale University', logo: '/unilogs/leicester.png' },
+    { name: 'Princeton University', logo: '/unilogs/seattle.png' },
+    { name: 'Columbia University', logo: '/unilogs/ucla.png' },
   ],
   UK: [
-    { name: 'University of Oxford', ribbons: ['Top 10'], logo: '/unilogs/berkeley.png' },
-    { name: 'University of Cambridge', ribbons: ['Top 10','Scholarship'], logo: '/unilogs/berlin.png' },
-    { name: 'Imperial College London', ribbons: [], logo: '/unilogs/imperial.png' },
-    { name: 'UCL', ribbons: ['Scholarship'], logo: '/unilogs/ucl.png' },
-    { name: 'University of Edinburgh', ribbons: ['Fast-track'], logo: '/unilogs/edinburgh.png' },
-    { name: 'King\'s College London', ribbons: [], logo: '/unilogs/kings.png' },
+    { name: 'University of Oxford', logo: '/unilogs/berkeley.png' },
+    { name: 'University of Cambridge', logo: '/unilogs/berlin.png' },
+    { name: 'Imperial College London', logo: '/unilogs/imperial.png' },
+    { name: 'UCL', logo: '/unilogs/ucl.png' },
+    { name: 'University of Edinburgh', logo: '/unilogs/edinburgh.png' },
+    { name: 'King\'s College London', logo: '/unilogs/kings.png' },
   ],
   Canada: [
-    { name: 'University of Toronto', ribbons: ['Top 10'], logo: '/unilogs/toronto.png' },
-    { name: 'McGill University', ribbons: ['Top 10','Scholarship'], logo: '/unilogs/berlin.png' },
-    { name: 'University of British Columbia', ribbons: [], logo: '/unilogs/ubc.png' },
-    { name: 'University of Alberta', ribbons: [], logo: '/unilogs/alberta.png' },
-    { name: 'McMaster University', ribbons: ['Fast-track'], logo: '/unilogs/mcmaster.png' },
-    { name: 'University of Waterloo', ribbons: [], logo: '/unilogs/waterloo.png' },
+    { name: 'University of Toronto', logo: '/unilogs/toronto.png' },
+    { name: 'McGill University', logo: '/unilogs/berlin.png' },
+    { name: 'University of British Columbia', logo: '/unilogs/ubc.png' },
+    { name: 'University of Alberta',  logo: '/unilogs/alberta.png' },
+    { name: 'McMaster University', logo: '/unilogs/mcmaster.png' },
+    { name: 'University of Waterloo', logo: '/unilogs/waterloo.png' },
   ],
   Australia: [
-    { name: 'University of Melbourne', ribbons: ['Top 10'], logo: '/unilogs/melbourne.png' },
-    { name: 'Australian National University', ribbons: ['Top 10','Scholarship'], logo: '/unilogs/anu.png' },
-    { name: 'University of Sydney', ribbons: [], logo: '/unilogs/sydney.png' },
-    { name: 'University of Queensland', ribbons: [], logo: '/unilogs/uq.png' },
-    { name: 'Monash University', ribbons: ['Fast-track'], logo: '/unilogs/monash.png' },
-    { name: 'UNSW Sydney', ribbons: [], logo: '/unilogs/unsw.png' },
+    { name: 'University of Melbourne', logo: '/unilogs/melbourne.png' },
+    { name: 'Australian National University', logo: '/unilogs/anu.png' },
+    { name: 'University of Sydney', logo: '/unilogs/sydney.png' },
+    { name: 'University of Queensland', logo: '/unilogs/uq.png' },
+    { name: 'Monash University', logo: '/unilogs/monash.png' },
+    { name: 'UNSW Sydney', logo: '/unilogs/unsw.png' },
   ],
 };
 
@@ -194,21 +188,6 @@ export default function PartnerUniversities() {
               </div>
             </div>
           </div>
-          {/* View all CTA */}
-          <div className="mt-8 text-center">
-            <button className="inline-flex items-center text-red-500 font-semibold hover:underline">
-              View all study destinations
-              <svg
-                className="w-5 h-5 ml-2"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
         </div>
       </div>
       {/* ...existing Partner Universities code... */}
@@ -229,7 +208,7 @@ export default function PartnerUniversities() {
               <button
                 key={tab}
                 onClick={() => setSelected(tab)}
-                className={`flex items-center px-4 py-2 rounded-full font-semibold text-sm transition ${
+                className={`flex items-center px-4 py-2 rounded-3xl w-40 font-semibold text-sm transition ${
                   selected === tab
                     ? 'bg-blue-600 text-white shadow'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-blue-50'
@@ -248,15 +227,6 @@ export default function PartnerUniversities() {
                 key={uni.name}
                 className="relative bg-white rounded-xl shadow-md p-6 group transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:p-10"
               >
-                {/* dynamic ribbons (max 2) */}
-                {uni.ribbons?.slice(0, 2).map((r, i) => (
-                  <span
-                    key={i}
-                    className={`absolute top-2 ${i===0?'left-2':'right-2'} text-xs font-semibold px-2 py-1 rounded ${ribbonStyles[r]}`}
-                  >
-                    {r}
-                  </span>
-                ))}
                 {/* university logo only */}
                 <div className="flex justify-center mb-4">
                   <Image src={uni.logo} alt="Logo" width={120} height={120} />
