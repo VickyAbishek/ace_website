@@ -2,7 +2,6 @@
 import React, { useState, useMemo } from 'react'
 import NavBar from './NavBar'
 import universitiesData from '../data/universities.json'
-import ContactForm from './ContactForm'
 import NavigationShortcuts from './NavigationShortcuts'
 
 // Static color arrays (outside component)
@@ -46,6 +45,38 @@ const countryStyles: Record<string, { bg: string; dot: string }> = {
   // fallback
   default:  { bg: 'bg-gray-400',  dot: 'bg-gray-500' }
 }
+
+// Add at top, outside component
+const successStories = [
+  {
+    name: "Niveditha Janarthanan",
+    gender: "female",
+    course: "Computer Science",
+    institution: "Sydney Institute of Business & Technology, Australia",
+    text: "Great experience, I got into my dream program!"
+  },
+  {
+    name: "Yuvaraj Ragunathan",
+    gender: "male",
+    course: "Business Administration",
+    institution: "University of Waterloo, Canada",
+    text: "I was overwhelmed by deadlines and essay requirements. The consultants broke down each step, reviewed my drafts, and answered all my questions. They even reminded me of missing documents now I'm happily enrolled!"
+  },
+  {
+    name: "Lakshmi Sukheel",
+    gender: "female",
+    course: "Business Administration",
+    institution: "University of Waterloo, Canada",
+    text: "My test scores were borderline, and I struggled with visa paperwork. The team provided targeted coaching and visa support, walked me through every form, and resolved my issues quickly. I received admission and visa approval in record time!"
+  },
+  {
+    name: "Govarthan Ranganathan",
+    gender: "male",
+    course: "Msc Data Science",
+    institution: "University of Europe for Applied Sciences, Germany",
+    text: "Working with Ace was a game-changer. From selecting suitable programs to refining my statement of purpose, the consultants supported me at every stage. Their mock interviews boosted my confidence, and their feedback on each draft was invaluable. I highly recommend their service to anyone aiming for top universities!"
+  }
+]
 
 export default function UniversitiesGrid() {
   const [search, setSearch] = useState('')
@@ -397,96 +428,43 @@ export default function UniversitiesGrid() {
           Students who chose these universities with our guidance
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl w-full">
-          {/* Card 1 */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4 items-start">
-            <div className="flex items-center gap-2 text-blue-500 text-2xl">
-              <span>❝</span>
-              <div className="flex gap-1 text-yellow-400 text-xl">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i}>★</span>
-                ))}
+          {successStories.map((rev, i) => (
+            <div key={i} className="bg-white rounded-xl shadow p-6 flex flex-col gap-4 items-start">
+              <div className="flex items-center gap-2 text-blue-500 text-2xl">
+                <span>❝</span>
+                <div className="flex gap-1 text-yellow-400 text-xl">
+                  {[...Array(5)].map((_, star) => (<span key={star}>★</span>))}
+                </div>
+              </div>
+              <div className="text-gray-700 italic mb-2">{rev.text}</div>
+              <div className="flex items-center gap-3 mt-auto">
+                <span
+                  className="flex items-center justify-center rounded-full bg-gray-200"
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    aspectRatio: '1 / 1',
+                  }}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={`w-6 h-6 ${rev.gender === 'female' ? 'text-pink-500' : 'text-blue-500'}`}
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6z" />
+                  </svg>
+                </span>
+                <div>
+                  <div className="font-bold text-black">{rev.name}</div>
+                  <div className="text-blue-700 text-sm font-semibold">{rev.course}</div>
+                  <div className="text-xs text-gray-500">{rev.institution}</div>
+                </div>
               </div>
             </div>
-            <div className="text-gray-700 italic mb-2">
-              "The counseling team helped me navigate through the complex application process. I'm now studying at my dream university!"
-            </div>
-            <div className="flex items-center gap-3 mt-auto">
-              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah" className="w-10 h-10 rounded-full object-cover" />
-              <div>
-                <div className="font-bold text-black">Sarah Johnson</div>
-                <div className="text-blue-700 text-sm font-semibold">Computer Science</div>
-                <div className="text-xs text-gray-500">Harvard University</div>
-              </div>
-            </div>
-          </div>
-          {/* Card 2 */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4 items-start">
-            <div className="flex items-center gap-2 text-blue-500 text-2xl">
-              <span>❝</span>
-              <div className="flex gap-1 text-yellow-400 text-xl">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i}>★</span>
-                ))}
-              </div>
-            </div>
-            <div className="text-gray-700 italic mb-2">
-              "Excellent guidance and support throughout my journey. The team knows exactly what universities are looking for."
-            </div>
-            <div className="flex items-center gap-3 mt-auto">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael" className="w-10 h-10 rounded-full object-cover" />
-              <div>
-                <div className="font-bold text-black">Michael Chen</div>
-                <div className="text-blue-700 text-sm font-semibold">Business Administration</div>
-                <div className="text-xs text-gray-500">Oxford University</div>
-              </div>
-            </div>
-          </div>
-          {/* Card 3 */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4 items-start">
-            <div className="flex items-center gap-2 text-blue-500 text-2xl">
-              <span>❝</span>
-              <div className="flex gap-1 text-yellow-400 text-xl">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i}>★</span>
-                ))}
-              </div>
-            </div>
-            <div className="text-gray-700 italic mb-2">
-              "From application to visa, everything was handled professionally. I couldn't have done it without their help!"
-            </div>
-            <div className="flex items-center gap-3 mt-auto">
-              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya" className="w-10 h-10 rounded-full object-cover" />
-              <div>
-                <div className="font-bold text-black">Priya Patel</div>
-                <div className="text-blue-700 text-sm font-semibold">Medicine</div>
-                <div className="text-xs text-gray-500">University of Toronto</div>
-              </div>
-            </div>
-          </div>
-          {/* Card 4 */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4 items-start">
-            <div className="flex items-center gap-2 text-blue-500 text-2xl">
-              <span>❝</span>
-              <div className="flex gap-1 text-yellow-400 text-xl">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i}>★</span>
-                ))}
-              </div>
-            </div>
-            <div className="text-gray-700 italic mb-2">
-              "The personalized approach and attention to detail made all the difference in my application success."
-            </div>
-            <div className="flex items-center gap-3 mt-auto">
-              <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="James" className="w-10 h-10 rounded-full object-cover" />
-              <div>
-                <div className="font-bold text-black">James Wilson</div>
-                <div className="text-blue-700 text-sm font-semibold">Engineering</div>
-                <div className="text-xs text-gray-500">Stanford University</div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-        
       </section>
       <NavigationShortcuts  />
       {/* Floating Book Free Counseling Button */}

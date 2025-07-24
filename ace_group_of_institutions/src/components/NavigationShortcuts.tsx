@@ -29,12 +29,12 @@ export default function NavigationShortcuts() {
             <a href="#" className="bg-[#232b3b] hover:bg-blue-500 transition rounded-full p-2">
               <svg className="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.242-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.13 4.633.387 3.678 1.342c-.955.955-1.212 2.093-1.27 3.374C2.013 8.332 2 8.741 2 12c0 3.259.013 3.668.072 4.948.058 1.281.315 2.419 1.27 3.374.955.955 2.093 1.212 3.374 1.27C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.058 2.419-.315 3.374-1.27.955-.955 1.212-2.093 1.27-3.374.059-1.28.072-1.689.072-4.948 0-3.259-.013-3.668-.072-4.948-.058-1.281-.315-2.419-1.27-3.374-.955-.955-2.093-1.212-3.374-1.27C15.668.013 15.259 0 12 0z"/>
-                <circle cx="12" cy="12" r="3.5"/>
+              <circle cx="12" cy="12" r="3.5"/>
               </svg>
             </a>
             <a href="#" className="bg-[#232b3b] hover:bg-blue-500 transition rounded-full p-2">
-              <svg className="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-7 19h-3v-8h3v8zm-1.5-9.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 9.268h-3v-4c0-1.104-.896-2-2-2s-2 .896-2 2v4h-3v-8h3v1.268c.417-.586 1.09-1.268 2-1.268 1.657 0 3 1.343 3 3v5z"/>
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m0 8V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h14a2 2 0 002-2z" />
               </svg>
             </a>
           </div>
@@ -74,18 +74,32 @@ export default function NavigationShortcuts() {
               </span>
               Ground Floor, 166, Govindarasu Naicker St, opposite to shanmuga theatre, Kuyavarpalayam, Puducherry, 605013
             </li>
-            <li className="flex items-start">
-              <span className="mr-3 mt-1">
-                <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h2.28a2 2 0 011.789 1.106l1.387 2.773a2 2 0 01-.327 2.327l-1.1 1.1a16.001 16.001 0 006.586 6.586l1.1-1.1a2 2 0 012.327-.327l2.773 1.387A2 2 0 0121 18.72V21a2 2 0 01-2 2h-1C9.163 23 1 14.837 1 5V4a2 2 0 012-2z" />
-                </svg>
-              </span>
+            {/* Location Map */}
+            <li className="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-blue-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4.5 8-10a8 8 0 10-16 0c0 5.5 8 10 8 10z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <a href="https://your-google-maps-link.here"
+                 target="_blank" rel="noopener noreferrer"
+                 className="text-blue-400 hover:underline transition leading-none">
+                View on Google Maps
+              </a>
+            </li>
+            {/* Phone item */}
+            <li className="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round"
+                  d="M3 5a2 2 0 012-2h3a2 2 0 012 2l.35 2.1a2 2 0 01-.44 2.1l-1.3 1.3a16 16 0 006 6l1.29-1.29a2 2 0 012.1-.44l2.1.35a2 2 0 012 2v3a2 2 0 01-2 2A19.93 19.93 0 013 5z" 
+                />
+              </svg>
               +91 94888 19301
             </li>
+            {/* Email item */}
             <li className="flex items-start">
               <span className="mr-3 mt-1">
-                <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M16 12l-4-4-4 4m8 0v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6" />
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m0 8V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h14a2 2 0 002-2z" />
                 </svg>
               </span>
               info@acegroupofinstituion.com

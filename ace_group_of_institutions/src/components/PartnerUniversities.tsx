@@ -6,12 +6,12 @@ type CountryKey = 'USA' | 'UK' | 'Canada' | 'Australia'
 
 const universities: Record<CountryKey, { name: string; logo: string }[]> = {
   USA: [
-    { name: 'Harvard University', logo: '/unilogs/berkeley.png' },
-    { name: 'MIT', logo: '/unilogs/berlin.png' },
-    { name: 'Stanford University', logo: '/unilogs/birmingham.png' },
-    { name: 'Yale University', logo: '/unilogs/leicester.png' },
-    { name: 'Princeton University', logo: '/unilogs/seattle.png' },
-    { name: 'Columbia University', logo: '/unilogs/ucla.png' },
+    { name: 'Berkeley University', logo: '/unilogs/berkeley.png' },
+    { name: 'Berlin University', logo: '/unilogs/berlin.png' },
+    { name: 'Birmingham University', logo: '/unilogs/birmingham.png' },
+    { name: 'Leicester University', logo: '/unilogs/leicester.png' },
+    { name: 'Seattle University', logo: '/unilogs/seattle.png' },
+    { name: 'University of California ', logo: '/unilogs/ucla.png' },
   ],
   UK: [
     { name: 'University of Oxford', logo: '/unilogs/berkeley.png' },
@@ -208,14 +208,14 @@ export default function PartnerUniversities() {
               <button
                 key={tab}
                 onClick={() => setSelected(tab)}
-                className={`flex items-center px-4 py-2 rounded-3xl w-40 font-semibold text-sm transition ${
+                className={`flex items-center justify-center gap-2 px-4 py-2 rounded-3xl font-semibold text-sm transition ${
                   selected === tab
                     ? 'bg-blue-600 text-white shadow'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-blue-50'
                 }`}
               >
                 <Image src="/flag.svg" alt="Flag" width={20} height={14} />
-                <span className="ml-2">{tab}</span>
+                <span>{tab}</span>
               </button>
             ))}
           </div>
@@ -225,15 +225,25 @@ export default function PartnerUniversities() {
             {universities[selected].map(uni => (
               <div
                 key={uni.name}
-                className="relative bg-white rounded-xl shadow-md p-6 group transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:p-10"
+                className="relative bg-white rounded-xl shadow-md p-6 group transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:p-10 overflow-hidden"
               >
+                {/* gradient background on hover */}
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-pink-100 to-indigo-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
+
                 {/* university logo only */}
-                <div className="flex justify-center mb-4">
+                <div className="flex justify-center mb-4 relative z-10">
                   <Image src={uni.logo} alt="Logo" width={120} height={120} />
                 </div>
-                <div className="text-lg font-bold text-slate-800 text-center mb-2">
+
+                {/* gradient text on hover */}
+                <div className="text-lg font-bold text-slate-800 text-center mb-2 relative z-10
+                  group-hover:bg-gradient-to-r group-hover:from-pink-500 group-hover:to-indigo-500 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300"
+                >
                   {uni.name}
                 </div>
+
+                {/* dark gradient border at bottom inside card */}
+                <div className="absolute left-0 right-0 bottom-0 h-2 rounded-b-xl bg-gradient-to-r from-red-200 to-red-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
               </div>
             ))}
           </div>

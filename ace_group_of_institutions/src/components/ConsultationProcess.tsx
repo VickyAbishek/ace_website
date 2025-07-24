@@ -67,6 +67,19 @@ export default function ConsultationProcess() {
     }
   };
 
+  // Scroll to next section from hero button
+  const handleHeroScroll = () => {
+    if (!sectionRefs.current.length) return;
+    const nextSection = sectionRefs.current[1];
+    if (nextSection) {
+      window.scrollTo({
+        top: nextSection.offsetTop - navbarHeight,
+        behavior: 'smooth'
+      });
+      setCurrentSection(1);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 relative">
       <NavBar />
@@ -93,7 +106,10 @@ export default function ConsultationProcess() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="bg-white text-red-600 px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition duration-300">
+            <button
+              className="bg-white text-red-600 px-8 py-4 rounded-full font-bold text-lg shadow-lg transition duration-150 active:scale-95 hover:bg-red-50 hover:text-red-700 hover:ring-2 hover:ring-red-300"
+              onClick={handleHeroScroll}
+            >
               Start Your Journey
             </button>
             
@@ -123,7 +139,7 @@ export default function ConsultationProcess() {
                   <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" fill="currentColor"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-center mb-3">College Branding & Selection</h3>
+              <h3 className="text-xl font-bold text-center mb-3">College branding & Selection</h3>
               <p className="text-gray-600 text-center">
                 We connect you with top-quality colleges known for their exceptional academic
                 standards and global reputation.

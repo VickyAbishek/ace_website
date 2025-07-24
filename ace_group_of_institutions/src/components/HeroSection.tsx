@@ -54,17 +54,23 @@ const HeroSection = () => {
           </div>
 
           <HeroStats />
-        
+        {/* Countries Slider */}
         <div className="overflow-hidden bg-transparent py-6 mt-12">
-              <div className="flex space-x-8 animate-marquee items-center">
-                <Image src="/unilogs/berkeley.png" alt="Logo 1" width={100} height={40} />
-                <Image src="/unilogs/seattle.png" alt="Logo 2" width={100} height={40} />
-                <Image src="/unilogs/ucla.png" alt="Logo 3" width={100} height={40} />
-                <Image src="/unilogs/birmingham.png" alt="Logo 4" width={100} height={40} />
-                <Image src="/unilogs/leicester.png" alt="Logo 5" width={100} height={40} />
-                <Image src="/unilogs/berlin.png" alt="Logo 6" width={100} height={40} />
-              </div>
-            </div>
+          <div className="flex space-x-8 animate-marquee items-center">
+            {[
+              { src: "/flags/ae.svg", alt: "Berkeley" },
+              { src: "/flags/au.svg", alt: "Seattle" },
+              { src: "/flags/ca.svg", alt: "UCLA" },
+              { src: "/flags/fr.svg", alt: "Birmingham" },
+              { src: "/flags/germany.svg", alt: "Berlin" },
+              { src: "/flags/ru.svg", alt: "Oxford" },
+              { src: "/flags/uk.svg", alt: "Cambridge" },
+              { src: "/flags/us.svg", alt: "Melbourne" }
+            ].map((img, i) => (
+              <Image key={i} src={img.src} alt={img.alt} width={40} height={40} />
+            ))}
+          </div>
+        </div>
           
         </div>
       </div>
