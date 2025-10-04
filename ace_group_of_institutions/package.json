@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-oauth/google": "^0.12.2",
     "flag-icons": "^7.5.0",
     "next": "15.3.5",
     "nodemailer": "^7.0.5",

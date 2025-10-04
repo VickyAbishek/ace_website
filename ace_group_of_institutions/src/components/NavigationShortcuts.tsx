@@ -80,10 +80,11 @@ export default function NavigationShortcuts() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4.5 8-10a8 8 0 10-16 0c0 5.5 8 10 8 10z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
+              View on Google Maps |
               <a href="https://your-google-maps-link.here"
                  target="_blank" rel="noopener noreferrer"
                  className="text-blue-400 hover:underline transition leading-none">
-                View on Google Maps
+                  Link
               </a>
             </li>
             {/* Phone item */}
