@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useState, useRef } from 'react'
-import NavBar from './NavBar'
+import TopBar from './TopBar'
 import NavigationShortcuts from './NavigationShortcuts'
 
 export default function ConsultationProcess() {
@@ -82,7 +82,7 @@ export default function ConsultationProcess() {
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
-      <NavBar />
+      <TopBar />
       
       {/* Hero Section with Gradient Background */}
       <section className="relative w-full bg-gradient-to-br from-pink-500 via-red-500 to-blue-600 py-24 px-4 mt-16">
