@@ -22,7 +22,7 @@ const NavBar: React.FC = () => {
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-8 py-4">
         {/* Logo/Title - always left aligned */}
         <Link href="/" className="flex items-center gap-4 ml-[-44]">
-          <div className="relative w-8 h-8 overflow-visible">
+          <div className="relative w-10 h-10 overflow-visible">
             <Image
               src={LOGO_SRC}
               alt={LOGO_ALT}
