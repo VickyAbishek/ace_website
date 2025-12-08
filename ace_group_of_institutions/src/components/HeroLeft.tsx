@@ -2,7 +2,11 @@
 import React from 'react'
 import Image from 'next/image'
 
-const HeroLeft = () => {
+interface HeroLeftProps {
+  onBookConsultation?: () => void;
+}
+
+const HeroLeft: React.FC<HeroLeftProps> = ({ onBookConsultation }) => {
   return (
     <div className="w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-8 lg:px-8">
       <div className="max-w-xl lg:max-w-none">
@@ -26,7 +30,10 @@ const HeroLeft = () => {
 
         {/* CTA Buttons */}
         <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
-          <button className="bg-red-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-red-700 transition-all duration-200 shadow-md hover:shadow-lg text-sm sm:text-base">
+          <button
+            onClick={onBookConsultation}
+            className="bg-red-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-red-700 transition-all duration-200 shadow-md hover:shadow-lg text-sm sm:text-base"
+          >
             Book Free Consultation
           </button>
           <button className="bg-white text-red-600 px-6 py-3 rounded-md font-semibold border-2 border-red-600 hover:bg-red-50 transition-all duration-200 text-sm sm:text-base">

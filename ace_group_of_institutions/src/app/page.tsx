@@ -18,6 +18,11 @@ export default function Home() {
     React.useRef<HTMLDivElement>(null), // NavigationShortcuts
   ];
 
+  // Function to scroll to contact form
+  const scrollToContactForm = () => {
+    sectionRefs[3].current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   // Track current section index
   const [currentSection, setCurrentSection] = React.useState(0);
 
@@ -45,7 +50,7 @@ export default function Home() {
     <>
       <div ref={sectionRefs[0]}>
         <TopBar />
-        <HeroSection />
+        <HeroSection onBookConsultation={scrollToContactForm} />
       </div>
       <div ref={sectionRefs[1]}>
         <PartnerUniversities />

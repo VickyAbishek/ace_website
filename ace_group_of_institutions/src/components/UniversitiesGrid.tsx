@@ -120,17 +120,25 @@ export default function UniversitiesGrid() {
       
       // Email data structure
       const emailData = {
-        to: "admissions@aceinstitutions.com", // Replace with your actual email
-        subject: "New Counseling Request",
+        to: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "office@acegroupofinstitute.in",
+        subject: `New Counseling Request from ${formData.fullName}`,
         html: `
-          <h2>New Counseling Request</h2>
-          <p><strong>Name:</strong> ${formData.fullName}</p>
-          <p><strong>Email:</strong> ${formData.email}</p>
-          <p><strong>Phone:</strong> ${formData.phone}</p>
-          <p><strong>Preferred Country:</strong> ${formData.preferredCountry || "Not specified"}</p>
-          <p><strong>Interested Course:</strong> ${formData.interestedCourse || "Not specified"}</p>
-          <p><strong>Preferred Date:</strong> ${formData.preferredDate || "Not specified"}</p>
-          <p><strong>Message:</strong> ${formData.message || "None"}</p>
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #1a2950;">New Counseling Request</h2>
+            <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px;">
+              <p><strong>Name:</strong> ${formData.fullName}</p>
+              <p><strong>Email:</strong> ${formData.email}</p>
+              <p><strong>Phone:</strong> ${formData.phone}</p>
+              <p><strong>Preferred Country:</strong> ${formData.preferredCountry || "Not specified"}</p>
+              <p><strong>Interested Course:</strong> ${formData.interestedCourse || "Not specified"}</p>
+              <p><strong>Preferred Date:</strong> ${formData.preferredDate || "Not specified"}</p>
+              <p><strong>Message:</strong></p>
+              <p>${formData.message || "None"}</p>
+            </div>
+            <p style="margin-top: 20px; color: #666; font-size: 12px;">
+              This inquiry was submitted through the ACE Institutions Universities page.
+            </p>
+          </div>
         `
       }
       
@@ -502,13 +510,29 @@ export default function UniversitiesGrid() {
             
             <div className="p-6">
               <h2 className="text-2xl font-bold text-center text-purple-600 mb-6">Book Free Counseling</h2>
-              
+
+              {/* Progress Indicator */}
+              {isSubmitting && (
+                <div className="mb-4">
+                  <div className="flex items-center justify-center gap-3 mb-2">
+                    <svg className="animate-spin h-5 w-5 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span className="text-purple-600 font-medium">Sending your request...</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                    <div className="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full animate-progress"></div>
+                  </div>
+                </div>
+              )}
+
               {submitStatus && (
                 <div className={`p-4 mb-6 rounded-lg ${submitStatus.success ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'}`}>
                   {submitStatus.message}
                 </div>
               )}
-              
+
               <form className="space-y-4" onSubmit={handleSubmit}>
                 {/* Full Name Field */}
                 <div>
@@ -671,6 +695,20 @@ export default function UniversitiesGrid() {
           </div>
         </div>
       )}
+
+      <style jsx>{`
+        @keyframes progress {
+          0% {
+            width: 0%;
+          }
+          100% {
+            width: 90%;
+          }
+        }
+        :global(.animate-progress) {
+          animation: progress 3s ease-out forwards;
+        }
+      `}</style>
     </div>
   )
 }

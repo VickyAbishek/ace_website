@@ -3,7 +3,11 @@ import React from 'react'
 import HeroLeft from './HeroLeft'
 import HeroRight from './HeroRight'
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  onBookConsultation?: () => void;
+}
+
+const HeroSection: React.FC<HeroSectionProps> = ({ onBookConsultation }) => {
   return (
     <section className="relative min-h-screen bg-[#FAF9F6] flex flex-col lg:flex-row items-center pt-24 sm:pt-28 lg:pt-32 xl:pt-28 pb-8 lg:pb-12 overflow-hidden">
       {/* Decorative Background Elements */}
@@ -39,7 +43,7 @@ const HeroSection = () => {
 
       <div className="w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-8 lg:gap-4 relative z-10">
         {/* Left Section: Text Content */}
-        <HeroLeft />
+        <HeroLeft onBookConsultation={onBookConsultation} />
 
         {/* Right Section: Globe Animation */}
         <HeroRight />

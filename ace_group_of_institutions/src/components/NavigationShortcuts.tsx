@@ -111,9 +111,9 @@ export default function NavigationShortcuts() {
       <div className="max-w-7xl mx-auto mt-8 border-t border-[#232b3b] pt-6 flex flex-col md:flex-row items-center justify-between text-gray-500 text-sm gap-4">
         <span>© 2025 Ace Group Of Institutions. All rights reserved.</span>
         <div className="flex space-x-6">
-          <a href="#" className="hover:text-blue-400 transition">Privacy Policy</a>
-          <a href="#" className="hover:text-blue-400 transition">Terms of Service</a>
-          <a href="#" className="hover:text-blue-400 transition">Cookies Policy</a>
+          <a href="/privacy-policy" className="hover:text-blue-400 transition">Privacy Policy</a>
+          <a href="/terms-of-service" className="hover:text-blue-400 transition">Terms of Service</a>
+          <a href="/cookies-policy" className="hover:text-blue-400 transition">Cookies Policy</a>
         </div>
       </div>
     </footer>

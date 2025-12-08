@@ -7,6 +7,20 @@ export default function ConsultationProcess() {
   const [currentSection, setCurrentSection] = useState(0);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const navbarHeight = 30; // Approximate height of the navbar in pixels
+  const [showCounselingForm, setShowCounselingForm] = useState(false);
+
+  // Form state management
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    preferredCountry: '',
+    interestedCourse: '',
+    preferredDate: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{success?: boolean; message?: string} | null>(null);
 
   useEffect(() => {
     // Initialize refs array with section elements
@@ -37,6 +51,97 @@ export default function ConsultationProcess() {
     }
 
     requestAnimationFrame(animation);
+  };
+
+  // Handle form input changes
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [id]: value
+    }));
+  };
+
+  // Handle form submission
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      // Simple validation
+      if (!formData.fullName || !formData.email || !formData.phone) {
+        throw new Error('Please fill in all required fields');
+      }
+
+      // Email data structure
+      const emailData = {
+        to: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "office@acegroupofinstitute.in",
+        subject: `New Consultation Request from ${formData.fullName}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #1a2950;">New Consultation Request</h2>
+            <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px;">
+              <p><strong>Name:</strong> ${formData.fullName}</p>
+              <p><strong>Email:</strong> ${formData.email}</p>
+              <p><strong>Phone:</strong> ${formData.phone}</p>
+              <p><strong>Preferred Country:</strong> ${formData.preferredCountry || "Not specified"}</p>
+              <p><strong>Interested Course:</strong> ${formData.interestedCourse || "Not specified"}</p>
+              <p><strong>Preferred Date:</strong> ${formData.preferredDate || "Not specified"}</p>
+              <p><strong>Message:</strong></p>
+              <p>${formData.message || "None"}</p>
+            </div>
+            <p style="margin-top: 20px; color: #666; font-size: 12px;">
+              This inquiry was submitted through the ACE Institutions Consultancy page.
+            </p>
+          </div>
+        `
+      };
+
+      // Send email
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(emailData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send email');
+      }
+
+      // Success handling
+      setSubmitStatus({
+        success: true,
+        message: 'Thank you! Your consultation request has been submitted. We will contact you soon.'
+      });
+
+      // Reset form after successful submission
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        preferredCountry: '',
+        interestedCourse: '',
+        preferredDate: '',
+        message: ''
+      });
+
+      // Close the form after 3 seconds
+      setTimeout(() => {
+        setShowCounselingForm(false);
+        setSubmitStatus(null);
+      }, 3000);
+
+    } catch (error) {
+      setSubmitStatus({
+        success: false,
+        message: error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToNextSection = () => {
@@ -864,9 +969,9 @@ export default function ConsultationProcess() {
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button 
+            <button
               type="button"
-              onClick={() => window.open('/contact', '_self')}
+              onClick={() => setShowCounselingForm(true)}
               className="bg-white text-pink-600 px-8 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-100 active:bg-gray-200 transition-colors cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -910,8 +1015,198 @@ export default function ConsultationProcess() {
           />
         </svg>
       </button>
-      
+
+      {/* Counseling Form Popup */}
+      {showCounselingForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-white z-10 px-6 py-4 border-b border-gray-200 flex justify-between items-center rounded-t-2xl">
+              <h2 className="text-2xl font-bold text-center text-red-400 mb-0">Book Free Consultation</h2>
+              <button
+                onClick={() => setShowCounselingForm(false)}
+                className="text-gray-500 hover:text-gray-700 transition-colors"
+                aria-label="Close"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+              {/* Progress Indicator */}
+              {isSubmitting && (
+                <div className="mb-4">
+                  <div className="flex items-center justify-center gap-3 mb-2">
+                    <svg className="animate-spin h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span className="text-red-400 font-medium">Sending your request...</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                    <div className="bg-gradient-to-r from-red-300 to-red-400 h-2 rounded-full animate-progress"></div>
+                  </div>
+                </div>
+              )}
+
+              {submitStatus && (
+                <div className={`p-4 rounded-lg ${submitStatus.success ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                  {submitStatus.message}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                    placeholder="Your full name"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                    placeholder="your.email@example.com"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                    Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                    placeholder="+1 (555) 000-0000"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="preferredCountry" className="block text-sm font-medium text-gray-700 mb-1">
+                    Preferred Country
+                  </label>
+                  <select
+                    id="preferredCountry"
+                    value={formData.preferredCountry}
+                    onChange={handleInputChange}
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">Select a country</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="New Zealand">New Zealand</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="interestedCourse" className="block text-sm font-medium text-gray-700 mb-1">
+                    Interested Course
+                  </label>
+                  <input
+                    type="text"
+                    id="interestedCourse"
+                    value={formData.interestedCourse}
+                    onChange={handleInputChange}
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                    placeholder="e.g., Computer Science"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="preferredDate" className="block text-sm font-medium text-gray-700 mb-1">
+                    Preferred Consultation Date
+                  </label>
+                  <input
+                    type="date"
+                    id="preferredDate"
+                    value={formData.preferredDate}
+                    onChange={handleInputChange}
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+                  Additional Message
+                </label>
+                <textarea
+                  id="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows={4}
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-300"
+                  placeholder="Tell us about your goals, concerns, or any specific questions..."
+                ></textarea>
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`flex-1 bg-red-400 text-white py-3 rounded-lg font-semibold hover:bg-red-500 transition-colors ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
+                >
+                  {isSubmitting ? 'Submitting...' : 'Submit Request'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowCounselingForm(false)}
+                  className="px-6 py-3 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       <NavigationShortcuts />
+
+      <style jsx>{`
+        @keyframes progress {
+          0% {
+            width: 0%;
+          }
+          100% {
+            width: 90%;
+          }
+        }
+        :global(.animate-progress) {
+          animation: progress 3s ease-out forwards;
+        }
+      `}</style>
     </div>
   )
 }
