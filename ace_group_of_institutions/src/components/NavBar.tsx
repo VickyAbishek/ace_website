@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { label: 'Universities', href: '/universities' },
 ]
 
-const LOGO_SRC = '/logo.png'
+const LOGO_SRC = '/logo.svg'
 const LOGO_ALT = 'Logo'
 const TITLE = 'Ace Group of Institutions'
 const CTA_TEXT = 'Contact Us'
