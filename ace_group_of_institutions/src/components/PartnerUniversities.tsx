@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 type CountryKey = 'USA' | 'UK' | 'Canada' | 'Australia'
 
@@ -81,14 +82,14 @@ export default function PartnerUniversities() {
                 <p className="text-gray-200 mb-4 text-sm">
                   Home to world-renowned institutions like Harvard, MIT, and Stanford with diverse programs across all disciplines.
                 </p>
-                <button className="bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-white/30 transition">
+                <Link href="/universities" className="bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-white/30 transition">
                   Explore Options
                   <span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
             {/* United Kingdom */}

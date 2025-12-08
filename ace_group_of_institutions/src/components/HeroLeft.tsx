@@ -4,9 +4,10 @@ import Image from 'next/image'
 
 interface HeroLeftProps {
   onBookConsultation?: () => void;
+  onLearnMore?: () => void;
 }
 
-const HeroLeft: React.FC<HeroLeftProps> = ({ onBookConsultation }) => {
+const HeroLeft: React.FC<HeroLeftProps> = ({ onBookConsultation, onLearnMore }) => {
   return (
     <div className="w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-8 lg:px-8">
       <div className="max-w-xl lg:max-w-none">
@@ -36,7 +37,10 @@ const HeroLeft: React.FC<HeroLeftProps> = ({ onBookConsultation }) => {
           >
             Book Free Consultation
           </button>
-          <button className="bg-white text-red-600 px-6 py-3 rounded-md font-semibold border-2 border-red-600 hover:bg-red-50 transition-all duration-200 text-sm sm:text-base">
+          <button
+            onClick={onLearnMore}
+            className="bg-white text-red-600 px-6 py-3 rounded-md font-semibold border-2 border-red-600 hover:bg-red-50 transition-all duration-200 text-sm sm:text-base"
+          >
             Learn More
           </button>
         </div>

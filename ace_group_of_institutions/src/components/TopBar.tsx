@@ -14,7 +14,7 @@ const LOGO_SRC = '/logo.svg'
 const LOGO_ALT = 'Logo'
 const COMPANY_NAME = 'Ace Group of Institution'
 const CTA_TEXT = 'Contact Us'
-const CTA_HREF = '/Contact'
+const CTA_HREF = '/#contact'
 
 const TopBar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false)

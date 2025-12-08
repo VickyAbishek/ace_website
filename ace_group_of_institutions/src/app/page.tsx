@@ -23,6 +23,11 @@ export default function Home() {
     sectionRefs[3].current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Function to scroll to Partner Universities section (Learn More)
+  const scrollToLearnMore = () => {
+    sectionRefs[1].current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   // Track current section index
   const [currentSection, setCurrentSection] = React.useState(0);
 
@@ -50,7 +55,7 @@ export default function Home() {
     <>
       <div ref={sectionRefs[0]}>
         <TopBar />
-        <HeroSection onBookConsultation={scrollToContactForm} />
+        <HeroSection onBookConsultation={scrollToContactForm} onLearnMore={scrollToLearnMore} />
       </div>
       <div ref={sectionRefs[1]}>
         <PartnerUniversities />
@@ -58,7 +63,7 @@ export default function Home() {
       <div ref={sectionRefs[2]}>
         <EducationJourney />
       </div>
-      <div ref={sectionRefs[3]}>
+      <div ref={sectionRefs[3]} id="contact">
         <ContactForm />
       </div>
       <div ref={sectionRefs[4]}>
