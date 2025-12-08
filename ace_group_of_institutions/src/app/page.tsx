@@ -1,6 +1,6 @@
 'use client';
 import React from 'react'
-import NavBar from '../components/NavBar'
+import TopBar from '../components/TopBar'
 import HeroSection from '../components/HeroSection'
 import Image from "next/image"
 import ContactForm from '@/components/ContactForm'
@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <>
       <div ref={sectionRefs[0]}>
-        <NavBar />
+        <TopBar />
         <HeroSection />
       </div>
       <div ref={sectionRefs[1]}>

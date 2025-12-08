@@ -1,6 +1,6 @@
 'use client'
 import React, { useState, useMemo } from 'react'
-import NavBar from './NavBar'
+import TopBar from './TopBar'
 import universitiesData from '../data/universities.json'
 import NavigationShortcuts from './NavigationShortcuts'
 
@@ -217,7 +217,7 @@ export default function UniversitiesGrid() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <NavBar />
+      <TopBar />
       {/* Hero/Intro Section */}
       <section className="w-full bg-gradient-to-br from-blue-400 via-red-300 to-gray-400  py-16 px-2 sm:px-0 flex flex-col items-center justify-center rounded-b-2xl mb-8 mt-12">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-center mb-4">

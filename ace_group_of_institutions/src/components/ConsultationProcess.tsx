@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useState, useRef } from 'react'
-import NavBar from './NavBar'
+import TopBar from './TopBar'
 import NavigationShortcuts from './NavigationShortcuts'
 
 export default function ConsultationProcess() {
@@ -82,7 +82,7 @@ export default function ConsultationProcess() {
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
-      <NavBar />
+      <TopBar />
       
       {/* Hero Section with Gradient Background */}
       <section className="relative w-full bg-gradient-to-br from-pink-500 via-red-500 to-blue-600 py-24 px-4 mt-16">
@@ -247,19 +247,19 @@ export default function ConsultationProcess() {
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">500+</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">1000+</div>
               <div className="text-black/70">Partner Universities</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">15K+</div>
-              <div className="text-black/70">Students Placed</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">2000+</div>
+              <div className="text-black/70">Students Guided</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">8</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">25+</div>
               <div className="text-black/70">Countries Covered</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">98%</div>
+              <div className="text-4xl sm:text-5xl font-bold text-black mb-2">99%</div>
               <div className="text-black/70">Success Rate</div>
             </div>
           </div>
@@ -741,7 +741,7 @@ export default function ConsultationProcess() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {/* Proven Track Record */}
             <div className="flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-teal-400 to-blue-400 flex items-center justify-center mb-6 shadow-xl">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-teal-400 to-blue-400 flex items-center justify-center mb-6 shadow-xl transition-transform duration-300 hover:scale-110">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
                   <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
                 </svg>
@@ -754,7 +754,7 @@ export default function ConsultationProcess() {
             
             {/* Expert Guidance */}
             <div className="flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-6 shadow-xl">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-6 shadow-xl transition-transform duration-300 hover:scale-110">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
                   <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
                 </svg>
@@ -767,7 +767,7 @@ export default function ConsultationProcess() {
             
             {/* Global Network */}
             <div className="flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-orange-400 to-red-400 flex items-center justify-center mb-6 shadow-xl">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-orange-400 to-red-400 flex items-center justify-center mb-6 shadow-xl transition-transform duration-300 hover:scale-110">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
                 </svg>
