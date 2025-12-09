@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow admin pages
+Disallow: /admin/
+Disallow: /nimda/
+
+# Sitemap
+Sitemap: https://www.acegroupofinstitute.in/sitemap.xml
