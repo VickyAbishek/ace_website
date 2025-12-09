@@ -15,32 +15,39 @@ const universities: Record<CountryKey, { name: string; logo: string }[]> = {
     { name: 'University of California ', logo: '/unilogs/ucla.png' },
   ],
   UK: [
-    { name: 'University of Oxford', logo: '/unilogs/berkeley.png' },
-    { name: 'University of Cambridge', logo: '/unilogs/berlin.png' },
-    { name: 'Imperial College London', logo: '/unilogs/imperial.png' },
-    { name: 'UCL', logo: '/unilogs/ucl.png' },
-    { name: 'University of Edinburgh', logo: '/unilogs/edinburgh.png' },
-    { name: 'King\'s College London', logo: '/unilogs/kings.png' },
+    { name: 'University of Oxford', logo: '/unilogs/university-of-oxford-logo-1.svg' },
+    { name: 'University of Cambridge', logo: '/unilogs/university-of-cambridge-1.svg' },
+    { name: 'Imperial College London', logo: '/unilogs/imperialcollege.png' },
+    { name: 'UCL', logo: '/unilogs/ucla.png' },
+    { name: 'University of Edinburgh', logo: '/unilogs/University_of_Edinburgh-Logo.wine.svg' },
+    { name: 'King\'s College London', logo: '/unilogs/kingscollege.png' },
   ],
   Canada: [
-    { name: 'University of Toronto', logo: '/unilogs/toronto.png' },
-    { name: 'McGill University', logo: '/unilogs/berlin.png' },
-    { name: 'University of British Columbia', logo: '/unilogs/ubc.png' },
-    { name: 'University of Alberta',  logo: '/unilogs/alberta.png' },
-    { name: 'McMaster University', logo: '/unilogs/mcmaster.png' },
-    { name: 'University of Waterloo', logo: '/unilogs/waterloo.png' },
+    { name: 'University of Toronto', logo: '/unilogs/torondo.png' },
+    { name: 'McGill University', logo: '/unilogs/mcgilluniversity.png' },
+    { name: 'University of British Columbia', logo: '/unilogs/britishcolombia.png' },
+    { name: 'University of Alberta',  logo: '/unilogs/uniofalberta.jpg' },
+    { name: 'McMaster University', logo: '/unilogs/McMaster-logo.png' },
+    { name: 'University of Waterloo', logo: '/unilogs/university-of-waterloo-1.svg' },
   ],
   Australia: [
-    { name: 'University of Melbourne', logo: '/unilogs/melbourne.png' },
-    { name: 'Australian National University', logo: '/unilogs/anu.png' },
-    { name: 'University of Sydney', logo: '/unilogs/sydney.png' },
-    { name: 'University of Queensland', logo: '/unilogs/uq.png' },
-    { name: 'Monash University', logo: '/unilogs/monash.png' },
+    { name: 'University of Melbourne', logo: '/unilogs/melbourneuniversity.svg' },
+    { name: 'Australian National University', logo: '/unilogs/ausnationaluni.svg' },
+    { name: 'University of Sydney', logo: '/unilogs/uniofsydney.png' },
+    { name: 'University of Queensland', logo: '/unilogs/uniofqueensland.jpg' },
+    { name: 'Monash University', logo: '/unilogs/monash-logo-mono.svg' },
     { name: 'UNSW Sydney', logo: '/unilogs/unsw.png' },
   ],
 };
 
 const countryTabs: CountryKey[] = ['USA', 'UK', 'Canada', 'Australia'];
+
+const countryFlags: Record<CountryKey, string> = {
+  USA: '/flag.svg',
+  UK: '/flags/uk.svg',
+  Canada: '/flags/ca.svg',
+  Australia: '/flags/au.svg',
+};
 
 export default function PartnerUniversities() {
   const [selected, setSelected] = useState<CountryKey>('USA');
@@ -82,7 +89,7 @@ export default function PartnerUniversities() {
                 <p className="text-gray-200 mb-4 text-sm">
                   Home to world-renowned institutions like Harvard, MIT, and Stanford with diverse programs across all disciplines.
                 </p>
-                <Link href="/universities" className="bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-white/30 transition">
+                <Link href="/universities" className="inline-flex bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold items-center gap-2 hover:bg-white/30 transition">
                   Explore Options
                   <span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -114,14 +121,14 @@ export default function PartnerUniversities() {
                 <p className="text-gray-200 mb-4 text-sm">
                   Historic excellence at Oxford, Cambridge and many modern universities with globally recognized qualifications.
                 </p>
-                <button className="bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-white/30 transition">
+                <Link href="/universities" className="inline-flex bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold items-center gap-2 hover:bg-white/30 transition">
                   Explore Options
                   <span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
             {/* Canada */}
@@ -146,14 +153,14 @@ export default function PartnerUniversities() {
                 <p className="text-gray-200 mb-4 text-sm">
                   High-quality education with post-study work opportunities in a diverse, welcoming environment.
                 </p>
-                <button className="bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-white/30 transition">
+                <Link href="/universities" className="inline-flex bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold items-center gap-2 hover:bg-white/30 transition">
                   Explore Options
                   <span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
             {/* Australia */}
@@ -178,14 +185,14 @@ export default function PartnerUniversities() {
                 <p className="text-gray-200 mb-4 text-sm">
                   Dynamic learning environment with strong research facilities and excellent quality of life.
                 </p>
-                <button className="bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-white/30 transition">
+                <Link href="/universities" className="inline-flex bg-white/20 border border-white text-white px-4 py-2 rounded-lg font-semibold items-center gap-2 hover:bg-white/30 transition">
                   Explore Options
                   <span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -215,7 +222,7 @@ export default function PartnerUniversities() {
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-blue-50'
                 }`}
               >
-                <Image src="/flag.svg" alt="Flag" width={20} height={14} />
+                <Image src={countryFlags[tab]} alt={`${tab} Flag`} width={20} height={14} />
                 <span>{tab}</span>
               </button>
             ))}
