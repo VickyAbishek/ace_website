@@ -9,7 +9,7 @@ export default function CookiesPolicyPage() {
         <h1 className="text-4xl font-bold text-gray-900 mb-8">Cookies Policy</h1>
         <div className="bg-white rounded-lg shadow-md p-8 space-y-6 text-gray-700">
           <p className="text-sm text-gray-500">
-            <strong>Last Updated:</strong> December 8, 2025
+            <strong>Last Updated:</strong> February 19, 2026
           </p>
 
           <section>
