@@ -19,13 +19,14 @@ Status of every workstream: `docs/ROADMAP.md`. Architecture decisions: `docs/DEC
 | `packages/ui/` | Shared design tokens/components | Seeded in Phase 0; full design system pending |
 | `docs/` | Plans, decisions, mockups | Keep current |
 
-## Commands (once Phase 0 is done; run from repo root)
+## Commands (run from repo root; pnpm via `corepack enable pnpm`)
 - `pnpm i`: install all workspaces
 - `pnpm --filter exam dev`: run the exam app
 - `pnpm --filter exam test`: Vitest unit and component tests
 - `pnpm --filter exam test:db`: pgTAP tests (`supabase test db`; needs `supabase start` and Docker)
 - `pnpm --filter exam test:e2e`: Playwright
-- `pnpm check`: lint + typecheck + all tests (run before every commit)
+- `pnpm check`: lint + typecheck + unit tests (run before every commit)
+- `pnpm check:full`: also pgTAP and E2E (needs Docker; CI always runs it)
 
 ## Working rules
 - Never edit `legacy/` unless the task explicitly names it.

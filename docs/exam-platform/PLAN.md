@@ -38,7 +38,7 @@ partial marking for multi-correct · side-by-side (both languages at once) paper
 
 ```
 Browser ──► Next.js App Router on Vercel (exam.acegroupofinstitute.in)
-   │          ├─ middleware.ts: refresh the Supabase session cookie, gate routes by role (UX only)
+   │          ├─ proxy.ts (Next 16's name for middleware): refresh the Supabase session cookie, gate routes by role (UX only)
    │          ├─ Server Components / Server Actions: staff CRUD and imports, using the USER's session (never the secret key)
    │          └─ Client Components: exam screen (timer, offline queue), editors
    │  @supabase/ssr (publishable key + user session in cookies)
@@ -57,7 +57,7 @@ Node 22 LTS · pnpm workspaces · Next.js (current stable, App Router) · React 
 TanStack Query (client screens only: exam, live lists) ·
 Tailwind CSS v4 · shadcn/ui (Radix) · react-hook-form + zod · supabase-js v2 · react-markdown + remark-math + rehype-katex (no raw HTML) ·
 papaparse · SheetJS (install from the cdn.sheetjs.com tarball; the npm copy is outdated) · Recharts · idb-keyval · browser-image-compression ·
-@fontsource (Sora, Inter, Noto Sans Tamil) · Vitest + Testing Library · Playwright + @axe-core/playwright · pgTAP + `supabase-test-helpers` · k6.
+@fontsource (Inter, Source Serif 4, Barlow Condensed, Noto Sans Tamil; via `@ace/ui`) · Vitest + Testing Library · Playwright + @axe-core/playwright · pgTAP + `supabase-test-helpers` · k6.
 
 **Environments:** `local` (Supabase CLI in Docker, also used in CI) · `staging` (free Supabase project #2; every Vercel **Preview** deployment points at it) · `prod` (Vercel **Production**).
 **Server-side rule:** Next.js server code always acts *as the signed-in user* (cookie session), so RLS still applies. The Supabase **secret key is not used
@@ -76,13 +76,13 @@ legacy/                 # old website, frozen; serves www until the cut-over to 
 apps/web/               # new public website (www.acegroupofinstitute.in), built in ROADMAP workstream B
 apps/exam/
   CLAUDE.md             # app conventions (short)
-  next.config.ts (security headers) middleware.ts
+  next.config.ts (security headers) src/proxy.ts (CSP nonce, session refresh)
   src/app/              # App Router: (auth)/login, pending, disabled · s/… (student) · t/… (teacher) · a/… (admin); layouts per role
   src/features/<feature>/{components,actions.ts,api.ts,schema.ts}
      features: auth, people, batches, taxonomy, questions, imports, tests, attempt, results, reports, audit
-  src/lib/              # supabase/{server,client,middleware}.ts, database.types.ts (generated), time.ts, csv.ts, markdown.tsx, errors.ts
+  src/lib/              # supabase/{server,client,proxy}.ts, database.types.ts (generated), time.ts, csv.ts, markdown.tsx, errors.ts
   src/components/ui/    # shadcn components
-  supabase/config.toml supabase/migrations/ supabase/tests/ supabase/seed.sql
+  supabase/config.jsonc supabase/migrations/ supabase/tests/ supabase/seed.sql
   tests/security/       # hostile-client integration tests (supabase-js against local stack)
   e2e/                  # Playwright specs + fixtures (storageState per role)
   load/                 # k6 scripts
@@ -207,7 +207,7 @@ public.import_jobs(id, kind text, filename text, created_by, rows_total, rows_ok
 9. **Content rendering:** markdown without raw HTML, KaTeX for maths, and `rehype-sanitize` as a belt-and-braces layer. Image `src` only from the media bucket.
 10. **Storage:** bucket `question-media` is private. Staff can upload (≤ 1 MB after client compression; image MIME types only). Students may read an object only if
    `private.can_view_media(name)` holds: the object belongs to a version in a test where they have an attempt that is in progress, or whose solutions are visible.
-11. **HTTP headers** (set in `next.config.ts` `headers()`, nonce-based CSP via middleware): strict CSP (`default-src 'self'`; `connect-src` = Supabase URL and its `wss:`; `img-src 'self' blob: data:` + Supabase;
+11. **HTTP headers** (set in `next.config.ts` `headers()`, nonce-based CSP via `src/proxy.ts`): strict CSP (`default-src 'self'`; `connect-src` = Supabase URL and its `wss:`; `img-src 'self' blob: data:` + Supabase;
     `style-src 'self' 'unsafe-inline'` for KaTeX; `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
     `Permissions-Policy` that blocks camera, mic and geolocation.
 12. **Anti-cheat is deterrence, not proof.** Copy and context menus are blocked on the exam screen; focus loss, fullscreen exit and session replacement are logged and
@@ -355,8 +355,8 @@ Every phase finishes with: tests from `TEST-PLAN.md` for that phase passing, `pn
 
 **Phase 0: Foundations**
 pnpm workspace, shared lint/format/tsconfig, `packages/ui` (interim tokens from `docs/PROJECT.md`, self-hosted fonts), Next.js app with
-`@supabase/ssr` clients and middleware, role layouts and an empty page per route, Tailwind and shadcn, supabase-js client, `supabase init` with Google and (local-only) email providers in
-`config.toml`, pgTAP and helpers wired up, Vitest, Playwright, CI workflow (install → lint → typecheck → unit → `supabase start` → `db reset` →
+`@supabase/ssr` clients and `proxy.ts`, role layouts and an empty page per route, Tailwind and shadcn, supabase-js client, `supabase init` with Google and (local-only) email providers in
+`config.jsonc`, pgTAP and helpers wired up, Vitest, Playwright, CI workflow (install → lint → typecheck → unit → `supabase start` → `db reset` →
 `test db` → build → e2e), a Vercel project `ace-exam` (Root Directory `apps/exam`, framework Next.js, "Ignored Build Step" that skips builds when
 neither `apps/exam` nor `packages` changed), security headers, a secret scan (gitleaks) in CI and as a pre-commit hook, ESLint `no-console` for `src/`, and `apps/exam/CLAUDE.md` and `apps/exam/README.md` (setup and runbook skeleton).
 *Accept:* CI is green on an empty app; the Vercel preview URL serves the shell with the CSP active; `supabase test db` runs a sample test.
