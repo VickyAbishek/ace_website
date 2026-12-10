@@ -1,0 +1,9 @@
+legacy/
+docs/
+design/
+pnpm-lock.yaml
+**/.next/
+**/supabase/migrations/
+**/database.types.ts
+**/*.md
+**/coverage/
