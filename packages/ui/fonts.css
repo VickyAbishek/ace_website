@@ -1,0 +1,5 @@
+/* Self-hosted brand fonts: no requests to Google Fonts, so the exam app's CSP can stay 'self'. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource-variable/noto-sans-tamil';

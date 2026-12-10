@@ -1,0 +1,17 @@
+{
+  "name": "@ace/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ACE Institutes brand tokens, fonts and logo files, shared by apps/exam and apps/web.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./brand/*": "./brand/*"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/noto-sans-tamil": "^5",
+    "@fontsource-variable/source-serif-4": "^5"
+  }
+}

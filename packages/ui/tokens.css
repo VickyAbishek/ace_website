@@ -1,0 +1,48 @@
+/*
+ * ACE Institutes brand tokens (interim, from the approved exam mockup v3; DECISIONS D14).
+ * Plain CSS variables, so any app can use them. Tailwind apps map them in their own @theme.
+ * Red is the only accent: #EF4535 for shapes and large type; --brand-700 / --brand-ink wherever
+ * small text sits on or in red (WCAG AA).
+ */
+:root {
+  --ace-brand: #ef4535;
+  --ace-brand-700: #d93a2b;
+  --ace-brand-ink: #c8321f;
+  --ace-brand-50: #fdecea;
+
+  --ace-ink: #1a2950;
+  --ace-ink-2: #34405f;
+  --ace-ink-3: #5a6380;
+  --ace-ink-4: #8b93ad;
+  --ace-navy-2: #24346a;
+  --ace-navy-3: #34467f;
+  --ace-on-navy: #aeb6ce;
+
+  --ace-paper: #f4f5fa;
+  --ace-surface: #ffffff;
+  --ace-sunk: #f8f9fc;
+  --ace-line: #d9dce8;
+  --ace-line-2: #e8eaf2;
+
+  /* status colours, from the brand tints (periwinkle #8C9BEA, peach #FFB199), darkened for text */
+  --ace-ok: #1e7a4c;
+  --ace-ok-50: #e3f3ea;
+  --ace-warn: #9a4416;
+  --ace-warn-50: #ffede5;
+  --ace-flag: #4a58c4;
+  --ace-flag-50: #e9ecfc;
+  --ace-info: #34467f;
+  --ace-info-50: #e9ecf6;
+  --ace-bad: #c8321f;
+  --ace-bad-50: #fdecea;
+
+  --ace-font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --ace-font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --ace-font-display: 'Barlow Condensed', 'Avenir Next Condensed', sans-serif;
+  --ace-font-tamil: 'Noto Sans Tamil Variable', 'Noto Sans Tamil', 'Inter Variable', sans-serif;
+
+  --ace-radius-sm: 6px;
+  --ace-radius: 12px;
+  --ace-radius-lg: 16px;
+  --ace-focus-ring: 0 0 0 3px #fff, 0 0 0 5px #4a58c4;
+}
