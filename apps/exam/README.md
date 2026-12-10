@@ -5,7 +5,8 @@ Online tests for ACE students, at `exam.acegroupofinstitute.in`. Next.js 16 + Su
 ## Set up (once)
 
 1. Node 22 (`nvm use`) and pnpm via corepack: `corepack enable pnpm`.
-2. Docker (Docker Desktop, OrbStack or Colima): the local Supabase runs in it.
+2. Docker: the local Supabase runs in it. This Mac uses **Colima** (installed in `~/.local/bin`, no admin rights):
+   `colima start` once after each reboot (`colima stop` to free memory). Docker Desktop or OrbStack work too.
 3. From the repo root: `pnpm install`.
 4. In `apps/exam`: copy `.env.example` to `.env.local` and `supabase/.env.example` to `supabase/.env`.
 5. `pnpm db:start`, then put the printed publishable key into `.env.local`.

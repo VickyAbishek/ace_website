@@ -10,7 +10,7 @@ Plan: `exam-platform/PLAN.md` · Tests: `exam-platform/TEST-PLAN.md` · Mockup: 
 - [ ] **Owner action:** rotate the 2025 app's Supabase keys (service-role key leaked in git), then export its question bank and pause or delete that project
 - [x] Gate 0b: owner approves the HTML mockup (v3, 2026-12-10, DECISIONS D16)
 - [x] Repo and domains settled: this repo holds both apps; `www` = website, `exam.` = exam platform (DECISIONS D15)
-- [~] Phase 0: Monorepo, tooling, CI, Supabase local, Vercel deploy skeleton (code done 2026-12-10; waiting on Docker, the first CI run and the `ace-exam` Vercel project)
+- [~] Phase 0: Monorepo, tooling, CI, Supabase local, Vercel deploy skeleton (done locally 2026-12-10: unit, pgTAP and E2E green on the local stack; first CI run waits for the push; Vercel and hosted Supabase deferred, see below)
 - [ ] Phase 1: Auth (Google), people and roles, batches, admin user management, audit log
 - [ ] Phase 2: Question bank (CRUD, versions, taxonomy, maths, images, CSV/XLSX import)
 - [ ] Phase 3: Test builder, scheduling, assignment, student preview, publish lock
@@ -46,3 +46,4 @@ Record any change to a plan here: date · phase · what changed · why.
 - 2026-12-10 · Phase 0 · `pnpm check` = lint + typecheck + unit tests; `pnpm check:full` adds pgTAP and E2E (they need Docker). · Lets `check` run on any machine before a commit; CI runs everything.
 - 2026-12-10 · Phase 0 · shadcn/ui and `supabase-test-helpers` move to Phase 1, with the first real components and the first users. · Nothing in Phase 0 uses them, and shadcn's init rewrites the theme, which is better done once the tokens are in place.
 - 2026-12-10 · Phase 0 · A first migration makes new tables and functions closed by default and creates the `private` schema; a pgTAP test guards it. · Fail closed from the first table.
+- 2026-12-10 · Phases 0–3 · Owner's call: build several phases locally first; set up Vercel, hosted Supabase (staging/prod) and Google OAuth later, before the first staging test. · Faster iteration; infra is configured once the app is worth deploying. Phase acceptance meanwhile = local + CI green.
