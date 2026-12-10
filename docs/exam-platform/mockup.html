@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE Institutes Exams · UI mockup v3, branded (for approval)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* v3: ACE Institutes brand (AceSlide/CLAUDE.md, social/instagram/design-system). Structure = approved v2 skeleton. */
+:root{
+  /* brand: red is the only accent. #EF4535 for shapes and big type; #D93A2B / #C8321F where small text sits on or in red (WCAG AA) */
+  --brand:#EF4535;--brand-700:#D93A2B;--brand-ink:#C8321F;--brand-50:#FDECEA;
+  --ink:#1A2950;--ink-2:#34405F;--ink-3:#5A6380;--ink-4:#8B93AD;
+  --navy-2:#24346A;--navy-3:#34467F;--on-navy:#AEB6CE;
+  --paper:#F4F5FA;--surface:#FFFFFF;--sunk:#F8F9FC;--line:#D9DCE8;--line-2:#E8EAF2;
+  /* status: from the brand's own tints (periwinkle #8C9BEA, peach #FFB199), darkened for text */
+  --ok:#1E7A4C;--ok-50:#E3F3EA;--warn:#9A4416;--warn-50:#FFEDE5;--flag:#4A58C4;--flag-50:#E9ECFC;
+  --info:#34467F;--info-50:#E9ECF6;--bad:#C8321F;--bad-50:#FDECEA;
+  --display:"Barlow Condensed","Avenir Next Condensed",sans-serif;--serif:"Source Serif 4",Georgia,serif;
+  --r-sm:6px;--r:12px;--r-lg:16px;
+  --focus:0 0 0 3px #fff,0 0 0 5px #4A58C4;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#DCDFE8;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:700 28px/1.2 var(--serif);letter-spacing:-.01em}h2{font:600 16px/1.3 Inter;letter-spacing:-.005em}h3{font:600 14px Inter}
+p{margin:0;text-wrap:pretty}
+a{color:var(--info)}
+.ta{font-family:"Noto Sans Tamil",Inter,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}.small{font-size:12.5px}.b{font-weight:600}
+.row{display:flex;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:12px}
+.spacer{flex:1}.wrap{flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:15px;height:15px}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- mockup chrome (not part of the product) ---------- */
+.mk-note{max-width:min(1280px,calc(100% - 32px));margin:16px auto;border:1px dashed #B9A54A;background:#FFF9DC;color:#4F4200;border-radius:8px;padding:9px 12px;font-size:12.5px}
+.mk-note::before{content:"Mockup note · ";font-weight:700}
+.mk-stage{padding-bottom:84px}
+.screen{display:none}.screen.on{display:block}
+.frame{background:var(--paper);overflow:hidden;min-height:100vh;min-height:100svh}
+.mk-pager{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(26,41,80,.94);box-shadow:0 10px 30px rgba(15,30,61,.32);color:#fff;font:600 12.5px Inter}
+.mk-pager button{display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;color:#fff;background:transparent;width:40px;height:40px}
+.mk-pager button:hover{background:#34467F}
+.mk-pager .next{width:52px;height:52px;background:#D93A2B}
+.mk-pager .next:hover{background:#C8321F}
+.mk-pager svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mk-pager .pos{min-width:44px;text-align:center;color:#AEB6CE;font-variant-numeric:tabular-nums}
+.mk-pager :focus-visible{box-shadow:0 0 0 3px #fff}
+
+/* ---------- primitives ---------- */
+.topbar{height:60px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px Sora;color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font:700 13px Sora;font-style:normal}
+.logo small{color:var(--ink-3);font:500 13px Inter}
+.who{display:flex;align-items:center;gap:10px;font-size:13px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#24346A;color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px}
+.role{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--info-50);color:var(--info)}
+.role.admin{background:var(--brand-50);color:var(--brand-700)}.role.student{background:var(--ok-50);color:var(--ok)}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:700px}
+.side{background:var(--ink);border-right:1px solid var(--ink);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.side a{display:flex;gap:10px;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:var(--on-navy);text-decoration:none;font-weight:500}
+.side a:hover{background:var(--navy-2);color:#fff}
+.side a.on{background:var(--navy-2);color:#fff;box-shadow:inset 3px 0 0 var(--brand)}
+.side .sec{font-size:11.5px;color:var(--on-navy);margin:16px 12px 6px;font-weight:600}
+.side .n{margin-left:auto;background:var(--brand);color:#fff;font-size:11px;border-radius:99px;padding:0 7px;font-weight:600}
+.content{padding:24px 28px 40px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.narrow{max-width:1040px;margin:0 auto;width:100%}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel.flush{padding:0;overflow:hidden}
+.panel-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13.5px Inter;cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .12s ease,background-color .15s ease}
+.btn:hover{background:var(--sunk)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--brand-700);border-color:var(--brand-700);color:#fff}.btn.primary:hover{background:var(--brand-ink)}
+.btn.onnavy{background:#fff;border-color:#fff;color:var(--ink)}.btn.onnavy:hover{background:#E9ECF6}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}.btn.ink:hover{background:#1E2F52}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.lg{min-height:48px;padding:0 22px;font-size:15px}
+.btn.sm{min-height:34px;padding:0 12px;font-size:12.5px}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.input,.select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--surface);font:14px Inter;color:var(--ink);display:flex;align-items:center;gap:8px}
+.select::after{content:"";width:7px;height:7px;border:solid var(--ink-3);border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translateY(-2px);margin-left:auto;flex:none}
+.label{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+.chip.ok{background:var(--ok-50);color:var(--ok)}.chip.warn{background:var(--warn-50);color:var(--warn)}.chip.bad{background:var(--bad-50);color:var(--bad)}.chip.info{background:var(--info-50);color:var(--info)}.chip.flag{background:var(--flag-50);color:var(--flag)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.err td{background:#FFF7F6}
+td.num{white-space:nowrap}
+.tscroll{overflow-x:auto}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs a{padding:10px 14px;color:var(--ink-3);font-weight:600;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:var(--ink);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface);gap:2px;flex-wrap:wrap;max-width:100%}
+.seg span{padding:5px 11px;font-size:13px;font-weight:600;color:var(--ink-3);border-radius:6px;white-space:nowrap}
+.seg span.on{background:var(--ink);color:#fff}
+.alert{border-radius:8px;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.alert .ic{margin-top:1px}
+.alert.warn{background:var(--warn-50);color:#5E2F03}.alert.info{background:var(--info-50);color:#163A86}.alert.err{background:var(--bad-50);color:#8A1C16}.alert.ok{background:var(--ok-50);color:#0E4F2B}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3);text-decoration:none;font-size:13px;font-weight:500;min-height:32px}
+.back:hover{color:var(--ink)}
+.dash-sep{color:var(--ink-4)}
+
+/* stat strip: one container, dividers, no card grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.timeleft{align-items:flex-end}
+.stats>div{padding:14px 18px;box-shadow:-1px 0 0 var(--line-2)}
+.stats .v{font:800 34px/1 var(--display);letter-spacing:.01em;font-variant-numeric:tabular-nums}.stats .v small{font:500 13px Inter;color:var(--ink-3)}
+.stats .l{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+
+/* ---------- the OMR bubble ---------- */
+.bub{width:30px;height:30px;border-radius:50%;border:1.6px solid var(--ink-4);display:inline-grid;place-items:center;font:600 13px Inter;color:var(--ink-2);background:#fff;flex:none}
+.bub.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bub.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.bub.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.bub.sm{width:24px;height:24px;font-size:11.5px}
+.opt{display:flex;gap:14px;align-items:center;min-height:54px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:15.5px;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.opt:hover{border-color:var(--ink-4)}
+.opt.sel{border-color:var(--ink);background:#F2F4F8}
+.opt.sel .bub{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.dashed{border-style:dashed}
+.opt.right{border-color:var(--ok);background:var(--ok-50)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-50)}
+.opt .tag{margin-left:auto;font-size:12.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+
+/* answer sheet (question palette) */
+.sheet-h{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--brand)}
+.pgrid{display:grid;grid-template-columns:repeat(5,40px);justify-content:space-between;row-gap:14px}
+.pb{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 12.5px Inter;font-variant-numeric:tabular-nums;border:1.6px dashed #A3A8B6;color:var(--ink-3);background:#fff;cursor:pointer}
+.pb.na{border:2px solid var(--bad);color:var(--bad)}
+.pb.ans{background:var(--ink);border:2px solid var(--ink);color:#fff}
+.pb.mk{border:2px solid var(--flag);color:var(--flag)}
+.pb.am{background:var(--ink);border:2px solid var(--ink);color:#fff}
+.pb.mk::after,.pb.am::after{content:"";position:absolute;top:-6px;right:-6px;width:14px;height:14px;background:var(--flag);border:2px solid #fff;border-radius:50% 50% 50% 2px}
+.pb.cur::before{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:var(--info)}
+.pb.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--info)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;font-size:12.5px;color:var(--ink-2)}
+.legend>span{display:flex;gap:8px;align-items:center}
+.legend .pb{width:26px;height:26px;font-size:10.5px;cursor:default}
+.legend .pb.mk::after,.legend .pb.am::after{width:10px;height:10px;top:-5px;right:-5px}
+
+/* lifecycle rail: Draft, Scheduled, Open, Closed, Evaluated, Released */
+.rail{display:flex;list-style:none;margin:0;padding:0}
+.rail.mini{gap:9px;align-items:center;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat;width:max-content}
+.rail.mini li{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.rail.mini li.d{background:var(--ink);border-color:var(--ink)}
+.rail.mini li.c{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-50)}
+.rail.mini li.x{background:#fff;border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-50)}
+.stage{display:flex;flex-direction:column;gap:6px;min-width:170px}
+.stage b{font-size:12.5px}
+.rail.full{background:linear-gradient(var(--line),var(--line)) calc(100%/12) 8px/calc(100% - 100%/6) 2px no-repeat}
+.rail.full li{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-3);text-align:center}
+.rail.full li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:#fff;box-sizing:border-box}
+.rail.full li.d{color:var(--ink-2)}.rail.full li.d::before{background:var(--ink);border-color:var(--ink)}
+.rail.full li.c{color:var(--ink)}.rail.full li.c::before{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-50)}
+
+/* steps (wizards) */
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:s;overflow-x:auto}
+.steps li{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink-3);font-size:13px;white-space:nowrap;padding-right:14px}
+.steps li+li::before{content:"";width:18px;height:1.5px;background:var(--line);margin-right:6px}
+.steps li span{counter-increment:s;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:12px;background:#fff}
+.steps li span::before{content:counter(s)}
+.steps li.d{color:var(--ink-2)}.steps li.d span{background:var(--ink);border-color:var(--ink);color:#fff}.steps li.d span::before{content:"✓"}
+.steps li.c{color:var(--ink)}.steps li.c span{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* exam */
+.exam-top{min-height:64px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:8px 20px;gap:16px;flex-wrap:wrap}
+.timer{font:800 30px/1 var(--display);letter-spacing:.03em;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:6px 14px;border-radius:8px;display:inline-flex;gap:8px;align-items:center}
+.timer.amber{background:#F4B740;color:#3A2400}
+.savepill{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);display:inline-flex;gap:6px;align-items:center}
+.savepill .dot{width:8px;height:8px;border-radius:50%;background:#5BD08D}
+.secTabs{display:flex;gap:2px;padding:6px 24px 0;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.secTabs a{padding:9px 14px;font-weight:600;color:var(--ink-3);border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap}.secTabs a.on{color:var(--ink);border-color:var(--ink)}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 312px;min-height:640px}
+.qpane{padding:24px 32px;display:flex;flex-direction:column;gap:16px;max-width:860px}
+.qstem{font-size:18px;line-height:1.7}
+.qfoot{margin-top:auto;display:flex;gap:10px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.anssheet{background:var(--surface);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}
+
+/* phone */
+.phones{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{width:390px;height:844px;border-radius:46px;background:#111;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.phone .scr{width:100%;height:100%;border-radius:35px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;position:relative}
+.bsheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:10px 16px 22px}
+.grabber{width:40px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 12px}
+
+/* misc */
+.bar{height:8px;border-radius:4px;background:var(--line-2);overflow:hidden;display:flex}.bar i{display:block;height:100%;background:var(--ink-3)}
+.bar.ok i{background:var(--ok)}
+.center-page{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px}
+.auth{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.auth .mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.auth .mark .ic{width:24px;height:24px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;border:1px solid #DADCE0;border-radius:10px;font:600 15px Inter;background:#fff;color:#1F1F1F;text-decoration:none}
+.gbtn:hover{background:#F8F9FA}
+.editor{border:1px solid var(--line);border-radius:8px;background:#fff}
+.editor .tb{display:flex;gap:2px;padding:4px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:13px}
+.editor .tb span{padding:5px 9px;border-radius:5px;display:inline-flex;gap:5px;align-items:center}.editor .tb span:hover{background:var(--line-2)}
+.editor .body{padding:12px;min-height:80px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink-2)}
+.keyrow{display:flex;gap:10px;align-items:center}
+.keyrow .bub{cursor:pointer;width:34px;height:34px}
+.keyrow .input{flex:1}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px}
+.choice.on{border-color:var(--ink);background:#F2F4F8}
+.choice .radio{width:18px;height:18px;border-radius:50%;border:1.8px solid var(--ink-4);flex:none;margin-top:2px}
+.choice.on .radio{border:5px solid var(--ink)}
+.lockbar{background:var(--ink);color:#fff;border-radius:var(--r);padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
+.sk{border-radius:6px;background:linear-gradient(90deg,#ECE9E3 0,#F5F3EF 50%,#ECE9E3 100%);background-size:200% 100%;animation:sk 1.4s ease-in-out infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.state-card{display:flex;flex-direction:column;gap:12px}
+.state-meta{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;font-size:12.5px;color:var(--ink-2);padding:12px 14px;background:var(--sunk);border-radius:8px}
+.state-meta dt{color:var(--ink-3);font-weight:600}.state-meta dd{margin:0}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 16px}
+.empty .ring{width:56px;height:56px;border-radius:50%;border:1.6px dashed var(--ink-4);display:grid;place-items:center;color:var(--ink-3)}
+
+/* ---------- brand: lockup (logo + ACE + red rule + INSTITUTES), as on every ACE post ---------- */
+.lockup{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.lockup img{height:36px;width:auto;display:block}
+.lockup .wm{display:flex;flex-direction:column;border-left:2.5px solid var(--brand);padding-left:9px}
+.lockup .wm b{font:800 25px/.82 var(--display);letter-spacing:.01em;padding-top:2px}
+.lockup .wm span{font:700 8.5px/1 Inter;letter-spacing:.36em;color:var(--brand-ink);margin-top:5px}
+.lockup .prod{margin-left:4px;padding-left:12px;border-left:1px solid var(--line);font:600 14px Inter;color:var(--ink-3);align-self:stretch;display:flex;align-items:center}
+.lockup.on-navy{color:#fff}.lockup.on-navy .wm span{color:var(--brand)}.lockup.on-navy .prod{border-color:var(--navy-3);color:var(--on-navy)}
+.lockup.lg{gap:16px}.lockup.lg img{height:92px}.lockup.lg .wm{border-left-width:4px;padding-left:16px}.lockup.lg .wm b{font-size:72px}.lockup.lg .wm span{font-size:15px;margin-top:9px}
+
+.tk-name{font:800 34px/.9 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.tk-sub{font:600 16px/1.3 Inter;margin-top:4px}
+
+/* ---------- brand: tear-off calendar (a date as the picture) ---------- */
+.up{display:flex;gap:14px;align-items:center}
+.cal{width:62px;flex:none;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;background:#fff}
+.cal .m{background:var(--brand-700);color:#fff;font:700 10.5px/1 Inter;letter-spacing:.18em;text-transform:uppercase;padding:5px 0 4px}
+.cal .d{font:800 32px/1 var(--display);color:var(--ink);padding-top:6px}
+.cal .w{font:600 10.5px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:3px 0 7px}
+
+/* ---------- brand: admit card (test instructions) ---------- */
+.admit{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.admit-h{background:var(--ink);padding:14px 22px;display:flex;align-items:center;gap:12px}
+.admit-tag{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.08em;color:#fff;border:1.5px solid var(--navy-3);padding:7px 12px 6px;border-radius:8px}
+.admit-body{padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 24px;align-items:start}
+.admit-who{display:flex;gap:12px;align-items:center}
+.admit-who .avatar{width:52px;height:52px;font-size:16px;border-radius:12px}
+.admit-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line-2);padding-top:16px;gap:12px}
+.admit-facts dt{font-size:12.5px;color:var(--ink-3)}.admit-facts dd{margin:2px 0 0;font:800 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.admit-rules{padding:4px 22px 22px;display:flex;flex-direction:column;gap:12px}
+
+
+.exam-logo{height:34px;width:auto;display:block}
+
+
+
+
+
+/* option A: countdown ring */
+.cd{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:24px;align-items:center;padding:22px 24px;border-color:var(--ink)}
+.cd-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cd-main .btn{align-self:flex-start}
+.cd-title{font:700 24px/1.2 var(--serif)}
+.cd-prog{height:8px;border-radius:4px;background:var(--line-2);display:flex;gap:2px;overflow:hidden}.cd-prog i{display:block;background:var(--ink)}.cd-prog i.m{background:var(--flag)}
+.ring{position:relative;width:168px;height:168px;justify-self:center}.ring svg{width:100%;height:100%;display:block}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ring-c b{font:800 48px/.9 var(--display);font-variant-numeric:tabular-nums}.ring-c span{font:600 12.5px Inter;color:var(--ink-3)}
+.legend-i{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2)}
+.legend-i span{display:inline-flex;align-items:center;gap:6px}
+.legend-i i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- sign in: the exam desk ---------- */
+.sg-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100vh;min-height:100svh;background:#fff}
+.sg-art{background:var(--ink);position:relative;overflow:hidden;min-height:240px}
+.sg-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sg-side{padding:44px 56px 36px;display:flex;flex-direction:column;gap:40px}
+.sg-form{display:flex;flex-direction:column;gap:18px;width:min(400px,100%);margin:auto 0}
+.sg-form h1{font:700 36px/1.12 var(--serif);letter-spacing:-.012em}
+.sg-sub{color:var(--ink-3);margin-top:10px;font-size:15.5px}
+.sg-first{font-size:13.5px;color:var(--ink-3);max-width:44ch}
+.sg-help{font-size:13px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:16px;max-width:400px}
+.sg-help a:first-child{white-space:nowrap}
+/* one moment on arrival: the pencil comes in, shades the answer, lifts away */
+@media (prefers-reduced-motion:no-preference){
+  .screen.on .sg-pencil{animation:sgPencil 2s .35s cubic-bezier(.3,.6,.3,1) both}
+  .screen.on .sg-fill{animation:sgFill .75s .95s ease-in both}
+}
+@keyframes sgPencil{0%{transform:translate(70px,0)}24%{transform:translate(0,0)}34%{transform:translate(2px,-3px)}44%{transform:translate(-1px,3px)}54%{transform:translate(2px,-3px)}64%{transform:translate(-1px,3px)}74%{transform:translate(0,0)}100%{transform:translate(26px,-18px)}}
+@keyframes sgFill{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- responsive: 390px students, 1440px staff ---------- */
+@media (max-width:900px){
+  .mk-stage{padding-bottom:72px}
+  .mk-pager{right:12px;bottom:12px;padding:4px;gap:2px}.mk-pager .pos{display:none}
+  .mk-pager button{width:36px;height:36px}.mk-pager .next{width:44px;height:44px}
+  .shell{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+  .side a{white-space:nowrap}.side .sec{display:none}
+  .content{padding:18px 16px 32px}
+  .g2,.g3{grid-template-columns:1fr}
+  .exam{grid-template-columns:1fr}
+  .anssheet{border-left:0;border-top:1px solid var(--line)}
+  .qpane{padding:18px 16px}
+  .topbar{padding:0 14px}
+  .who .name{display:none}
+  .hide-m{display:none}
+  .timeleft{align-items:flex-start}
+  .tk-name{font-size:28px}
+  .admit-body{grid-template-columns:1fr}.admit-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cd{grid-template-columns:1fr;padding:18px}.ring{width:140px;height:140px;order:-1}.ring-c b{font-size:40px}.lockup.lg img{height:64px}.lockup.lg .wm b{font-size:52px}.lockup.lg .wm span{font-size:11px}
+  .lockup .prod{display:none}
+  /* phone: the desk fills the space the form leaves; the form rises over it as a sheet */
+  .sg-desk{display:flex;flex-direction:column;min-height:100svh}
+  .sg-art{flex:1 1 auto;min-height:300px}
+  .sg-art svg{width:130%;height:auto;inset:auto;left:0;top:0;transform:translate(-18.5%,-5.3%)}
+  .sg-side{position:relative;margin-top:-22px;border-radius:22px 22px 0 0;background:#fff;padding:26px 20px 22px;gap:22px}
+  .sg-form{margin:0}.sg-form h1{font-size:29px}.sg-help{margin-top:auto}
+
+
+
+
+  .phone{transform:scale(.9);transform-origin:top center;margin-bottom:-80px}
+}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v4h14v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 15v4h14v-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 4-2.4M10 5.1A15 15 0 0 1 22 8.5M5 12a10 10 0 0 1 3.2-1.9M14.5 10.4A10 10 0 0 1 19 12M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m5-5-5 5 5 5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8" r="1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20 16 8M15 3v2M20 8h2M19 4l-1 1M11 4l.5 1.5"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+</svg>
+
+<main class="mk-stage">
+
+<!-- ================= SIGN IN ================= -->
+<section class="screen" id="login"><div class="frame sg-desk">
+  <div class="sg-art"><svg viewBox="0 0 640 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-3 360 380)"><rect x="118" y="36" width="500" height="640" rx="24" fill="#24346A"/><rect x="132" y="50" width="472" height="612" rx="16" fill="none" stroke="#34467F" stroke-width="2" stroke-dasharray="7 8"/></g><g transform="rotate(9 120 640)"><rect x="-60" y="520" width="300" height="230" rx="10" fill="#8C9BEA"/><rect x="-60" y="520" width="40" height="230" fill="#6F7FD6"/><rect x="236" y="530" width="8" height="210" fill="#E9ECFC"/><image href="../../packages/ui/brand/logo-white-lines.png" x="40" y="566" width="130" height="121"/></g><g transform="rotate(-7 320 380)"><rect x="170" y="74" width="300" height="486" rx="6" fill="#fff"/><rect x="170" y="74" width="300" height="14" fill="#EF4535"/><image href="../../packages/ui/brand/logo.png" x="196" y="104" width="30" height="28"/><text x="234" y="125" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="19" fill="#1A2950" letter-spacing=".5">ANSWER SHEET</text><text x="198" y="160" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#8B93AD">Name</text><line x1="236" y1="162" x2="444" y2="162" stroke="#D9DCE8" stroke-width="1.5"/><text x="198" y="186" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#8B93AD">Roll no.</text><rect x="246" y="172" width="14" height="17" rx="2" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><rect x="263" y="172" width="14" height="17" rx="2" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><rect x="280" y="172" width="14" height="17" rx="2" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><rect x="297" y="172" width="14" height="17" rx="2" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><rect x="314" y="172" width="14" height="17" rx="2" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><rect x="331" y="172" width="14" height="17" rx="2" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><line x1="198" y1="204" x2="444" y2="204" stroke="#E8EAF2" stroke-width="2"/><text x="216" y="234" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">1</text><circle cx="246" cy="230" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="233.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="230" r="11" fill="#1A2950"/><circle cx="326" cy="230" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="233.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="230" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="233.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="266" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">2</text><circle cx="246" cy="262" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="265.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="262" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="265.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="262" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="265.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="262" r="11" fill="#1A2950"/><text x="216" y="298" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">3</text><circle cx="246" cy="294" r="11" fill="#1A2950"/><circle cx="286" cy="294" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="297.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="294" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="297.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="294" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="297.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="330" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">4</text><circle cx="246" cy="326" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="329.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="326" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="329.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="326" r="11" fill="#1A2950"/><circle cx="366" cy="326" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="329.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="362" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">5</text><circle cx="246" cy="358" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="361.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="358" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="361.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="358" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="361.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="358" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="361.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><circle class="sg-fill" cx="326" cy="358" r="12" fill="#1A2950"/><text x="216" y="394" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">6</text><circle cx="246" cy="390" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="393.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="390" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="393.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="390" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="393.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="390" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="393.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="426" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">7</text><circle cx="246" cy="422" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="425.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="422" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="425.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="422" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="425.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="422" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="425.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="458" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">8</text><circle cx="246" cy="454" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="457.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="454" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="457.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="454" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="457.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="454" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="457.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="490" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">9</text><circle cx="246" cy="486" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="489.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="486" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="489.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="486" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="489.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="486" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="489.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text><text x="216" y="522" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#8B93AD" text-anchor="end">10</text><circle cx="246" cy="518" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="246" y="521.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">A</text><circle cx="286" cy="518" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="286" y="521.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">B</text><circle cx="326" cy="518" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="326" y="521.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">C</text><circle cx="366" cy="518" r="11" fill="#fff" stroke="#AEB6CE" stroke-width="1.6"/><text x="366" y="521.3" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#AEB6CE" text-anchor="middle">D</text></g><g transform="translate(367.5 374.8) rotate(33)"><g class="sg-pencil"><polygon points="0,0 -36,11 0,22" fill="#F6D7BE"/><polygon points="-23,7 -36,11 -23,15" fill="#1A2950"/><rect x="0" y="0" width="215" height="22" fill="#EF4535"/><rect x="0" y="0" width="215" height="7" fill="#F26A5C"/><rect x="0" y="15" width="215" height="7" fill="#D93A2B"/><rect x="215" y="0" width="24" height="22" fill="#D9DCE8"/><rect x="221" y="0" width="3" height="22" fill="#AEB6CE"/><rect x="230" y="0" width="3" height="22" fill="#AEB6CE"/><rect x="239" y="0" width="26" height="22" rx="5" fill="#FFB199"/></g></g><g transform="translate(540 126)"><rect x="-11" y="-84" width="22" height="18" rx="3" fill="#D9DCE8"/><rect x="-5" y="-70" width="10" height="8" fill="#D9DCE8"/><rect x="42" y="-54" width="14" height="10" rx="2" fill="#D9DCE8" transform="rotate(45 49 -49)"/><circle r="66" fill="#fff"/><circle r="55" fill="none" stroke="#E8EAF2" stroke-width="2"/><line x1="0.0" y1="-44.0" x2="0.0" y2="-54.0" stroke="#1A2950" stroke-width="3" stroke-linecap="round"/><line x1="24.0" y1="-41.6" x2="27.0" y2="-46.8" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="41.6" y1="-24.0" x2="46.8" y2="-27.0" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="44.0" y1="-0.0" x2="54.0" y2="-0.0" stroke="#1A2950" stroke-width="3" stroke-linecap="round"/><line x1="41.6" y1="24.0" x2="46.8" y2="27.0" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="24.0" y1="41.6" x2="27.0" y2="46.8" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="0.0" y1="44.0" x2="0.0" y2="54.0" stroke="#1A2950" stroke-width="3" stroke-linecap="round"/><line x1="-24.0" y1="41.6" x2="-27.0" y2="46.8" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="-41.6" y1="24.0" x2="-46.8" y2="27.0" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="-44.0" y1="0.0" x2="-54.0" y2="0.0" stroke="#1A2950" stroke-width="3" stroke-linecap="round"/><line x1="-41.6" y1="-24.0" x2="-46.8" y2="-27.0" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="-24.0" y1="-41.6" x2="-27.0" y2="-46.8" stroke="#1A2950" stroke-width="2" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="-34" stroke="#1A2950" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="0" x2="30" y2="26" stroke="#EF4535" stroke-width="3" stroke-linecap="round"/><circle r="6" fill="#EF4535"/></g><g transform="rotate(14 560 640)"><rect x="520" y="620" width="84" height="40" rx="7" fill="#FFB199"/><rect x="520" y="620" width="34" height="40" rx="7" fill="#fff"/><rect x="540" y="620" width="14" height="40" fill="#fff"/></g></svg></div>
+  <div class="sg-side">
+    <a class="lockup" href="#login"><img src="../../packages/ui/brand/logo.png" alt=""><span class="wm"><b>ACE</b><span>INSTITUTES</span></span></a>
+    <div class="sg-form">
+      <div><h1>Sign in to your tests</h1><p class="sg-sub">Use the Google account you gave the ACE office.</p></div>
+      <a class="gbtn" href="#pending"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</a>
+      <p class="sg-first">New here? Sign in once and the office will approve your account. Your tests appear after that.</p>
+    </div>
+    <p class="sg-help">Need help signing in? Call the ACE office on <a href="#login">+91 94888 19301</a>. Read the <a href="#login">privacy notice</a>.</p>
+  </div>
+</div></section>
+
+<!-- ================= PENDING ================= -->
+<section class="screen" id="pending"><div class="frame center-page">
+  <div class="auth">
+    <div class="mark" style="background:var(--info-50);color:var(--info)"><svg class="ic"><use href="#i-hourglass"/></svg></div>
+    <div><h1>Waiting for approval</h1><p class="muted" style="margin-top:6px">You're signed in as <b>arun.k2009@gmail.com</b>, but this account isn't linked to an ACE batch yet.</p></div>
+    <div class="alert info"><svg class="ic sm"><use href="#i-info"/></svg><span>The ACE office has been told. This page opens your dashboard by itself once you're approved.</span></div>
+    <div class="row"><a class="btn" href="#login"><svg class="ic sm"><use href="#i-out"/></svg>Use another account</a><span class="spacer"></span><a class="small" href="#pending">Call +91 94888 19301</a></div>
+  </div>
+</div></section>
+
+<!-- ================= REJECTED ================= -->
+<section class="screen" id="rejected"><div class="frame center-page">
+  <div class="auth">
+    <div class="mark" style="background:var(--bad-50);color:var(--bad)"><svg class="ic"><use href="#i-ban"/></svg></div>
+    <div><h1>Access not approved</h1><p class="muted" style="margin-top:6px">You're signed in as <b>lakshmi.nursing@gmail.com</b>.</p></div>
+    <div class="alert warn"><div><b>Message from the ACE office</b><br>This test portal is for exam-coaching students. For nursing placements abroad, please call the office.</div></div>
+    <div class="row"><a class="btn" href="#login"><svg class="ic sm"><use href="#i-out"/></svg>Sign out</a><span class="spacer"></span><a class="small" href="#rejected">Think this is a mistake? Call the office</a></div>
+  </div>
+</div></section>
+
+<!-- ================= STUDENT DASHBOARD ================= -->
+<section class="screen" id="s-dash"><div class="frame">
+  <header class="topbar" data-role="student"></header>
+  <div class="content narrow">
+    <div><h1>Hi Priya</h1><p class="muted">TNPSC Group 4 · Jan 2027 Morning batch</p></div>
+
+    <div class="col" style="gap:16px">
+        <article class="panel cd">
+          <div class="cd-main">
+            <div class="row wrap" style="gap:8px"><span class="chip warn"><svg class="ic sm"><use href="#i-clock"/></svg>In progress</span><span class="small muted">Closes today, 6:00 PM</span></div>
+            <div><h2 class="cd-title">Full Mock 07</h2><p class="small muted" style="margin-top:4px">200 questions in 180 minutes. Blank answers lose 0.5.</p></div>
+            <div class="cd-prog" role="img" aria-label="118 answered, 6 marked, 76 to go"><i style="width:59%"></i><i class="m" style="width:3%"></i></div>
+            <div class="legend-i"><span><i style="background:var(--ink)"></i><b class="num">118</b> answered</span><span><i style="background:var(--flag)"></i><b class="num">6</b> marked</span><span><i style="background:var(--line-2);box-shadow:inset 0 0 0 1px var(--line)"></i><b class="num">76</b> to go</span></div>
+            <a class="btn primary lg" href="#s-exam">Resume test</a>
+          </div>
+          <div class="ring" role="img" aria-label="1 hour 12 minutes left of 3 hours">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8EAF2" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="#EF4535" stroke-width="9" stroke-linecap="round" stroke-dasharray="130.7 326.7" transform="rotate(-90 60 60)"/></svg>
+            <div class="ring-c"><b>1:12</b><span>hours left</span></div>
+          </div>
+        </article>
+        <article class="panel row wrap" style="gap:16px">
+          <div class="col" style="gap:4px;flex:1;min-width:220px"><div class="row wrap" style="gap:8px"><span class="chip ok">Open</span><span class="chip">Practice</span><span class="small muted">Closes Sun 14 Dec, 9:00 PM</span></div><h2>General Tamil · Unit 3 practice</h2><p class="small muted">25 questions, untimed, as many attempts as you like.</p></div>
+          <a class="btn lg" href="#s-instr">Start practice</a>
+        </article>
+      </div>
+
+    <div class="g2" style="align-items:start">
+      <div class="panel col">
+        <h2>Upcoming</h2>
+        <div class="up"><div class="cal" aria-hidden="true"><div class="m">Dec</div><div class="d">16</div><div class="w">Tue</div></div><div><b>Aptitude Sectional 04</b><div class="small muted">Opens Tue 16 Dec at 10:00 AM. 60 minutes.</div></div></div>
+        <div class="up"><div class="cal" aria-hidden="true"><div class="m">Dec</div><div class="d">20</div><div class="w">Sat</div></div><div><b>Full Mock 08</b><div class="small muted">Live mock, Sat 20 Dec at 9:30 AM. Entry closes 9:45.</div></div></div>
+      </div>
+      <div class="panel col">
+        <div class="row"><h2>Your progress</h2><span class="spacer"></span><span class="small muted">Score %, last 5 mocks</span></div>
+        <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Score trend: 52, 58, 55, 64, 71 percent">
+          <g stroke="#ECE8E0" stroke-width="1"><line x1="38" x2="430" y1="20" y2="20"/><line x1="38" x2="430" y1="60" y2="60"/><line x1="38" x2="430" y1="100" y2="100"/></g>
+          <g fill="#5F6880" font-size="11"><text x="0" y="24">80%</text><text x="0" y="64">60%</text><text x="0" y="104">40%</text></g>
+          <polyline fill="none" stroke="#1A2950" stroke-width="2" points="54,76 146,64 240,70 334,52 420,38"/>
+          <g fill="#1A2950" stroke="#fff" stroke-width="2.5"><circle cx="54" cy="76" r="5.5"><title>Mock 02 · 52%</title></circle><circle cx="146" cy="64" r="5.5"><title>Mock 03 · 58%</title></circle><circle cx="240" cy="70" r="5.5"><title>Mock 04 · 55%</title></circle><circle cx="334" cy="52" r="5.5"><title>Mock 05 · 64%</title></circle><circle cx="420" cy="38" r="5.5"><title>Mock 06 · 71%</title></circle></g>
+          <text x="420" y="26" font-size="12" font-weight="600" fill="#1A2950" text-anchor="end">71%</text>
+          <g fill="#5F6880" font-size="11" text-anchor="middle"><text x="54" y="140">M02</text><text x="146" y="140">M03</text><text x="240" y="140">M04</text><text x="334" y="140">M05</text><text x="420" y="140">M06</text></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="panel flush">
+      <div class="panel-h"><h2>Completed</h2></div>
+      <div class="tscroll"><table>
+        <tr><th>Test</th><th>Submitted</th><th>Score</th><th class="hide-m">Rank</th><th></th></tr>
+        <tr><td><b>Full Mock 06</b></td><td>Sat 6 Dec</td><td class="num"><b>142</b> / 200</td><td class="num hide-m">7 of 48</td><td style="text-align:right"><a class="btn sm" href="#s-result">Result</a></td></tr>
+        <tr><td><b>Maths Sectional 03</b></td><td>Wed 3 Dec</td><td colspan="2"><span class="chip">Awaiting results</span></td><td></td></tr>
+        <tr><td><b>Full Mock 05</b></td><td>Sat 29 Nov</td><td class="num"><b>128</b> / 200</td><td class="num hide-m">11 of 46</td><td style="text-align:right"><a class="btn sm" href="#s-result">Result</a></td></tr>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= INSTRUCTIONS ================= -->
+<section class="screen" id="s-instr"><div class="frame">
+  <header class="topbar" data-role="student"></header>
+  <div class="content" style="max-width:760px;margin:0 auto;width:100%">
+    <a class="back" href="#s-dash"><svg class="ic sm"><use href="#i-left"/></svg>Dashboard</a>
+    <article class="admit">
+      <header class="admit-h"><span class="lockup on-navy"><img src="../../packages/ui/brand/logo-white-lines.png" alt="ACE Institutes" style="height:30px"><span class="wm"><b style="font-size:21px">ACE</b><span>INSTITUTES</span></span></span><span class="spacer"></span><span class="admit-tag">Admit card</span></header>
+      <div class="admit-body">
+        <div><div class="tk-name">General Studies 02</div><div class="tk-sub">Sectional test</div></div>
+        <div class="admit-who"><div class="avatar" aria-hidden="true">PR</div><div><b>Priya R</b><div class="small muted num">Roll 2027-G4-014</div></div></div>
+        <dl class="admit-facts">
+          <div><dt>Questions</dt><dd>75</dd></div>
+          <div><dt>Time</dt><dd>60 min</dd></div>
+          <div><dt>Per right answer</dt><dd>+1.5</dd></div>
+          <div><dt>Closes</dt><dd>6:00 PM</dd></div>
+        </dl>
+      </div>
+      <div style="border-top:1px solid var(--line-2);margin:0 22px" aria-hidden="true"></div>
+      <div class="admit-rules">
+        <h2>Before you start</h2>
+        <ul style="margin:0;padding-left:18px;line-height:1.85">
+          <li>The timer starts when you press <b>Start test</b> and keeps running even if you close the page.</li>
+          <li>Answers save as you go. If the internet drops, keep answering: they sync when you're back online.</li>
+          <li>The test closes at <b>6:00 PM</b>. Start late and you get less time.</li>
+          <li>Opening the test on another phone or tab moves it there, and the first one stops.</li>
+          <li>Leaving the test to use another app is recorded and shown to your teacher.</li>
+          <li>Your score and the answers appear after your teacher evaluates the test and releases results.</li>
+        </ul>
+        <div class="row wrap" style="gap:10px;padding:12px 14px;background:var(--sunk);border-radius:8px">
+          <span class="small b">How to answer:</span>
+          <span class="bub sm">A</span><span class="small muted">empty</span>
+          <span class="bub sm on">B</span><span class="small muted">your answer, shaded</span>
+        </div>
+        <label class="row" style="min-height:44px"><input type="checkbox" checked style="width:20px;height:20px;accent-color:#1A2950"> I have read the instructions</label>
+        <div class="row"><span class="spacer"></span><a class="btn primary lg" href="#s-exam">Start test</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ================= EXAM DESKTOP ================= -->
+<section class="screen" id="s-exam"><div class="frame">
+  <div class="exam-top">
+    <img class="exam-logo" src="../../packages/ui/brand/logo-white-lines.png" alt="ACE Institutes">
+    <div><div class="b">TNPSC Group 4 · Full Mock 07</div><div class="small" style="opacity:.72">Priya R · Roll 2027-G4-014</div></div>
+    <span class="spacer"></span>
+    <span class="savepill"><span class="dot"></span>All answers saved</span>
+    <div class="timer" title="Time left, from the server clock"><svg class="ic"><use href="#i-clock"/></svg>01:12:48</div>
+    <a class="btn primary" href="#states">Submit</a>
+  </div>
+  <div class="secTabs"><a class="on" href="#s-exam">General Tamil <span class="muted num">100</span></a><a href="#s-exam">General Studies <span class="muted num">75</span></a><a href="#s-exam">Aptitude <span class="muted num">25</span></a></div>
+  <div class="exam">
+    <div class="qpane">
+      <div class="row wrap"><h2>Question 14</h2><span class="chip num">+1.5 · blank −0.5</span><span class="spacer"></span><div class="seg" role="group" aria-label="Question language"><span>English</span><span class="on ta">தமிழ்</span></div></div>
+      <p class="qstem ta">இந்தியாவின் முதல் குடியரசுத் தலைவர் யார்?</p>
+      <div class="col" style="gap:10px" role="radiogroup" aria-label="Options">
+        <div class="opt ta" role="radio" aria-checked="false" tabindex="0"><span class="bub">A</span>ஜவஹர்லால் நேரு</div>
+        <div class="opt sel ta" role="radio" aria-checked="true" tabindex="0"><span class="bub">B</span>டாக்டர் ராஜேந்திர பிரசாத்</div>
+        <div class="opt ta" role="radio" aria-checked="false" tabindex="0"><span class="bub">C</span>சர்தார் வல்லபாய் படேல்</div>
+        <div class="opt ta" role="radio" aria-checked="false" tabindex="0"><span class="bub">D</span>டாக்டர் எஸ். ராதாகிருஷ்ணன்</div>
+        <div class="opt dashed ta" role="radio" aria-checked="false" tabindex="0"><span class="bub">E</span>Answer not known / விடை தெரியவில்லை</div>
+      </div>
+      <div class="qfoot"><a class="btn ghost" href="#s-exam">Clear answer</a><a class="btn" href="#s-exam"><svg class="ic sm"><use href="#i-flag"/></svg>Mark for review</a><span class="spacer"></span><a class="btn" href="#s-exam"><svg class="ic sm"><use href="#i-chev-l"/></svg>Previous</a><a class="btn ink" href="#s-exam">Save &amp; next<svg class="ic sm"><use href="#i-chev-r"/></svg></a></div>
+    </div>
+    <aside class="anssheet" aria-label="Answer sheet">
+      <div class="sheet-h"><svg class="ic sm"><use href="#i-sheet"/></svg><h3>Answer sheet</h3><span class="spacer"></span><span class="small muted num">1–25 of 100</span></div>
+      <div class="pgrid">
+        <div class="pb ans">1</div><div class="pb ans">2</div><div class="pb ans">3</div><div class="pb na">4</div><div class="pb ans">5</div>
+        <div class="pb ans">6</div><div class="pb mk">7</div><div class="pb ans">8</div><div class="pb ans">9</div><div class="pb am">10</div>
+        <div class="pb ans">11</div><div class="pb na">12</div><div class="pb ans">13</div><div class="pb ans cur">14</div><div class="pb">15</div>
+        <div class="pb">16</div><div class="pb">17</div><div class="pb">18</div><div class="pb">19</div><div class="pb">20</div>
+        <div class="pb">21</div><div class="pb">22</div><div class="pb">23</div><div class="pb">24</div><div class="pb">25</div>
+      </div>
+      <div class="row"><a class="btn sm" href="#s-exam"><svg class="ic sm"><use href="#i-chev-l"/></svg>1–25</a><span class="spacer"></span><a class="btn sm" href="#s-exam">26–50<svg class="ic sm"><use href="#i-chev-r"/></svg></a></div>
+      <div class="legend">
+        <span><span class="pb ans">9</span>Answered</span><span><span class="pb na">2</span>Not answered</span>
+        <span><span class="pb">86</span>Not visited</span><span><span class="pb mk">1</span>Marked</span>
+        <span style="grid-column:span 2"><span class="pb am">1</span>Answered and marked (counts)</span>
+        <span style="grid-column:span 2"><span class="pb ans cur" style="width:26px;height:26px">14</span>Current question</span>
+      </div>
+      <div class="g2" style="gap:8px"><a class="btn sm" href="#s-exam">First unanswered</a><a class="btn sm" href="#s-exam">First marked</a></div>
+    </aside>
+  </div>
+</div>
+<div class="mk-note">Every answer is a bubble the student shades, as on the real OMR sheet. Answer-sheet states differ by shape as well as colour (dashed ring, solid ring, filled, corner flag), so colour-blind students can tell them apart. The English / தமிழ் switch starts from the student's preference and can be flipped per question; it never changes the chosen answer. At 5 minutes the timer turns amber and at 1 minute red. Offline, the pill reads "Offline · 3 answers waiting".</div>
+</section>
+
+<!-- ================= EXAM PHONE ================= -->
+<section class="screen" id="s-exam-m"><div class="phones">
+  <div class="phone"><div class="scr">
+    <div style="background:var(--ink);color:#fff;padding:38px 16px 12px" class="col">
+      <div class="row" style="gap:8px"><div class="b small" style="flex:1">Aptitude Sectional 04</div><div class="seg" style="border-color:transparent;background:rgba(255,255,255,.08)"><span class="on" style="padding:4px 9px;background:#fff;color:var(--ink)">EN</span><span class="ta" style="padding:4px 9px;color:#C9CFDC">த</span></div><div class="timer amber" style="font-size:16px;padding:5px 10px">04:51</div></div>
+      <span class="savepill" style="background:#F4B740;color:#3A2400;align-self:flex-start"><svg class="ic sm"><use href="#i-offline"/></svg>Offline · 3 answers waiting</span>
+    </div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:12px;flex:1">
+      <div class="row"><b class="num">Q 37 / 100</b><span class="chip">Aptitude</span><span class="spacer"></span><span class="small muted num">+1.5 · blank −0.5</span></div>
+      <p style="font-size:16.5px;line-height:1.65">If <i>x</i>² − 5<i>x</i> + 6 = 0, what is the sum of the squares of its roots?</p>
+      <div class="opt"><span class="bub">A</span>11</div><div class="opt sel"><span class="bub">B</span>13</div><div class="opt"><span class="bub">C</span>25</div><div class="opt"><span class="bub">D</span>36</div>
+    </div>
+    <div class="bsheet">
+      <div class="grabber"></div>
+      <div class="row small" style="gap:14px">
+        <span class="row" style="gap:5px"><span class="pb ans" style="width:16px;height:16px;cursor:default"></span><b class="num">58</b></span>
+        <span class="row" style="gap:5px"><span class="pb mk" style="width:16px;height:16px;cursor:default"></span><b class="num">4</b></span>
+        <span class="row" style="gap:5px"><span class="pb" style="width:16px;height:16px;cursor:default"></span><b class="num">38</b> left</span>
+        <span class="spacer"></span><span class="muted">Swipe up: answer sheet</span>
+      </div>
+      <div class="row" style="margin-top:12px"><a class="btn lg" style="flex:1" href="#s-exam-m"><svg class="ic sm"><use href="#i-flag"/></svg>Mark</a><a class="btn ink lg" style="flex:2" href="#s-exam-m">Save &amp; next</a></div>
+    </div>
+  </div></div>
+  <div class="phone"><div class="scr">
+    <div style="padding:42px 16px 14px;background:var(--surface);border-bottom:1px solid var(--line)" class="row"><a class="back" href="#s-exam-m"><svg class="ic sm"><use href="#i-left"/></svg></a><b>Submit test?</b></div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+      <div class="alert warn"><svg class="ic sm"><use href="#i-offline"/></svg><span>3 answers are still saving. Stay on this page until they sync; Submit unlocks when they do.</span></div>
+      <div class="panel flush"><table>
+        <tr><td><span class="row" style="gap:8px"><span class="pb ans" style="width:18px;height:18px;cursor:default"></span>Answered</span></td><td class="num" style="text-align:right"><b>58</b></td></tr>
+        <tr><td><span class="row" style="gap:8px"><span class="pb am" style="width:18px;height:18px;cursor:default"></span>Answered &amp; marked</span></td><td class="num" style="text-align:right"><b>2</b></td></tr>
+        <tr><td><span class="row" style="gap:8px"><span class="pb mk" style="width:18px;height:18px;cursor:default"></span>Marked, no answer</span></td><td class="num" style="text-align:right"><b>2</b></td></tr>
+        <tr><td><span class="row" style="gap:8px"><span class="pb na" style="width:18px;height:18px;cursor:default"></span>Not answered</span></td><td class="num" style="text-align:right"><b>11</b></td></tr>
+        <tr><td><span class="row" style="gap:8px"><span class="pb" style="width:18px;height:18px;cursor:default"></span>Not visited</span></td><td class="num" style="text-align:right"><b>27</b></td></tr>
+      </table></div>
+      <p class="small muted">You can't change answers after submitting. Time left: <span class="num">04:51</span>.</p>
+      <a class="btn primary lg" aria-disabled="true">Submit now</a><a class="btn lg" href="#s-exam-m">Back to test</a>
+    </div>
+  </div></div>
+</div>
+<div class="mk-note">On phones the answer sheet is a bottom sheet (swipe up for the bubble grid). Tap targets are at least 44 px. Left: offline with under 5 minutes left. Right: the submit summary waits for unsynced answers before allowing Submit. On a TNPSC test, the summary also warns that blank answers lose 0.5 each.</div>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section class="screen" id="s-result"><div class="frame">
+  <header class="topbar" data-role="student"></header>
+  <div class="content narrow">
+    <a class="back" href="#s-dash"><svg class="ic sm"><use href="#i-left"/></svg>Dashboard</a>
+    <div class="row wrap"><h1>Full Mock 06: your result</h1><span class="spacer"></span><span class="chip info">Released Mon 8 Dec</span></div>
+    <div class="stats">
+      <div><div class="v">142 <small>/ 200</small></div><div class="l">Score · 71%</div></div>
+      <div><div class="v">78%</div><div class="l">Accuracy · 142 of 183 attempted</div></div>
+      <div><div class="v">7 <small>of 48</small></div><div class="l">Rank</div></div>
+      <div><div class="v">87.5</div><div class="l">Percentile</div></div>
+      <div><div class="v">2h 41m</div><div class="l">Time taken</div></div>
+      <div><div class="v">53 s</div><div class="l">Per question attempted</div></div>
+    </div>
+    <div class="panel flush">
+      <div class="panel-h"><h2>By section</h2></div>
+      <div class="tscroll"><table>
+        <tr><th>Section</th><th>Score</th><th style="width:36%">Accuracy</th><th>Right · wrong · skipped</th></tr>
+        <tr><td>General Tamil</td><td class="num"><b>78</b> / 100</td><td><div class="bar ok"><i style="width:78%"></i></div></td><td class="num">78 · 15 · 7</td></tr>
+        <tr><td>General Studies</td><td class="num"><b>47</b> / 75</td><td><div class="bar ok"><i style="width:63%"></i></div></td><td class="num">47 · 20 · 8</td></tr>
+        <tr><td>Aptitude</td><td class="num"><b>17</b> / 25</td><td><div class="bar ok"><i style="width:68%"></i></div></td><td class="num">17 · 6 · 2</td></tr>
+      </table></div>
+    </div>
+    <div class="panel col">
+      <div class="row wrap"><h2>Review answers</h2><span class="spacer"></span><div class="seg"><span class="on">All 200</span><span>Wrong 41</span><span>Skipped 17</span></div></div>
+      <div class="row"><b>Q 52</b><span class="chip bad"><svg class="ic sm"><use href="#i-x"/></svg>Wrong · 0 marks</span></div>
+      <p style="font-size:15.5px">Which article of the Indian Constitution deals with the Right to Constitutional Remedies?</p>
+      <div class="opt wrong"><span class="bub bad">A</span>Article 21<span class="tag" style="color:var(--bad)">Your answer</span></div>
+      <div class="opt right"><span class="bub ok">B</span>Article 32<span class="tag" style="color:var(--ok)"><svg class="ic sm"><use href="#i-check"/></svg>Correct</span></div>
+      <div class="opt"><span class="bub">C</span>Article 19</div>
+      <div class="opt"><span class="bub">D</span>Article 14</div>
+      <div class="alert info"><svg class="ic sm"><use href="#i-info"/></svg><span><b>Explanation.</b> Article 32 lets citizens go straight to the Supreme Court to enforce fundamental rights. Dr B.R. Ambedkar called it the "heart and soul" of the Constitution.</span></div>
+      <div class="row"><a class="btn" href="#s-result"><svg class="ic sm"><use href="#i-chev-l"/></svg>Q 51</a><span class="spacer"></span><a class="btn" href="#s-result">Q 53<svg class="ic sm"><use href="#i-chev-r"/></svg></a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= STAFF DASHBOARD ================= -->
+<section class="screen" id="t-dash"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-dash">
+    <div class="content">
+      <div class="row wrap"><h1>Good evening, Sandhya</h1><span class="spacer"></span><div class="select" style="min-width:190px">All my categories</div><a class="btn primary" href="#t-build-q"><svg class="ic sm"><use href="#i-plus"/></svg>New test</a></div>
+      <div class="panel flush">
+        <div class="panel-h"><h2>Needs your action</h2><span class="chip bad num">3</span><span class="spacer"></span><span class="small muted hide-m">Stages: Draft · Scheduled · Open · Closed · Evaluated · Released</span></div>
+        <div class="tscroll"><table>
+          <tr><td><b>Maths Sectional 03</b><div class="small muted">SSC CGL · closed Wed 3 Dec, 6:00 PM · 44 papers</div></td>
+            <td><div class="stage"><ol class="rail mini" aria-hidden="true"><li class="d"></li><li class="d"></li><li class="d"></li><li class="c"></li><li></li><li></li></ol><b>Closed · not evaluated</b></div></td>
+            <td style="text-align:right"><a class="btn sm primary" href="#t-eval"><svg class="ic sm"><use href="#i-play"/></svg>Start evaluation</a></td></tr>
+          <tr><td><b>Full Mock 06</b><div class="small muted">TNPSC Group 4 · evaluated Mon 8 Dec · 2 questions flagged</div></td>
+            <td><div class="stage"><ol class="rail mini" aria-hidden="true"><li class="d"></li><li class="d"></li><li class="d"></li><li class="d"></li><li class="c"></li><li></li></ol><b>Evaluated · not released</b></div></td>
+            <td style="text-align:right"><a class="btn sm" href="#t-report">Review &amp; release</a></td></tr>
+          <tr><td><b>GK Weekly 12</b><div class="small muted">TNPSC Group 4 · key for Q 9 changed after evaluation</div></td>
+            <td><div class="stage"><ol class="rail mini" aria-hidden="true"><li class="d"></li><li class="d"></li><li class="d"></li><li class="d"></li><li class="x"></li><li></li></ol><b style="color:var(--bad)">Needs re-evaluation</b></div></td>
+            <td style="text-align:right"><a class="btn sm" href="#t-eval"><svg class="ic sm"><use href="#i-refresh"/></svg>Re-evaluate</a></td></tr>
+        </table></div>
+      </div>
+      <div class="g2" style="align-items:start">
+        <div class="panel col">
+          <div class="row"><h2>Live now</h2><span class="spacer"></span><span class="small muted">updates every 30 s</span></div>
+          <div><b>TNPSC Group 4 · Full Mock 07</b><div class="small muted">Closes today, 6:00 PM · scores stay hidden until evaluation</div></div>
+          <div class="bar" style="height:10px;gap:2px;background:none" role="img" aria-label="31 writing, 12 submitted, 9 not started"><i style="width:60%;background:#8C9BEA;border-radius:4px 0 0 4px"></i><i style="width:23%;background:var(--ok)"></i><i style="width:17%;background:var(--line);border-radius:0 4px 4px 0"></i></div>
+          <div class="row wrap small"><span><b class="num">31</b> writing</span><span class="dash-sep">·</span><span><b class="num">12</b> submitted</span><span class="dash-sep">·</span><span><b class="num">9</b> not started</span></div>
+        </div>
+        <div class="panel flush">
+          <div class="panel-h"><h2>Upcoming</h2></div>
+          <table>
+            <tr><td><b>Aptitude Sectional 04</b><div class="small muted">Tue 16 Dec, 10:00 AM · B1, B2</div></td><td style="text-align:right"><div class="stage" style="min-width:0;align-items:flex-end"><ol class="rail mini" aria-hidden="true"><li class="d"></li><li class="c"></li><li></li><li></li><li></li><li></li></ol><b>Scheduled</b></div></td></tr>
+            <tr><td><b>SSC CGL Tier 1 · Mock 04</b><div class="small muted">Sat 20 Dec, 9:30 AM · not assigned yet</div></td><td style="text-align:right"><div class="stage" style="min-width:0;align-items:flex-end"><ol class="rail mini" aria-hidden="true"><li class="c"></li><li></li><li></li><li></li><li></li><li></li></ol><b>Draft</b></div></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mk-note">The mini rail on each row shows where the test is in its life: Draft, Scheduled, Open, Closed, Evaluated, Released. Red ring = needs re-evaluation. The written stage beside it is what screen readers announce.</div>
+</section>
+
+<!-- ================= QUESTION BANK ================= -->
+<section class="screen" id="t-bank"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-bank">
+    <div class="content">
+      <div class="row wrap"><h1>Question bank</h1><span class="muted num">4,182 questions</span><span class="spacer"></span><a class="btn" href="#t-import"><svg class="ic sm"><use href="#i-upload"/></svg>Import from Excel</a><a class="btn primary" href="#t-edit"><svg class="ic sm"><use href="#i-plus"/></svg>New question</a></div>
+      <div class="row wrap" style="gap:8px">
+        <div class="input" style="flex:1;min-width:260px"><svg class="ic sm"><use href="#i-search"/></svg><span class="muted">Search question text (Tamil works too)</span></div>
+        <div class="select">Category: TNPSC G4</div><div class="select">Subject: all</div><div class="select">Type: all</div><div class="select">Difficulty: all</div><div class="select">Owner: me</div>
+      </div>
+      <div class="panel flush">
+        <div class="tscroll"><table>
+          <tr><th style="width:28px"><input type="checkbox" aria-label="Select all"></th><th>Question</th><th>Type</th><th>Subject · topic</th><th>Difficulty</th><th>Tamil</th><th>Last used</th><th>Used</th><th>Ver.</th><th></th></tr>
+          <tr><td><input type="checkbox" aria-label="Select"></td><td class="ta">இந்தியாவின் முதல் குடியரசுத் தலைவர் யார்?</td><td>Single</td><td>Polity · Presidents</td><td>Easy</td><td><span class="chip ok">Full</span></td><td>6 Dec</td><td class="num">3</td><td>v2</td><td><a class="btn sm" href="#t-edit"><svg class="ic sm"><use href="#i-edit"/></svg>Edit</a></td></tr>
+          <tr><td><input type="checkbox" aria-label="Select"></td><td>If x² − 5x + 6 = 0, the sum of the squares of its roots is…</td><td>Single</td><td>Quant · Algebra</td><td>Medium</td><td><span class="chip warn">Partial</span></td><td>3 Dec</td><td class="num">1</td><td>v1</td><td><a class="btn sm" href="#t-edit"><svg class="ic sm"><use href="#i-edit"/></svg>Edit</a></td></tr>
+          <tr><td><input type="checkbox" aria-label="Select"></td><td>Which of the following are fundamental duties? (select all)</td><td><span class="chip flag">Multiple</span></td><td>Polity · Duties</td><td>Medium</td><td><span class="chip ok">Full</span></td><td class="muted">Never</td><td class="num">0</td><td>v1</td><td><a class="btn sm" href="#t-edit"><svg class="ic sm"><use href="#i-edit"/></svg>Edit</a></td></tr>
+          <tr><td><input type="checkbox" aria-label="Select"></td><td>The eigenvalues of [[2,1],[1,2]]: enter the larger one</td><td><span class="chip info">Numeric</span></td><td>GATE Maths · Linear algebra</td><td>Hard</td><td class="muted">–</td><td>14 Oct</td><td class="num">2</td><td>v3</td><td><a class="btn sm" href="#t-edit"><svg class="ic sm"><use href="#i-edit"/></svg>Edit</a></td></tr>
+          <tr><td><input type="checkbox" aria-label="Select"></td><td>Choose the correctly spelt word.<div class="small muted">by Meena</div></td><td>Single</td><td>English · Spelling</td><td>Easy</td><td class="muted">–</td><td>29 Nov</td><td class="num">5</td><td>v1</td><td><a class="btn sm" href="#t-bank"><svg class="ic sm"><use href="#i-copy"/></svg>Duplicate</a></td></tr>
+        </table></div>
+        <div class="row" style="padding:10px 14px;border-top:1px solid var(--line-2)"><span class="small muted num">1–50 of 4,182</span><span class="spacer"></span><a class="btn sm" href="#t-bank" aria-label="Previous page"><svg class="ic sm"><use href="#i-chev-l"/></svg></a><a class="btn sm" href="#t-bank" aria-label="Next page"><svg class="ic sm"><use href="#i-chev-r"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mk-note">Questions owned by another teacher show <b>Duplicate</b> instead of Edit. Teachers edit only their own questions; admins can edit any.</div>
+</section>
+
+<!-- ================= QUESTION EDITOR ================= -->
+<section class="screen" id="t-edit"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-bank">
+    <div class="content">
+      <div class="row wrap"><a class="back" href="#t-bank"><svg class="ic sm"><use href="#i-left"/></svg>Question bank</a><span class="spacer"></span><a class="btn ghost" href="#t-edit">Archive</a><a class="btn" href="#t-bank">Cancel</a><a class="btn primary" href="#t-bank">Save as v2</a></div>
+      <div class="alert warn"><svg class="ic sm"><use href="#i-alert"/></svg><span>Used in <b>1 published test</b>. Saving creates <b>version 2</b>; Full Mock 07 keeps version 1, so its results don't change.</span></div>
+      <div class="g2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start">
+        <div class="panel col" style="gap:16px">
+          <div><div class="label">Type</div><div class="seg"><span class="on">Single correct</span><span>Multiple correct</span><span>Numeric</span></div></div>
+          <div class="row wrap"><div class="seg"><span class="on">English</span><span class="ta">தமிழ் · 2 of 6</span></div><span class="small muted">English is required. Blank Tamil fields show the English text.</span></div>
+          <div><div class="label">Question</div><div class="editor"><div class="tb"><span><b>B</b></span><span><i>I</i></span><span>∑ Maths</span><span><svg class="ic sm"><use href="#i-image"/></svg>Image</span><span>Table</span></div>
+            <div class="body">If $x^2 - 5x + 6 = 0$, what is the sum of the squares of its roots?</div></div></div>
+          <div><div class="label">Options: shade the correct answer</div>
+            <div class="col" style="gap:8px">
+              <div class="keyrow"><span class="bub">A</span><div class="input">11</div></div>
+              <div class="keyrow"><span class="bub ok">B</span><div class="input" style="border-color:var(--ok)">13</div><span class="chip ok"><svg class="ic sm"><use href="#i-check"/></svg>Key</span></div>
+              <div class="keyrow"><span class="bub">C</span><div class="input">25</div></div>
+              <div class="keyrow"><span class="bub">D</span><div class="input">36</div></div>
+              <a class="small b" href="#t-edit" style="min-height:32px;display:inline-flex;align-items:center;gap:6px"><svg class="ic sm"><use href="#i-plus"/></svg>Add option (up to 6)</a>
+            </div></div>
+          <div><div class="label">Explanation (shown after results are released)</div><div class="editor"><div class="body" style="min-height:56px">Roots are 2 and 3, so $2^2 + 3^2 = 13$.</div></div></div>
+        </div>
+        <div class="col">
+          <div class="panel col">
+            <div class="row"><h3>Preview, as students see it</h3><span class="spacer"></span><div class="seg"><span class="on">EN</span><span class="ta">த</span></div></div>
+            <p style="font-size:16px">If <i>x</i>² − 5<i>x</i> + 6 = 0, what is the sum of the squares of its roots?</p>
+            <div class="opt"><span class="bub">A</span>11</div><div class="opt"><span class="bub">B</span>13</div><div class="opt"><span class="bub">C</span>25</div><div class="opt"><span class="bub">D</span>36</div>
+            <p class="small muted">Options are shuffled for each student. The key is never sent to the student's browser.</p>
+          </div>
+          <div class="panel col">
+            <div class="g2"><div><div class="label">Subject</div><div class="select">Quantitative Aptitude</div></div><div><div class="label">Topic</div><div class="select">Algebra</div></div></div>
+            <div class="g2"><div><div class="label">Difficulty</div><div class="select">Medium</div></div><div><div class="label">Exam categories</div><div class="row wrap" style="gap:6px"><span class="chip info">SSC CGL</span><span class="chip info">Banking</span></div></div></div>
+            <div><div class="label">Tags</div><div class="row wrap" style="gap:6px"><span class="chip"><svg class="ic sm"><use href="#i-tag"/></svg>Quadratics</span><span class="chip">PYQ 2023</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= IMPORT ================= -->
+<section class="screen" id="t-import"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-import">
+    <div class="content">
+      <div class="row wrap"><h1>Import from Excel</h1><span class="spacer"></span><a class="btn sm" href="#t-import"><svg class="ic sm"><use href="#i-download"/></svg>Excel template</a><a class="btn sm" href="#t-import"><svg class="ic sm"><use href="#i-download"/></svg>CSV template</a></div>
+      <ol class="steps"><li class="d"><span></span>Upload</li><li class="c"><span></span>Check</li><li><span></span>Import</li></ol>
+      <div class="panel col">
+        <div class="row wrap"><svg class="ic"><use href="#i-sheet"/></svg><div><b>tnpsc_polity_set4.xlsx</b><div class="small muted">Sheet 1 · 312 rows · old 2025 format recognised · Tamil in 290 rows</div></div><span class="spacer"></span><span class="chip ok num">298 ready</span><span class="chip warn num">9 possible duplicates</span><span class="chip bad num">5 errors</span></div>
+        <div class="g3" style="padding-top:12px;border-top:1px solid var(--line-2)"><div><div class="label">Exam category (if blank)</div><div class="select">TNPSC Group 4</div></div><div><div class="label">Subject (if blank)</div><div class="select">Polity</div></div><div><div class="label">Question type (if blank)</div><div class="select">Single correct</div></div></div>
+      </div>
+      <div class="alert err"><svg class="ic sm"><use href="#i-alert"/></svg><span>Fix the 5 red rows in your file and upload it again. Nothing is saved until you press Import.</span></div>
+      <div class="panel flush">
+        <div class="tscroll"><table>
+          <tr><th>Row</th><th>Question</th><th>Type</th><th>Key</th><th>Status</th></tr>
+          <tr><td class="num">14</td><td class="ta">தேசிய மனித உரிமைகள் ஆணையம் அமைக்கப்பட்ட ஆண்டு?</td><td>Single</td><td><span class="bub sm on">C</span></td><td><span class="chip ok"><svg class="ic sm"><use href="#i-check"/></svg>Ready</span></td></tr>
+          <tr class="err"><td class="num">27</td><td>Which schedule lists the official languages?</td><td>Single</td><td><span class="row" style="gap:4px"><span class="bub sm on">A</span><span class="bub sm on">C</span></span></td><td><span class="chip bad">Single-correct question has 2 answers</span></td></tr>
+          <tr class="err"><td class="num">41</td><td>Enter the number of fundamental duties</td><td>Numeric</td><td class="num">11,0</td><td><span class="chip bad">Use a dot for decimals: "11.0"</span></td></tr>
+          <tr><td class="num">58</td><td>Who is known as the Father of the Indian Constitution?</td><td>Single</td><td><span class="bub sm on">B</span></td><td><span class="chip warn">Looks like Q-1042</span> <a class="small" href="#t-import">Compare</a></td></tr>
+          <tr class="err"><td class="num">66</td><td class="muted">(empty)</td><td>Single</td><td><span class="bub sm on">B</span></td><td><span class="chip bad">Question text is missing</span></td></tr>
+        </table></div>
+      </div>
+      <div class="row wrap"><label class="row small" style="min-height:40px;gap:8px"><input type="radio" name="d" checked> Skip possible duplicates</label><label class="row small" style="min-height:40px;gap:8px"><input type="radio" name="d"> Import them anyway</label><span class="spacer"></span><a class="btn" href="#t-import"><svg class="ic sm"><use href="#i-upload"/></svg>Upload fixed file</a><a class="btn primary" aria-disabled="true">Import 298</a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= TEST BUILDER: QUESTIONS ================= -->
+<section class="screen" id="t-build-q"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-build">
+    <div class="content">
+      <div class="row wrap"><h1>SSC CGL Tier 1 · Mock 04</h1><span class="chip">Draft</span><span class="chip info">SSC CGL</span><span class="spacer"></span><span class="small muted num">68 of 100 questions</span><a class="btn ink" href="#t-build">Next: rules<svg class="ic sm"><use href="#i-chev-r"/></svg></a></div>
+      <ol class="steps"><li class="d"><span></span>Details</li><li class="c"><span></span>Questions</li><li><span></span>Rules</li><li><span></span>Assign</li><li><span></span>Review &amp; publish</li></ol>
+      <div class="g2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start">
+        <div class="panel flush">
+          <div class="tabs" style="padding:0 10px"><a class="on">Quant <span class="num">25/25</span></a><a>Reasoning <span class="num">25/25</span></a><a>English <span class="num" style="color:var(--warn)">18/25</span></a><a>GK <span class="num" style="color:var(--bad)">0/25</span></a><a>+ Section</a></div>
+          <div class="tscroll"><table>
+            <tr><th>#</th><th>Question</th><th>Topic</th><th>Last used</th><th>Marks</th></tr>
+            <tr><td class="num">1</td><td>If x² − 5x + 6 = 0, the sum of the squares…</td><td>Algebra</td><td class="muted">3 Dec</td><td class="num">+2 / −0.5</td></tr>
+            <tr><td class="num">2</td><td>A train 150 m long passes a pole in 15 s…</td><td>Speed &amp; distance</td><td class="muted">Never</td><td class="num">+2 / −0.5</td></tr>
+            <tr><td class="num">3</td><td>The ratio of A's to B's salary is 4 : 5…</td><td>Ratio</td><td class="muted">12 Sep</td><td class="num">+2 / −0.5</td></tr>
+            <tr><td colspan="5" class="small muted">22 more · drag to reorder · marks can be changed per question</td></tr>
+          </table></div>
+        </div>
+        <div class="panel col">
+          <div class="row"><svg class="ic"><use href="#i-wand"/></svg><h2>Smart pick</h2></div>
+          <div class="g2"><div><div class="label">Subject</div><div class="select">English</div></div><div><div class="label">Topic</div><div class="select">Any</div></div></div>
+          <div class="g2"><div><div class="label">Difficulty</div><div class="select">Medium + hard</div></div><div><div class="label">How many</div><div class="input num">7</div></div></div>
+          <label class="row small" style="gap:8px;min-height:40px"><input type="checkbox" checked> Skip questions used in any test in the last <span class="input num" style="min-height:30px;width:52px;padding:0 8px">30</span> days</label>
+          <label class="row small" style="gap:8px;min-height:40px"><input type="checkbox" checked> Skip questions these students have already seen (SSC CGL · Dec 2026)</label>
+          <div class="alert warn"><svg class="ic sm"><use href="#i-alert"/></svg><span>Only <b>4</b> unseen questions match. Adding <b>3 repeats</b>, the least recently used (last seen 41–63 days ago).</span></div>
+          <div class="row wrap"><span class="spacer"></span><a class="btn" href="#t-bank">Pick by hand</a><a class="btn primary" href="#t-build-q">Add 7 to English</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= TEST BUILDER: RULES ================= -->
+<section class="screen" id="t-build"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-build">
+    <div class="content">
+      <div class="row wrap"><h1>SSC CGL Tier 1 · Mock 04</h1><span class="chip">Draft</span><span class="spacer"></span><a class="btn" href="#s-instr"><svg class="ic sm"><use href="#i-eye"/></svg>Preview as student</a><a class="btn ink" href="#t-build">Next: assign<svg class="ic sm"><use href="#i-chev-r"/></svg></a></div>
+      <ol class="steps"><li class="d"><span></span>Details</li><li class="d"><span></span>Questions</li><li class="c"><span></span>Rules</li><li><span></span>Assign</li><li><span></span>Review &amp; publish</li></ol>
+      <div class="g2" style="align-items:start">
+        <div class="panel col">
+          <h2>Timing</h2>
+          <div class="g2"><div><div class="label">Opens (IST)</div><div class="input num">Sat 20 Dec 2026, 09:30</div></div><div><div class="label">Closes (IST)</div><div class="input num">Sat 20 Dec 2026, 11:00</div></div></div>
+          <div class="g2"><div><div class="label">Duration</div><div class="input num">60 minutes</div></div><div><div class="label">Late entry until</div><div class="input num">15 min after opening</div></div></div>
+          <div class="g2"><div><div class="label">Attempts</div><div class="input num">1</div></div><div><div class="label">Mode</div><div class="select">Exam</div></div></div>
+          <label class="row small" style="gap:8px;min-height:36px"><input type="checkbox" checked> Shuffle question order within sections</label>
+          <label class="row small" style="gap:8px;min-height:36px"><input type="checkbox" checked> Shuffle options</label>
+        </div>
+        <div class="col">
+          <div class="panel col">
+            <h2>Marking</h2>
+            <div class="seg" style="flex-wrap:wrap"><span>NEET +4/−1</span><span class="on">SSC +2/−0.5</span><span>GATE ⅓ negative</span><span>TNPSC (E + blank −0.5)</span><span>No negative</span><span>Custom</span></div>
+            <p class="small muted">Applies to all 100 questions. 3 questions have their own marks (set in Questions).</p>
+          </div>
+          <div class="panel col">
+            <h2>When are papers marked?</h2>
+            <div class="choice on"><span class="radio"></span><div><b>When I click "Start evaluation"</b> <span class="chip">Recommended</span><div class="small muted">Nothing is marked while the test runs. After it closes you evaluate, check flagged questions, then release.</div></div></div>
+            <div class="choice"><span class="radio"></span><div><b>As each student submits</b><div class="small muted">For practice tests. Scores appear straight away.</div></div></div>
+            <label class="row small" style="gap:8px;min-height:36px"><input type="checkbox" checked> Show answers and explanations with results (only after everyone has finished)</label>
+          </div>
+        </div>
+      </div>
+      <div class="lockbar"><svg class="ic"><use href="#i-lock"/></svg><div class="small"><b>After publishing,</b> questions and marks are locked. You can still extend the closing time, add students, give one student extra time, and correct an answer key (then re-evaluate).</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= EVALUATE AND RELEASE ================= -->
+<section class="screen" id="t-eval"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-build">
+    <div class="content">
+      <div class="row wrap"><div><h1>Maths Sectional 03</h1><p class="small muted">SSC CGL · Dec 2026 · closed Wed 3 Dec, 6:00 PM</p></div><span class="spacer"></span><a class="btn" href="#t-report"><svg class="ic sm"><use href="#i-chart"/></svg>Report</a></div>
+      <div class="panel"><ol class="rail full" aria-label="Test stage: Closed, not evaluated"><li class="d">Draft</li><li class="d">Scheduled</li><li class="d">Open</li><li class="c">Closed</li><li>Evaluated</li><li>Released</li></ol></div>
+      <div class="stats">
+        <div><div class="v">41</div><div class="l">Submitted</div></div>
+        <div><div class="v">3</div><div class="l">Auto-submitted at time-up</div></div>
+        <div><div class="v">0</div><div class="l">Still writing</div></div>
+        <div><div class="v">4</div><div class="l">Did not attempt</div></div>
+      </div>
+      <div class="panel col" style="align-items:flex-start;border-color:var(--ink)">
+        <h2>Ready to evaluate</h2>
+        <p class="muted">Everyone has finished, including Karthik M's extra 20 minutes. Evaluation marks all 44 papers with the answer keys. Students see nothing until you release results.</p>
+        <a class="btn primary lg" href="#t-eval"><svg class="ic"><use href="#i-play"/></svg>Start evaluation</a>
+      </div>
+      <div class="panel col" style="opacity:.6" aria-label="Preview of the next state">
+        <div class="row"><h2>After evaluation</h2><span class="spacer"></span><span class="chip">next state, preview</span></div>
+        <div class="alert ok"><svg class="ic sm"><use href="#i-check"/></svg><span>Evaluated 44 papers · Wed 3 Dec, 7:12 PM · by Sandhya K</span></div>
+        <div class="alert warn"><svg class="ic sm"><use href="#i-alert"/></svg><span>2 questions look suspicious (Q 7, Q 18). Check their keys in the report before releasing.</span></div>
+        <div class="row wrap"><a class="btn" href="#t-report">Open report</a><a class="btn" href="#t-eval"><svg class="ic sm"><use href="#i-refresh"/></svg>Re-evaluate</a><span class="spacer"></span><label class="row small" style="gap:8px"><input type="checkbox" checked> Show answers and explanations</label><a class="btn primary" href="#states"><svg class="ic sm"><use href="#i-send"/></svg>Release results</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mk-note">While the test is open, Start evaluation is disabled with the reason, e.g. "Available after 6:00 PM · 1 student has extra time until 6:20 PM". Tests marked "as each student submits" skip this screen.</div>
+</section>
+
+<!-- ================= TEST REPORT ================= -->
+<section class="screen" id="t-report"><div class="frame">
+  <header class="topbar" data-role="teacher"></header>
+  <div class="shell" data-active="t-report">
+    <div class="content">
+      <div class="row wrap"><div><h1>Full Mock 06</h1><p class="small muted">TNPSC Group 4 · Jan 2027 Morning + Evening · closed Sat 6 Dec</p></div><span class="spacer"></span><a class="btn" href="#t-report"><svg class="ic sm"><use href="#i-download"/></svg>Export CSV</a></div>
+      <div class="panel"><ol class="rail full" aria-label="Test stage: Released"><li class="d">Draft</li><li class="d">Scheduled</li><li class="d">Open</li><li class="d">Closed</li><li class="d">Evaluated</li><li class="c">Released</li></ol></div>
+      <div class="tabs"><a class="on">Overview</a><a>Students (48)</a><a>Question analysis</a><a>Not attempted (4)</a></div>
+      <div class="stats">
+        <div><div class="v">48 <small>/ 52</small></div><div class="l">Attempted</div></div>
+        <div><div class="v">118.4</div><div class="l">Average (of 200)</div></div>
+        <div><div class="v">121</div><div class="l">Median</div></div>
+        <div><div class="v">171</div><div class="l">Highest · Divya S</div></div>
+      </div>
+      <div class="g2" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start">
+        <div class="panel col">
+          <div class="row wrap"><h2>Score distribution</h2><span class="spacer"></span><span class="small muted">Students per band of 20 marks</span></div>
+          <svg viewBox="0 0 520 220" width="100%" role="img" aria-label="Histogram of scores: most students between 100 and 140">
+            <g stroke="#ECE8E0"><line x1="36" x2="512" y1="20" y2="20"/><line x1="36" x2="512" y1="80" y2="80"/><line x1="36" x2="512" y1="140" y2="140"/></g>
+            <line x1="36" x2="512" y1="190" y2="190" stroke="#C9C2B4"/>
+            <g fill="#5F6880" font-size="11"><text x="8" y="24">12</text><text x="14" y="84">8</text><text x="14" y="144">4</text><text x="14" y="194">0</text></g>
+            <g fill="#24346A">
+              <path d="M40 190V179a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v11z"><title>0–20: 1 student</title></path>
+              <path d="M87 190V164a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v26z"><title>20–40: 2 students</title></path>
+              <path d="M134 190V149a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v41z"><title>40–60: 3 students</title></path>
+              <path d="M181 190V119a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v71z"><title>60–80: 5 students</title></path>
+              <path d="M228 190V74a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v116z"><title>80–100: 8 students</title></path>
+              <path d="M275 190V29a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v161z"><title>100–120: 11 students</title></path>
+              <path d="M322 190V59a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v131z"><title>120–140: 9 students</title></path>
+              <path d="M369 190V119a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v71z"><title>140–160: 5 students</title></path>
+              <path d="M416 190V149a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v41z"><title>160–180: 3 students</title></path>
+              <path d="M463 190V179a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v11z"><title>180–200: 1 student</title></path>
+            </g>
+            <text x="297" y="18" font-size="11" font-weight="600" fill="#1A2950" text-anchor="middle">11</text>
+            <g fill="#5F6880" font-size="11" text-anchor="middle"><text x="40" y="208">0</text><text x="134" y="208">40</text><text x="228" y="208">80</text><text x="322" y="208">120</text><text x="416" y="208">160</text><text x="507" y="208">200</text></g>
+          </svg>
+        </div>
+        <div class="panel col">
+          <h2>Section averages</h2>
+          <table>
+            <tr><td style="padding-left:0">General Tamil</td><td style="width:45%"><div class="bar"><i style="width:68%"></i></div></td><td class="num" style="padding-right:0"><b>68%</b></td></tr>
+            <tr><td style="padding-left:0">General Studies</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="num" style="padding-right:0"><b>52%</b></td></tr>
+            <tr><td style="padding-left:0">Aptitude</td><td><div class="bar"><i style="width:57%"></i></div></td><td class="num" style="padding-right:0"><b>57%</b></td></tr>
+          </table>
+          <div class="alert warn"><svg class="ic sm"><use href="#i-alert"/></svg><span><b>2 questions need a look.</b> Few students got them right, or strong students got them wrong more often than weak ones. The key may be wrong.</span></div>
+        </div>
+      </div>
+      <div class="panel flush">
+        <div class="panel-h"><h2>Question analysis</h2><span class="spacer"></span><span class="chip warn">Flagged first</span></div>
+        <div class="tscroll"><table>
+          <tr><th>Q</th><th>Question</th><th>Right</th><th>Discrimination</th><th style="width:30%">Answers chosen</th><th></th></tr>
+          <tr><td class="num"><b>52</b></td><td>Right to Constitutional Remedies: which article?</td><td class="num"><b>12%</b> <span class="chip bad">Low</span></td><td class="num">−0.18 <span class="chip bad">Negative</span></td>
+            <td><div class="col" style="gap:4px">
+              <div class="row small" style="gap:8px"><span class="bub sm">A</span><div class="bar" style="flex:1"><i style="width:71%"></i></div><span class="num" style="width:32px">71%</span></div>
+              <div class="row small" style="gap:8px"><span class="bub sm ok">B</span><div class="bar ok" style="flex:1"><i style="width:12%"></i></div><span class="num" style="width:32px">12%</span></div>
+              <div class="row small" style="gap:8px"><span class="bub sm">C</span><div class="bar" style="flex:1"><i style="width:9%"></i></div><span class="num" style="width:32px">9%</span></div>
+              <div class="row small" style="gap:8px"><span class="bub sm">D</span><div class="bar" style="flex:1"><i style="width:8%"></i></div><span class="num" style="width:32px">8%</span></div></div></td>
+            <td><a class="btn sm" href="#t-report">Check key</a></td></tr>
+          <tr><td class="num"><b>14</b></td><td class="ta">இந்தியாவின் முதல் குடியரசுத் தலைவர் யார்?</td><td class="num"><b>84%</b></td><td class="num">0.41</td>
+            <td><div class="col" style="gap:4px">
+              <div class="row small" style="gap:8px"><span class="bub sm">A</span><div class="bar" style="flex:1"><i style="width:6%"></i></div><span class="num" style="width:32px">6%</span></div>
+              <div class="row small" style="gap:8px"><span class="bub sm ok">B</span><div class="bar ok" style="flex:1"><i style="width:84%"></i></div><span class="num" style="width:32px">84%</span></div>
+              <div class="row small" style="gap:8px"><span class="bub sm">C</span><div class="bar" style="flex:1"><i style="width:6%"></i></div><span class="num" style="width:32px">6%</span></div>
+              <div class="row small" style="gap:8px"><span class="bub sm">D</span><div class="bar" style="flex:1"><i style="width:4%"></i></div><span class="num" style="width:32px">4%</span></div></div></td>
+            <td></td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mk-note">"Check key" opens the correction dialog: change the key, give everyone the marks, or drop the question → re-evaluate → scores and ranks update (for students too if already released). Every change is logged.</div>
+</section>
+
+<!-- ================= ADMIN PEOPLE ================= -->
+<section class="screen" id="a-people"><div class="frame">
+  <header class="topbar" data-role="admin"></header>
+  <div class="shell" data-active="a-people" data-admin="1">
+    <div class="content">
+      <div class="row wrap"><h1>People</h1><span class="spacer"></span><a class="btn" href="#a-people"><svg class="ic sm"><use href="#i-upload"/></svg>Add from CSV</a><a class="btn primary" href="#a-people"><svg class="ic sm"><use href="#i-plus"/></svg>Add person</a></div>
+      <div class="tabs"><a class="on">Waiting for approval <span class="num">(3)</span></a><a>Students <span class="num">(412)</span></a><a>Staff <span class="num">(14)</span></a><a>Disabled <span class="num">(6)</span></a></div>
+      <div class="alert info"><svg class="ic sm"><use href="#i-info"/></svg><span>These people signed in with Google but weren't on any list. Approve only people you recognise.</span></div>
+      <div class="panel flush">
+        <div class="tscroll"><table>
+          <tr><th>Name</th><th>Google email</th><th>Signed in</th><th>Role</th><th>Batch</th><th></th></tr>
+          <tr><td><b>Arun K</b></td><td>arun.k2009@gmail.com</td><td>Today, 10:42 AM</td><td><div class="select" style="width:124px">Student</div></td><td><div class="select" style="width:220px">TNPSC G4 · Jan 2027 AM</div></td><td style="white-space:nowrap"><a class="btn sm primary" href="#a-people">Approve</a> <a class="btn sm ghost" href="#a-people">Reject</a></td></tr>
+          <tr><td><b>Lakshmi N</b></td><td>lakshmi.nursing@gmail.com</td><td>Yesterday</td><td><div class="select" style="width:124px">Student</div></td><td><div class="select muted" style="width:220px">Choose batch…</div></td><td style="white-space:nowrap"><a class="btn sm primary" aria-disabled="true">Approve</a> <a class="btn sm ghost" href="#a-people">Reject</a></td></tr>
+          <tr><td><b>Ravi S</b></td><td>ravi.maths.ace@gmail.com</td><td>Mon 8 Dec</td><td><div class="select" style="width:124px">Teacher</div></td><td><div class="select" style="width:220px">SSC CGL · Dec 2026</div></td><td style="white-space:nowrap"><a class="btn sm primary" href="#a-people">Approve</a> <a class="btn sm ghost" href="#a-people">Reject</a></td></tr>
+        </table></div>
+      </div>
+      <div class="g2" style="align-items:start">
+        <div class="panel col" style="border-color:var(--ink);box-shadow:0 12px 32px rgba(15,30,61,.12)" role="dialog" aria-label="Reject Lakshmi N">
+          <div class="row"><h3>Reject Lakshmi N?</h3><span class="spacer"></span><span class="small muted">dialog</span></div>
+          <div><div class="label">Message they will see (optional)</div><div class="input" style="min-height:72px;align-items:flex-start;padding:10px 12px">This test portal is for exam-coaching students. For nursing placements abroad, please call the office.</div></div>
+          <div class="row"><span class="spacer"></span><a class="btn ghost" href="#a-people">Cancel</a><a class="btn primary" href="#rejected">Reject</a></div>
+        </div>
+        <div class="panel flush">
+          <div class="panel-h"><h2>Recent activity</h2><span class="spacer"></span><a class="small" href="#a-people">Audit log</a></div>
+          <table class="small">
+            <tr><td class="muted" style="white-space:nowrap">10:05 AM</td><td><b>Vicky A</b> added 38 students to <b>SSC CGL · Dec 2026</b> from CSV</td></tr>
+            <tr><td class="muted">Yesterday</td><td><b>Sandhya K</b> changed the key for Q 52 in <b>Full Mock 06</b> (A → B) and re-evaluated 48 papers</td></tr>
+            <tr><td class="muted" style="white-space:nowrap">Mon 8 Dec</td><td><b>Vicky A</b> gave <b>Karthik M</b> 20 extra minutes in <b>Maths Sectional 03</b> (power cut)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mk-note">Approve stays disabled until a batch is chosen for a student.</div>
+</section>
+
+<!-- ================= SCREEN STATES ================= -->
+<section class="screen" id="states"><div class="frame">
+  <div class="content">
+    <div><h1>Screen states</h1><p class="muted">Every screen handles these six states. Each card shows the trigger, what the person sees, and their safe next step.</p></div>
+    <div class="g3" style="align-items:start">
+
+      <div class="panel state-card">
+        <div class="row"><span class="chip">Loading</span><span class="spacer"></span><span class="small muted">Student dashboard</span></div>
+        <div class="col" style="gap:10px" aria-busy="true" aria-label="Loading your tests">
+          <div class="sk" style="height:18px;width:40%"></div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px" class="col"><div class="sk" style="height:14px;width:30%"></div><div class="sk" style="height:18px;width:75%"></div><div class="row"><div class="sk" style="height:12px;width:45%"></div><span class="spacer"></span><div class="sk" style="height:40px;width:110px;border-radius:8px"></div></div></div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px" class="col"><div class="sk" style="height:14px;width:25%"></div><div class="sk" style="height:18px;width:60%"></div></div>
+        </div>
+        <dl class="state-meta"><dt>Trigger</dt><dd>Slow connection on first open</dd><dt>Feedback</dt><dd>Skeleton keeps the final layout, so nothing jumps; after 10 s: "Still loading…"</dd><dt>Next</dt><dd>Retry button appears with the 10 s message</dd></dl>
+      </div>
+
+      <div class="panel state-card">
+        <div class="row"><span class="chip">Empty</span><span class="spacer"></span><span class="small muted">Student · Teacher</span></div>
+        <div class="empty" style="border:1px solid var(--line);border-radius:10px">
+          <div class="ring"><svg class="ic"><use href="#i-file"/></svg></div>
+          <b>No tests for you yet</b>
+          <p class="small muted">Your teacher assigns tests to your batch, TNPSC Group 4 · Jan 2027 Morning. They'll appear here.</p>
+          <a class="btn sm" href="#states"><svg class="ic sm"><use href="#i-refresh"/></svg>Check again</a>
+        </div>
+        <div class="row" style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><div class="small" style="flex:1"><b>No questions in this category yet</b><div class="muted">Bring in your Excel sheet or write one.</div></div><a class="btn sm" href="#t-import">Import</a></div>
+        <dl class="state-meta"><dt>Trigger</dt><dd>No tests assigned · empty bank or filter</dd><dt>Feedback</dt><dd>Says why it's empty and where things will appear</dd><dt>Next</dt><dd>Check again · call the office · import or add a question</dd></dl>
+      </div>
+
+      <div class="panel state-card">
+        <div class="row"><span class="chip bad">Error</span><span class="spacer"></span><span class="small muted">Exam screen</span></div>
+        <div class="alert err"><svg class="ic sm"><use href="#i-alert"/></svg><div><b>Q 37 isn't saved yet.</b> Your answer is kept on this phone. Retrying in 5 s…<div style="margin-top:8px"><a class="btn sm" href="#states"><svg class="ic sm"><use href="#i-refresh"/></svg>Retry now</a></div></div></div>
+        <div class="alert err"><svg class="ic sm"><use href="#i-alert"/></svg><div><b>Couldn't load your results.</b> Check your internet and try again. Your scores are safe.<div style="margin-top:8px"><a class="btn sm" href="#states">Try again</a></div></div></div>
+        <dl class="state-meta"><dt>Trigger</dt><dd>Save or page request fails</dd><dt>Feedback</dt><dd>Names exactly what failed and that nothing is lost</dd><dt>Next</dt><dd>Automatic retry plus Retry now</dd></dl>
+      </div>
+
+      <div class="panel state-card">
+        <div class="row"><span class="chip warn">Partial</span><span class="spacer"></span><span class="small muted">Student result</span></div>
+        <div class="alert info"><svg class="ic sm"><use href="#i-info"/></svg><span><b>Q 18 was dropped</b> by your teacher because its key was disputed. Everyone gets its 2 marks; your score is out of 200.</span></div>
+        <div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px" class="col"><div class="row"><b>Q 64</b><span class="chip ok"><svg class="ic sm"><use href="#i-check"/></svg>Correct · +1.5</span></div><p class="small muted">No explanation was added for this question.</p></div>
+        <dl class="state-meta"><dt>Trigger</dt><dd>Dropped or bonus question · missing explanation</dd><dt>Feedback</dt><dd>Shows what's available and labels each gap</dd><dt>Next</dt><dd>None needed; the label explains</dd></dl>
+      </div>
+
+      <div class="panel state-card">
+        <div class="row"><span class="chip ok">Success</span><span class="spacer"></span><span class="small muted">Submit · release</span></div>
+        <div class="empty" style="border:1px solid var(--line);border-radius:10px;padding:20px 16px">
+          <div class="ring" style="border-style:solid;border-color:var(--ok);color:var(--ok)"><svg class="ic"><use href="#i-check"/></svg></div>
+          <b>Test submitted at 5:42 PM</b>
+          <p class="small muted">All 100 answers saved. Your result appears after your teacher releases it.</p>
+          <a class="btn sm ink" href="#s-dash">Back to dashboard</a>
+        </div>
+        <div class="alert ok"><svg class="ic sm"><use href="#i-check"/></svg><div style="flex:1">Results released to 48 students.</div><a class="btn sm" href="#states"><svg class="ic sm"><use href="#i-undo"/></svg>Unrelease</a></div>
+        <dl class="state-meta"><dt>Trigger</dt><dd>Student submits · teacher releases</dd><dt>Feedback</dt><dd>Confirms with time and counts</dd><dt>Next</dt><dd>Back to dashboard · Unrelease (logged)</dd></dl>
+      </div>
+
+      <div class="panel state-card">
+        <div class="row"><span class="chip flag">Permission</span><span class="spacer"></span><span class="small muted">Student · Teacher</span></div>
+        <div class="empty" style="border:1px solid var(--line);border-radius:10px;padding:20px 16px">
+          <div class="ring"><svg class="ic"><use href="#i-lock"/></svg></div>
+          <b>This test isn't assigned to you</b>
+          <p class="small muted">It isn't part of your course. If you think it should be, ask the ACE office.</p>
+          <a class="btn sm" href="#s-dash">Go to my tests</a>
+        </div>
+        <div class="alert warn"><svg class="ic sm"><use href="#i-lock"/></svg><span>You don't teach <b>GATE Maths Mock 2</b>, so you can't see its report. An admin can add you to the test.</span></div>
+        <dl class="state-meta"><dt>Trigger</dt><dd>Not approved · rejected · not assigned · not your test</dd><dt>Feedback</dt><dd>Names the boundary and who controls it</dd><dt>Next</dt><dd>Go to my tests · ask the office or an admin</dd></dl>
+      </div>
+    </div>
+    <div class="mk-note" style="margin:0;max-width:none">Sign-in permission states are drawn in full on "Waiting for approval" and "Not approved". The database enforces all of these; the screens only explain them.</div>
+  </div>
+</div></section>
+
+</main>
+
+<nav class="mk-pager" aria-label="Mockup screens">
+  <button type="button" class="prev" id="mkPrev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="pos" id="mkPos" aria-live="polite"></span>
+  <button type="button" class="next" id="mkNext"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</nav>
+
+<script>
+  // Shared chrome: built once so every screen stays consistent.
+  const icon = (id, cls = 'ic sm') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const PEOPLE = {
+    student: { name: 'Priya R', initials: 'PR', role: 'Student', cls: 'student', staff: false },
+    teacher: { name: 'Sandhya K', initials: 'SK', role: 'Teacher', cls: '', staff: true },
+    admin:   { name: 'Vicky A', initials: 'VA', role: 'Admin', cls: 'admin', staff: true },
+  };
+  document.querySelectorAll('header.topbar[data-role]').forEach(h => {
+    const p = PEOPLE[h.dataset.role];
+    const home = p.staff ? '#t-dash' : '#s-dash';
+    h.innerHTML = `<a class="lockup" href="${home}" aria-label="ACE Institutes Exams, home"><img src="../../packages/ui/brand/logo.png" alt=""><span class="wm"><b>ACE</b><span>INSTITUTES</span></span><span class="prod">${p.staff ? 'Exams · Staff' : 'Exams'}</span></a>
+      <span class="spacer"></span>
+      <div class="who"><span class="name">${p.name}</span><span class="role ${p.cls}">${p.role}</span><div class="avatar" aria-hidden="true">${p.initials}</div></div>`;
+  });
+  const STAFF_NAV = [['t-dash','home','Dashboard'],['t-bank','book','Question bank'],['t-import','upload','Imports'],['t-build','file','Tests'],['t-report','chart','Results']];
+  const ADMIN_NAV = [['a-people','users','People','3'],['a-people','list','Batches'],['a-people','tag','Categories &amp; topics'],['a-people','sheet','Audit log']];
+  document.querySelectorAll('.shell[data-active]').forEach(s => {
+    const active = s.dataset.active;
+    const link = ([id, ic, label, n], i, isAdmin) =>
+      `<a href="#${id}" class="${id === active && (!isAdmin || i === 0) ? 'on' : ''}"${id === active && (!isAdmin || i === 0) ? ' aria-current="page"' : ''}>${icon(ic)}${label}${n ? `<span class="n">${n}</span>` : ''}</a>`;
+    let html = STAFF_NAV.map((x, i) => link(x, i, false)).join('');
+    if (s.dataset.admin) html += '<div class="sec">Admin</div>' + ADMIN_NAV.map((x, i) => link(x, i, true)).join('');
+    s.insertAdjacentHTML('afterbegin', `<nav class="side" aria-label="Staff">${html}</nav>`);
+  });
+
+  // Mockup routing: one screen at a time, in document order; the floating pager steps through them.
+  const NAMES = { login: 'Sign in', pending: 'Waiting for approval', rejected: 'Not approved',
+    's-dash': 'Student dashboard', 's-instr': 'Test instructions', 's-exam': 'Exam (desktop)', 's-exam-m': 'Exam (phone)',
+    's-result': 'Result and review', 't-dash': 'Staff dashboard', 't-bank': 'Question bank', 't-edit': 'Question editor',
+    't-import': 'Import from Excel', 't-build-q': 'Test builder: questions', 't-build': 'Test builder: rules',
+    't-eval': 'Evaluate and release', 't-report': 'Test report', 'a-people': 'People and approvals', states: 'Screen states' };
+  const ORDER = [...document.querySelectorAll('.screen')].map(s => s.id);
+  const prev = document.getElementById('mkPrev'), next = document.getElementById('mkNext'), pos = document.getElementById('mkPos');
+  const current = () => Math.max(0, ORDER.indexOf((location.hash || '#login').slice(1)));
+  const go = step => { location.hash = ORDER[(current() + step + ORDER.length) % ORDER.length]; };
+  const show = () => {
+    const i = current(), id = ORDER[i];
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    pos.textContent = `${i + 1} / ${ORDER.length}`;
+    const nextName = NAMES[ORDER[(i + 1) % ORDER.length]], prevName = NAMES[ORDER[(i - 1 + ORDER.length) % ORDER.length]];
+    next.setAttribute('aria-label', `Next screen: ${nextName}`); next.title = `Next: ${nextName}`;
+    prev.setAttribute('aria-label', `Previous screen: ${prevName}`); prev.title = `Back: ${prevName}`;
+    document.title = `${NAMES[id]} · ACE Institutes exams mockup`;
+    window.scrollTo(0, 0);
+  };
+  next.addEventListener('click', () => go(1));
+  prev.addEventListener('click', () => go(-1));
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,select,[contenteditable],[role="radiogroup"]')) return;
+    if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+  });
+  addEventListener('hashchange', show); show();
+
+  // Demo: options can be shaded like an OMR bubble.
+  document.querySelectorAll('[role="radiogroup"]').forEach(g => g.addEventListener('click', e => {
+    const opt = e.target.closest('.opt'); if (!opt) return;
+    g.querySelectorAll('.opt').forEach(o => { o.classList.toggle('sel', o === opt); o.setAttribute('aria-checked', o === opt); });
+  }));
+</script>
+</body>
+</html>

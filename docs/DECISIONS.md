@@ -1,0 +1,90 @@
+# Decisions log
+
+One entry per decision. Newest at the bottom. Never delete an entry; mark it superseded instead.
+
+### D1 · 2026-12-09 · Monorepo with a frozen legacy folder
+The old site moved unchanged to `legacy/` on branch `future`. New work goes in `apps/*` and `packages/*` (pnpm workspaces).
+
+### D2 · 2026-12-09 · ~~Exam platform = Vite + React SPA on Cloudflare~~ (superseded by D8)
+- The platform is internal and login-gated, so it needs no SSR or SEO. A static SPA on Cloudflare Pages is free, has unlimited static
+  bandwidth, works with a CNAME from any DNS host, and avoids the Workers free-plan 3 MB script limit that a Next.js server bundle can hit.
+- All authorisation is enforced in Postgres (RLS + `SECURITY DEFINER` RPCs). A tampered client can do no more than the DB allows.
+- The website (`apps/web`) may still use Next.js or Astro; that choice is made with the redesign.
+
+### D3 · 2026-12-09 · Separate Supabase project for the exam platform
+This isolates student and exam data from the public website. The free plan allows two projects: `exam-prod` and `exam-staging`.
+The website probably needs no database (forms can email). If it does, revisit this (Pro plan, or share prod with strict schemas).
+
+### D4 · 2026-12-09 · Answer keys in a non-exposed `private` schema
+PostgREST cannot reach them at all; they are read only inside `SECURITY DEFINER` functions. This is defence in depth on top of RLS.
+
+### D5 · 2026-12-09 · Question versions are immutable; tests pin a version
+Editing a question never changes past results. Key corrections for one test are per-test overrides, followed by a regrade.
+
+### D6 · 2026-12-09 · Storage: Supabase Storage first, Cloudflare R2 (optional) for backups
+Question images go in Supabase Storage (1 GB free, RLS-aware). Nightly `pg_dump` goes to R2 (10 GB free).
+R2 for images only if storage grows past the free tier.
+
+### D7 · 2026-12-09 · Google sign-in only in production; people are pre-registered
+Anyone can own a Google account, so a login grants nothing by itself. Access comes from an admin-created `people` record
+(matched by email on first login) or from admin approval of a pending request. The email/password provider is enabled **only** in local and CI, for automated tests.
+
+### D8 · 2026-12-09 · One repo, Next.js everywhere, hosted on Vercel (supersedes D2)
+- Owner's choice: Vercel hosting and Next.js for all apps. The website and the exam platform stay **separate apps and separate Vercel projects**
+  (`ace-web`, `ace-exam`, plus `legacy` until cut-over) inside **one monorepo** that shares `packages/ui`, lint and TS config.
+- They are not one Next.js app: a separate origin isolates cookies and CSP, the public site's deploys and marketing scripts (GA4, Meta Pixel)
+  never touch the exam app, and one app's outage or bad deploy cannot take down the other.
+- The security model is unchanged: Next.js server code acts as the signed-in user, so Postgres RLS and RPCs remain the enforcement layer.
+
+### D9 · 2026-12-09 · Evaluation is teacher-triggered by default
+Nothing is graded at save or submit. After the test closes for everyone, the teacher clicks **Start evaluation**, reviews (and fixes keys,
+re-evaluates), then clicks **Release results**. *Instant* evaluation stays available as a per-test option (forced for practice tests).
+Grading code exists only in SQL, so students can neither call it nor read it.
+
+### D10 · 2026-12-09 · No import of student responses
+Students always answer online. Teachers import questions with their answer keys from Excel. The earlier offline-response import is dropped.
+
+### D11 · 2026-12-09 · Answer secrecy is tested, not assumed
+Canary strings in keys and explanations, correctness-blind save responses, an allow-list for student payload fields, and random option ids
+(TEST-PLAN SEC-15 to SEC-19).
+
+### D12 · 2026-12-09 · Prior prototype reviewed; features folded in, code not reused
+`aceexam` (Aug 2025) turned out to be a sign-in-and-sidebar prototype with no exam logic. From it and the OMR vendor templates we added:
+exam categories as a first-class grouping, a staff dashboard with a "Needs your action" queue plus a Results hub, and TNPSC-style
+"Answer not known" (option E) with a blank penalty. OMR result import is deferred, pending the owner's decision. Details: PLAN §13.
+
+### D13 · 2026-12-09 · The 2025 app (`institute_exam_software`) reviewed: features kept, design replaced
+It worked, but it leaked every answer key to the browser, scored in the browser, let users make themselves admin and committed its
+service-role key. We keep its features (bilingual English/Tamil with a switch, smart question selection, reject with a reason, progress summary,
+legacy CSV headers) and design out each failure (PLAN §13 table). Bilingual moves into v1, which revises an earlier default.
+
+### D14 · 2026-12-10 · Brand comes from AceSlide; exam mockup v3 is the branded skeleton
+The owner pointed to `~/Documents/ClaudeProjects/AceSlide` as the brand source. The exam platform uses its name (ACE Institutes), logo,
+colours and three type families, and reuses its lockup and calendar components (ticket cards dropped at the owner's request; students see only their own course). Mockup v2 (structure) was approved; v3 only
+restyles it (`docs/exam-platform/mockup.html`; v1 and v2 were kept beside it, then removed on 2026-12-10). Logo files are copied to `packages/ui/brand/`.
+Two screen-only adjustments: darker reds (`#D93A2B`, `#C8321F`) wherever small text meets red, and status colours from the brand tints.
+
+### D15 · 2026-12-10 · One repo for everything; the main domain serves the website, a subdomain serves exams (confirms D8)
+- This repo (`ace_website`) is ACE's main repo: the public website and the exam platform both live here. Other repos, such as the 2025 app
+  `institute_exam_software`, are reference only.
+- Domains (the owner asked for this split and left the app structure to us):
+
+  | Address | Serves | Vercel project |
+  |---|---|---|
+  | `www.acegroupofinstitute.in` | Public website | `legacy` until cut-over, then `ace-web` |
+  | `acegroupofinstitute.in` | Permanent redirect to `www` | Same as the line above |
+  | `exam.acegroupofinstitute.in` | Exam platform | `ace-exam` |
+
+- **Two Next.js apps, not one app that routes by host name.** We considered one app with middleware rewrites per host and rejected it:
+  - The exam login cookie is host-only on `exam.`, so it is never sent to the website and its analytics.
+  - GA4 and Meta Pixel load only on the website. The exam app has no third-party scripts and keeps a strict CSP.
+  - A website deploy can't break a live exam. Each app builds only when its own folder or a shared package changes.
+  - The website stays static and fast; the exam app is fully dynamic. Neither has to compromise for the other.
+- Shared through `packages/`: brand tokens, logo, fonts, lint and TypeScript config. Not shared: auth, the Supabase project, environment
+  variables, analytics.
+- The two apps meet only through links. The website links to `exam.` ("Online tests"). The exam sign-in's privacy link points to the
+  website's privacy page, which Google also requires on an authorised domain before the sign-in app can be published.
+
+### D16 · 2026-12-10 · Exam mockup v3 approved as the build reference
+The owner approved `docs/exam-platform/mockup.html`: the branded v3, with the Countdown dashboard and the exam-desk sign-in. Each screen fills
+the window, and a floating arrow steps through them. Phases 1 to 6 build their screens to match it.
