@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@ace/ui/fonts.css';
+@import '@ace/ui/tokens.css';
+
+/* Map the shared brand tokens into Tailwind utilities (bg-ink, text-brand-ink, font-serif, …). */
+@theme inline {
+  --color-brand: var(--ace-brand);
+  --color-brand-700: var(--ace-brand-700);
+  --color-brand-ink: var(--ace-brand-ink);
+  --color-brand-50: var(--ace-brand-50);
+  --color-ink: var(--ace-ink);
+  --color-ink-2: var(--ace-ink-2);
+  --color-ink-3: var(--ace-ink-3);
+  --color-ink-4: var(--ace-ink-4);
+  --color-navy-2: var(--ace-navy-2);
+  --color-navy-3: var(--ace-navy-3);
+  --color-on-navy: var(--ace-on-navy);
+  --color-paper: var(--ace-paper);
+  --color-surface: var(--ace-surface);
+  --color-sunk: var(--ace-sunk);
+  --color-line: var(--ace-line);
+  --color-line-2: var(--ace-line-2);
+  --color-ok: var(--ace-ok);
+  --color-ok-50: var(--ace-ok-50);
+  --color-warn: var(--ace-warn);
+  --color-warn-50: var(--ace-warn-50);
+  --color-flag: var(--ace-flag);
+  --color-flag-50: var(--ace-flag-50);
+  --color-bad: var(--ace-bad);
+  --color-bad-50: var(--ace-bad-50);
+
+  --font-sans: var(--ace-font-sans);
+  --font-serif: var(--ace-font-serif);
+  --font-display: var(--ace-font-display);
+  --font-tamil: var(--ace-font-tamil);
+
+  --radius-sm: var(--ace-radius-sm);
+  --radius-md: var(--ace-radius);
+  --radius-lg: var(--ace-radius-lg);
+}
+
+@layer base {
+  body {
+    background: var(--ace-paper);
+    color: var(--ace-ink);
+    font-family: var(--ace-font-sans);
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--ace-focus-ring);
+    border-radius: 6px;
+  }
+}
