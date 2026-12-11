@@ -95,3 +95,9 @@ a pending-aware submit button) on top of the `@ace/ui` tokens. Native `<dialog>`
 use for free, so there is no Radix dependency, and the look is the approved mockup's rather than shadcn's restyled defaults.
 Revisit if a later phase needs a complex widget (combobox, date range) that native elements cannot do well.
 
+### D18 · 2026-12-11 · Question content: react-markdown + KaTeX behind rehype-sanitize; Excel via read-excel-file
+Question text is markdown rendered by `react-markdown` with `remark-gfm` and `remark-math`, then `rehype-sanitize`, then `rehype-katex`
+(the sanitiser sees only the author's markdown; KaTeX's trusted output is added after it). Raw HTML is never rendered and images come only
+from the private bucket. XLSX import uses `read-excel-file` (first sheet, computed formula values) and the template uses `write-excel-file`,
+both maintained and dependency-light, instead of SheetJS (whose npm package is stale; current builds ship from its own CDN).
+
