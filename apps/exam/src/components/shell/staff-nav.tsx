@@ -5,8 +5,12 @@ import { usePathname } from 'next/navigation';
 
 type Item = { href: string; label: string; count?: number };
 
-const STAFF: Item[] = [{ href: '/t', label: 'Dashboard' }];
-// Question bank, imports, tests and results join this list as their phases land (PLAN §9).
+const STAFF: Item[] = [
+  { href: '/t', label: 'Dashboard' },
+  { href: '/t/questions', label: 'Question bank' },
+  { href: '/t/questions/import', label: 'Import questions' },
+];
+// Tests and results join this list as their phases land (PLAN §9).
 
 function NavLink({ item, active }: { item: Item; active: boolean }) {
   return (
@@ -37,8 +41,21 @@ function NavLink({ item, active }: { item: Item; active: boolean }) {
 
 export function StaffNav({ isAdmin, pendingCount }: { isAdmin: boolean; pendingCount: number }) {
   const pathname = usePathname();
-  const isActive = (href: string) =>
+  const matches = (href: string) =>
     href === '/t' || href === '/a' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+  // The closest match wins, so /t/questions/import lights "Import questions" and not "Question bank" too.
+  const all = [
+    ...STAFF,
+    { href: '/a' },
+    { href: '/a/people' },
+    { href: '/a/batches' },
+    { href: '/a/taxonomy' },
+    { href: '/a/audit' },
+  ];
+  const activeHref = all
+    .filter((i) => matches(i.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isActive = (href: string) => href === activeHref;
 
   const admin: Item[] = [
     { href: '/a/people', label: 'People', count: pendingCount },
@@ -52,7 +69,7 @@ export function StaffNav({ isAdmin, pendingCount }: { isAdmin: boolean; pendingC
       aria-label="Staff"
       className="flex gap-0.5 overflow-x-auto border-b border-line bg-ink p-2 md:flex-col md:border-r md:border-b-0 md:border-ink md:px-2.5 md:py-3.5"
     >
-      {(isAdmin ? [{ href: '/a', label: 'Dashboard' }] : STAFF).map((item) => (
+      {(isAdmin ? [{ href: '/a', label: 'Dashboard' }, ...STAFF.slice(1)] : STAFF).map((item) => (
         <NavLink key={item.href} item={item} active={isActive(item.href)} />
       ))}
       {isAdmin ? (

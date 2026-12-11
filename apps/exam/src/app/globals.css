@@ -97,3 +97,8 @@
     opacity: 1;
   }
 }
+
+/* Tamil content always uses the Tamil face (QB-10); Inter has no Tamil glyphs. */
+:lang(ta) {
+  font-family: var(--ace-font-tamil);
+}

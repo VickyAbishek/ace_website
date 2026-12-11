@@ -25,6 +25,17 @@ Online tests for ACE students, at `exam.acegroupofinstitute.in`. Next.js 16 + Su
 | `pnpm db:reset` | Rebuild the local database from migrations and seed      |
 | `pnpm db:types` | Regenerate `src/lib/database.types.ts` after a migration |
 
+## Question bank (Phase 2)
+
+- Teachers and admins: `/t/questions` (bank), `/t/questions/new` (editor), `/t/questions/import` (Excel or CSV).
+- Seeded questions: t1 owns Q-1 (bilingual) and Q-2 (numeric); t2 owns Q-3 (multiple correct).
+- Import columns: download the template on the import page. The 2025 app's headers (`question_text_english`,
+  `option_a_tamil`, `correct_option`, …) are accepted as they are. Subjects, topics and exam categories must already exist
+  (admins can tick "create topics"); nothing else is created silently.
+- Maths: `$x^2$` inline, `$$\frac{a}{b}$$` on its own line for display. Images: the editor's Image button uploads to the
+  private `question-media` bucket (≤ 1 MB, shrunk in the browser) and inserts `![image](media:<uuid>.webp)`.
+- Answer keys live in `private.question_keys`; only `get_question_for_edit` (staff, audited) returns them.
+
 ## Deploying
 
 Vercel project `ace-exam`, root directory `apps/exam`. Preview deployments use the staging Supabase project; production uses prod.
