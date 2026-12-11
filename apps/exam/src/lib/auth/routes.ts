@@ -32,9 +32,24 @@ export function canEnter(role: Role, area: Area): boolean {
   return role === 'admin';
 }
 
-/** The `next` target after sign-in: only a same-origin app path, never an open redirect. */
+/**
+ * The `next` target after sign-in: only a same-origin app path, never an open redirect.
+ * Control characters and backslashes are refused outright (browsers strip tabs and newlines and read
+ * `\` as `/`, so `/\t/evil.example` would become `//evil.example`). The value is then parsed against a
+ * dummy origin and returned re-serialised, only if it stays on that origin.
+ */
 export function safeNextPath(next: string | null | undefined): string | null {
-  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return null;
-  if (next === '/login' || next.startsWith('/login?') || next.startsWith('/auth/')) return null;
-  return next;
+  if (!next || /[\u0000-\u001F\u007F\\]/.test(next)) return null;
+  if (!next.startsWith('/') || next.startsWith('//')) return null;
+  const base = 'https://app.invalid';
+  let url: URL;
+  try {
+    url = new URL(next, base);
+  } catch {
+    return null;
+  }
+  if (url.origin !== base) return null;
+  const path = url.pathname + url.search + url.hash;
+  if (path === '/login' || path.startsWith('/login?') || path.startsWith('/auth/')) return null;
+  return path;
 }

@@ -68,10 +68,18 @@ describe('safeNextPath', () => {
     'https://evil.example',
     '//evil.example',
     '/\\evil.example',
+    '/\t/evil.example', // browsers strip the tab: //evil.example
+    '/\n/evil.example',
+    '/ok\u0000',
     'javascript:alert(1)',
     '/login',
     '/auth/callback',
+    '/a/../auth/callback', // normalised before the check
   ])('drops an unsafe or pointless target: %s', (p) => {
     expect(safeNextPath(p)).toBeNull();
+  });
+
+  it('returns the normalised path', () => {
+    expect(safeNextPath('/a/./people/../people?tab=staff#top')).toBe('/a/people?tab=staff#top');
   });
 });
