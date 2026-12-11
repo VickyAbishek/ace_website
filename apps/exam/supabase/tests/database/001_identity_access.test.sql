@@ -15,15 +15,19 @@ select results_eq(
   $$ select p.proname::text collate "default" from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'EXECUTE') order by 1 $$,
   $$ values ('admin_anonymise'::text), ('admin_approve'), ('admin_reject'), ('admin_set_role'), ('admin_set_status'),
-            ('admin_upsert_people'), ('create_question'), ('duplicate_question'), ('get_question_for_edit'),
-            ('import_questions'), ('my_status'), ('ping'), ('search_questions'), ('set_question_archived'),
-            ('update_my_profile'), ('update_question') $$,
+            ('admin_upsert_people'), ('clear_person_override'), ('create_question'), ('create_test'), ('delete_test'),
+            ('duplicate_question'), ('duplicate_test'), ('get_question_for_edit'), ('get_test'),
+            ('import_questions'), ('list_tests'), ('marking_presets'), ('my_status'), ('pick_questions'), ('ping'),
+            ('preview_test'), ('publish_test'), ('save_test_draft'), ('search_assignable_students'), ('search_questions'),
+            ('set_person_override'), ('set_question_archived'), ('set_test_archived'), ('set_test_assignments'),
+            ('test_assignees'), ('test_publish_checklist'), ('update_my_profile'), ('update_published_test'), ('update_question') $$,
   'authenticated can execute exactly the reviewed public RPCs (add new ones here deliberately)');
 
 select results_eq(
   $$ select p.proname::text collate "default" from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'private' and has_function_privilege('authenticated', p.oid, 'EXECUTE') order by 1 $$,
-  $$ values ('can_view_media'::text), ('is_admin'), ('is_staff'), ('me'), ('my_batch_ids'), ('my_role'), ('shares_batch') $$,
+  $$ values ('can_read_test'::text), ('can_view_media'), ('is_admin'), ('is_staff'), ('me'), ('my_batch_ids'), ('my_role'),
+            ('shares_batch'), ('teaches_test') $$,
   'authenticated can execute only the policy helpers in private');
 
 select is_empty(

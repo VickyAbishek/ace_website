@@ -86,3 +86,71 @@ select private.insert_question(private.normalise_question(q.payload), q.owner)
         jsonb_build_object('text', 'அ', 'correct', true), jsonb_build_object('text', 'க'),
         jsonb_build_object('text', 'இ', 'correct', true))))
   ) as q(owner, payload);
+
+-- 6. More of t1's questions (Phase 3): twelve single-correct Maths questions over two topics and three
+--    difficulties, so smart pick and the builder have something to choose from.
+select private.insert_question(private.normalise_question(jsonb_build_object(
+         'type', 'single', 'subject_id', '00000000-0000-4000-c000-0000000000c1',
+         'topic_id', (select id from public.topics where name = case when n % 2 = 0 then 'Percentages' else 'Time and work' end),
+         'difficulty', 1 + n % 3, 'tags', jsonb_build_array('Seed'),
+         'category_ids', (select jsonb_agg(id) from public.exam_categories where name = 'TNPSC Group 4'),
+         'stem', format('Seed sum %s: what is %s + %s?', n, n, n),
+         'explanation', format('CANARY-EXPL-SUM-%s', n),
+         'options', jsonb_build_array(
+           jsonb_build_object('text', (2 * n)::text, 'correct', true), jsonb_build_object('text', (2 * n + 1)::text),
+           jsonb_build_object('text', (2 * n - 1)::text), jsonb_build_object('text', (n * n + 3)::text)))),
+       '00000000-0000-4000-a000-000000000011')
+  from generate_series(1, 12) n;
+
+-- 7. Tests (TEST-PLAN §2; the ones needing attempts arrive with Phases 4-5). Built as drafts, then published,
+--    because items can only be written while a test is a draft.
+insert into public.tests (id, title, owner_id, category_id, mode, duration_minutes, opens_at, closes_at, marking_preset,
+                          default_marks, default_negative, answer_not_known_option, blank_penalty, evaluation_mode, max_attempts) values
+  ('00000000-0000-4000-e000-0000000000e1', 'T-DRAFT Percentages practice set', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, null, null, 'none', 1, 0, false, 0, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000e2', 'T-UPCOMING Weekly mock 1', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() + interval '1 day',
+   now() + interval '1 day 3 hours', 'ssc', 2, 0.5, false, 0, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000e3', 'T-OPEN Live mock', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() - interval '1 hour',
+   now() + interval '2 hours', 'none', 1, 0, false, 0, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000e4', 'T-TNPSC Group 4 model test', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() - interval '1 hour',
+   now() + interval '2 hours', 'tnpsc', 1.5, 0, true, 0.5, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000e5', 'T-PRACTICE Percentages drill', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'practice', null, now() - interval '1 day',
+   null, 'none', 1, 0, false, 0, 'instant', null),
+  ('00000000-0000-4000-e000-0000000000e6', 'T-B2 SSC warm-up', '00000000-0000-4000-a000-000000000012',
+   (select id from public.exam_categories where name = 'SSC CGL'), 'exam', 20, now() + interval '2 days',
+   now() + interval '2 days 2 hours', 'ssc', 2, 0.5, false, 0, 'teacher', 1);
+
+insert into public.test_sections (id, test_id, title, position)
+select ('00000000-0000-4000-e100-0000000000e' || n)::uuid, ('00000000-0000-4000-e000-0000000000e' || n)::uuid, 'Section 1', 1
+  from generate_series(1, 6) n;
+
+-- Each of t1's tests takes four "Seed sum" questions (T-B2 takes t2's vowels question).
+insert into public.test_items (test_id, section_id, position, question_id, question_version_id)
+select ('00000000-0000-4000-e000-0000000000e' || t)::uuid, ('00000000-0000-4000-e100-0000000000e' || t)::uuid,
+       row_number() over (partition by t order by q.number), q.id, q.current_version_id
+  from generate_series(1, 5) t
+  join public.questions q on true
+  join public.question_versions v on v.id = q.current_version_id
+ where v.stem ~ ('^Seed sum (' || (t * 2 - 1) || '|' || (t * 2) || '|' || (t * 2 + 1) || '|' || (t * 2 + 2) || '):');
+insert into public.test_items (test_id, section_id, position, question_id, question_version_id)
+select '00000000-0000-4000-e000-0000000000e6', '00000000-0000-4000-e100-0000000000e6', 1, q.id, q.current_version_id
+  from public.questions q join public.question_versions v on v.id = q.current_version_id
+ where v.stem like 'Which of these are vowels%';
+
+insert into public.test_assignments (test_id, batch_id, person_id) values
+  ('00000000-0000-4000-e000-0000000000e2', '00000000-0000-4000-b000-0000000000b1', null),
+  ('00000000-0000-4000-e000-0000000000e3', '00000000-0000-4000-b000-0000000000b1', null),
+  ('00000000-0000-4000-e000-0000000000e3', null, '00000000-0000-4000-a000-000000000024'),
+  ('00000000-0000-4000-e000-0000000000e4', '00000000-0000-4000-b000-0000000000b1', null),
+  ('00000000-0000-4000-e000-0000000000e5', '00000000-0000-4000-b000-0000000000b1', null),
+  ('00000000-0000-4000-e000-0000000000e6', '00000000-0000-4000-b000-0000000000b2', null);
+
+-- Publish all but T-DRAFT: freeze marks, then flip the status.
+update public.test_items i set marks = t.default_marks, negative_marks = t.default_negative
+  from public.tests t where t.id = i.test_id and t.id <> '00000000-0000-4000-e000-0000000000e1';
+update public.tests set status = 'published', published_at = now() - interval '2 days'
+ where id <> '00000000-0000-4000-e000-0000000000e1';

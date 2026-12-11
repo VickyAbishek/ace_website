@@ -49,7 +49,7 @@ select public.import_questions(jsonb_build_array(
 grant select on r to authenticated;
 
 select is((select rep -> 'summary' ->> 'errors' from r)::int, 8, 'IMP-04: dry run counts the bad rows');
-select is(tests.question_total(), 3, 'IMP-04: a dry run writes nothing');
+select is(tests.question_total(), 15, 'IMP-04: a dry run writes nothing');
 select is(tests.status_of((select rep from r), 1), 'ready', 'a good row is ready');
 select is(tests.errors_of((select rep from r), 2), 'KEY_SINGLE_NEEDS_ONE', 'IMP-02: A;C on a single-correct question');
 select is(tests.errors_of((select rep from r), 3), 'STEM_REQUIRED', 'IMP-02: missing stem');
@@ -62,7 +62,7 @@ select is(tests.errors_of((select rep from r), 9), 'INVALID_TYPE:wizardry', 'IMP
 
 select is((public.import_questions(jsonb_build_array(tests.row('All or nothing A'), tests.row('', 'B')), false) ->> 'committed')::boolean,
   false, 'IMP-04: a commit with any bad row is refused');
-select is(tests.question_total(), 3, 'IMP-04: and writes nothing');
+select is(tests.question_total(), 15, 'IMP-04: and writes nothing');
 
 select is(tests.errors_of(public.import_questions(jsonb_build_array(tests.row('Two options only', 'A', jsonb_build_object(
   'options', jsonb_build_array(jsonb_build_object('text', 'only one'))))), true), 1), 'OPTIONS_COUNT',
@@ -80,7 +80,7 @@ select public.import_questions(jsonb_build_array(
 grant select on ok_rep to authenticated;
 
 select ok((select (rep ->> 'committed')::boolean from ok_rep), 'IMP-04: a clean file commits');
-select is(tests.question_total(), 6, 'three new questions; the duplicate is skipped by default');
+select is(tests.question_total(), 18, 'three new questions; the duplicate is skipped by default');
 select is(tests.status_of((select rep from ok_rep), 4), 'duplicate', 'IMP-05: the same stem and options is a duplicate');
 select is((select (rep -> 'rows' -> 3 ->> 'duplicate_of')::int from ok_rep), 1, 'IMP-05: the warning names Q-1');
 select is((select (rep -> 'summary' ->> 'skipped')::int from ok_rep), 1, 'the summary counts it as skipped');

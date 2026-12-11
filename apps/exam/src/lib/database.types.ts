@@ -461,6 +461,340 @@ export type Database = {
         };
         Relationships: [];
       };
+      test_assignments: {
+        Row: {
+          batch_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          person_id: string | null;
+          test_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          batch_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          person_id?: string | null;
+          test_id: string;
+        };
+        Update: {
+          batch_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          person_id?: string | null;
+          test_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'test_assignments_batch_id_fkey';
+            columns: ['batch_id'];
+            isOneToOne: false;
+            referencedRelation: 'batches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'test_assignments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'test_assignments_person_id_fkey';
+            columns: ['person_id'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'test_assignments_test_id_fkey';
+            columns: ['test_id'];
+            isOneToOne: false;
+            referencedRelation: 'tests';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      test_items: {
+        Row: {
+          id: string;
+          marks: number | null;
+          negative_marks: number | null;
+          position: number;
+          question_id: string;
+          question_version_id: string;
+          section_id: string;
+          status: Database['public']['Enums']['item_status'];
+          test_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          marks?: number | null;
+          negative_marks?: number | null;
+          position: number;
+          question_id: string;
+          question_version_id: string;
+          section_id: string;
+          status?: Database['public']['Enums']['item_status'];
+          test_id: string;
+        };
+        Update: {
+          id?: string;
+          marks?: number | null;
+          negative_marks?: number | null;
+          position?: number;
+          question_id?: string;
+          question_version_id?: string;
+          section_id?: string;
+          status?: Database['public']['Enums']['item_status'];
+          test_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'test_items_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'test_items_question_version_id_question_id_fkey';
+            columns: ['question_version_id', 'question_id'];
+            isOneToOne: false;
+            referencedRelation: 'question_versions';
+            referencedColumns: ['id', 'question_id'];
+          },
+          {
+            foreignKeyName: 'test_items_section_id_test_id_fkey';
+            columns: ['section_id', 'test_id'];
+            isOneToOne: false;
+            referencedRelation: 'test_sections';
+            referencedColumns: ['id', 'test_id'];
+          },
+          {
+            foreignKeyName: 'test_items_test_id_fkey';
+            columns: ['test_id'];
+            isOneToOne: false;
+            referencedRelation: 'tests';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      test_person_overrides: {
+        Row: {
+          changed_at: string;
+          changed_by: string | null;
+          closes_at: string | null;
+          extra_attempts: number;
+          extra_minutes: number;
+          opens_at: string | null;
+          person_id: string;
+          reason: string;
+          test_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          changed_at?: string;
+          changed_by?: string | null;
+          closes_at?: string | null;
+          extra_attempts?: number;
+          extra_minutes?: number;
+          opens_at?: string | null;
+          person_id: string;
+          reason: string;
+          test_id: string;
+        };
+        Update: {
+          changed_at?: string;
+          changed_by?: string | null;
+          closes_at?: string | null;
+          extra_attempts?: number;
+          extra_minutes?: number;
+          opens_at?: string | null;
+          person_id?: string;
+          reason?: string;
+          test_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'test_person_overrides_changed_by_fkey';
+            columns: ['changed_by'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'test_person_overrides_person_id_fkey';
+            columns: ['person_id'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'test_person_overrides_test_id_fkey';
+            columns: ['test_id'];
+            isOneToOne: false;
+            referencedRelation: 'tests';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      test_sections: {
+        Row: {
+          id: string;
+          instructions: string | null;
+          position: number;
+          test_id: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          instructions?: string | null;
+          position: number;
+          test_id: string;
+          title: string;
+        };
+        Update: {
+          id?: string;
+          instructions?: string | null;
+          position?: number;
+          test_id?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'test_sections_test_id_fkey';
+            columns: ['test_id'];
+            isOneToOne: false;
+            referencedRelation: 'tests';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tests: {
+        Row: {
+          answer_not_known_option: boolean;
+          blank_penalty: number;
+          category_id: string | null;
+          closes_at: string | null;
+          created_at: string;
+          default_marks: number;
+          default_negative: number;
+          description: string | null;
+          duration_minutes: number | null;
+          evaluated_at: string | null;
+          evaluated_by: string | null;
+          evaluation_mode: Database['public']['Enums']['evaluation_mode'];
+          evaluation_runs: number;
+          id: string;
+          instructions: string | null;
+          late_entry_minutes: number | null;
+          marking_preset: string;
+          max_attempts: number | null;
+          mode: Database['public']['Enums']['test_mode'];
+          opens_at: string | null;
+          owner_id: string;
+          published_at: string | null;
+          results_released_at: string | null;
+          shuffle_options: boolean;
+          shuffle_questions: boolean;
+          solutions_visible: boolean;
+          status: Database['public']['Enums']['test_status'];
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answer_not_known_option?: boolean;
+          blank_penalty?: number;
+          category_id?: string | null;
+          closes_at?: string | null;
+          created_at?: string;
+          default_marks?: number;
+          default_negative?: number;
+          description?: string | null;
+          duration_minutes?: number | null;
+          evaluated_at?: string | null;
+          evaluated_by?: string | null;
+          evaluation_mode?: Database['public']['Enums']['evaluation_mode'];
+          evaluation_runs?: number;
+          id?: string;
+          instructions?: string | null;
+          late_entry_minutes?: number | null;
+          marking_preset?: string;
+          max_attempts?: number | null;
+          mode?: Database['public']['Enums']['test_mode'];
+          opens_at?: string | null;
+          owner_id: string;
+          published_at?: string | null;
+          results_released_at?: string | null;
+          shuffle_options?: boolean;
+          shuffle_questions?: boolean;
+          solutions_visible?: boolean;
+          status?: Database['public']['Enums']['test_status'];
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          answer_not_known_option?: boolean;
+          blank_penalty?: number;
+          category_id?: string | null;
+          closes_at?: string | null;
+          created_at?: string;
+          default_marks?: number;
+          default_negative?: number;
+          description?: string | null;
+          duration_minutes?: number | null;
+          evaluated_at?: string | null;
+          evaluated_by?: string | null;
+          evaluation_mode?: Database['public']['Enums']['evaluation_mode'];
+          evaluation_runs?: number;
+          id?: string;
+          instructions?: string | null;
+          late_entry_minutes?: number | null;
+          marking_preset?: string;
+          max_attempts?: number | null;
+          mode?: Database['public']['Enums']['test_mode'];
+          opens_at?: string | null;
+          owner_id?: string;
+          published_at?: string | null;
+          results_released_at?: string | null;
+          shuffle_options?: boolean;
+          shuffle_questions?: boolean;
+          solutions_visible?: boolean;
+          status?: Database['public']['Enums']['test_status'];
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tests_category_id_fkey';
+            columns: ['category_id'];
+            isOneToOne: false;
+            referencedRelation: 'exam_categories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tests_evaluated_by_fkey';
+            columns: ['evaluated_by'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tests_owner_id_fkey';
+            columns: ['owner_id'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       topics: {
         Row: {
           archived_at: string | null;
@@ -525,24 +859,52 @@ export type Database = {
         Returns: Json;
       };
       admin_upsert_people: { Args: { p_dry_run?: boolean; p_rows: Json }; Returns: Json };
+      clear_person_override: { Args: { p_person_id: string; p_test_id: string }; Returns: Json };
       create_question: { Args: { p_payload: Json }; Returns: Json };
+      create_test: { Args: { p_details: Json }; Returns: Json };
+      delete_test: { Args: { p_test_id: string }; Returns: Json };
       duplicate_question: { Args: { p_question_id: string }; Returns: Json };
+      duplicate_test: { Args: { p_test_id: string }; Returns: Json };
       get_question_for_edit: { Args: { p_question_id: string }; Returns: Json };
+      get_test: { Args: { p_test_id: string }; Returns: Json };
       import_questions: { Args: { p_dry_run?: boolean; p_options?: Json; p_rows: Json }; Returns: Json };
+      list_tests: { Args: { p_filters?: Json }; Returns: Json };
+      marking_presets: { Args: Record<PropertyKey, never>; Returns: Json };
       my_status: { Args: Record<PropertyKey, never>; Returns: Json };
+      pick_questions: { Args: { p_request: Json }; Returns: Json };
       ping: { Args: Record<PropertyKey, never>; Returns: Json };
+      preview_test: { Args: { p_test_id: string }; Returns: Json };
+      publish_test: { Args: { p_test_id: string }; Returns: Json };
+      save_test_draft: { Args: { p_draft: Json; p_test_id: string }; Returns: Json };
+      search_assignable_students: { Args: { p_q: string }; Returns: Json };
       search_questions: { Args: { p_filters?: Json; p_page?: number }; Returns: Json };
+      set_person_override: {
+        Args: { p_override: Json; p_person_id: string; p_test_id: string };
+        Returns: Json;
+      };
       set_question_archived: { Args: { p_archived: boolean; p_question_id: string }; Returns: Json };
+      set_test_archived: { Args: { p_archived: boolean; p_test_id: string }; Returns: Json };
+      set_test_assignments: {
+        Args: { p_batch_ids: Json; p_person_ids: Json; p_test_id: string };
+        Returns: Json;
+      };
+      test_assignees: { Args: { p_test_id: string }; Returns: Json };
+      test_publish_checklist: { Args: { p_test_id: string }; Returns: Json };
       update_my_profile: {
         Args: { p_full_name: string; p_phone: string; p_preferred_language: string };
         Returns: Json;
       };
+      update_published_test: { Args: { p_patch: Json; p_test_id: string }; Returns: Json };
       update_question: { Args: { p_payload: Json; p_question_id: string }; Returns: Json };
     };
     Enums: {
       app_role: 'admin' | 'teacher' | 'student';
+      evaluation_mode: 'teacher' | 'instant';
+      item_status: 'active' | 'dropped' | 'bonus';
       person_status: 'pending' | 'active' | 'disabled';
       question_type: 'single' | 'multiple' | 'numeric';
+      test_mode: 'exam' | 'practice';
+      test_status: 'draft' | 'published' | 'archived';
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -654,8 +1016,12 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ['admin', 'teacher', 'student'],
+      evaluation_mode: ['teacher', 'instant'],
+      item_status: ['active', 'dropped', 'bonus'],
       person_status: ['pending', 'active', 'disabled'],
       question_type: ['single', 'multiple', 'numeric'],
+      test_mode: ['exam', 'practice'],
+      test_status: ['draft', 'published', 'archived'],
     },
   },
 } as const;
