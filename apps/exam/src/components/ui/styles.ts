@@ -28,9 +28,11 @@ export function buttonClass(variant: ButtonVariant = 'default', size: ButtonSize
   return `${BUTTON_BASE} ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${extra}`.trim();
 }
 
-export const inputClass =
-  'min-h-10 w-full rounded-[8px] border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-4 ' +
+/** Inputs without a width, for small fixed-width boxes (marks, days): add w-16 etc. yourself. */
+export const inputBaseClass =
+  'min-h-10 rounded-[8px] border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-4 ' +
   'aria-invalid:border-bad';
+export const inputClass = `${inputBaseClass} w-full`;
 export const selectClass = `${inputClass} pr-8`;
 export const textareaClass = `${inputClass} py-2.5 leading-relaxed`;
 export const labelClass = 'mb-1.5 block text-[12.5px] font-semibold text-ink-2';

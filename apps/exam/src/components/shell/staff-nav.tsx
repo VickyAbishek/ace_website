@@ -9,8 +9,9 @@ const STAFF: Item[] = [
   { href: '/t', label: 'Dashboard' },
   { href: '/t/questions', label: 'Question bank' },
   { href: '/t/questions/import', label: 'Import questions' },
+  { href: '/t/tests', label: 'Tests' },
 ];
-// Tests and results join this list as their phases land (PLAN §9).
+// Results join this list when Phase 5 lands (PLAN §9).
 
 function NavLink({ item, active }: { item: Item; active: boolean }) {
   return (
