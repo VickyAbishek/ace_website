@@ -313,7 +313,7 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
               Show only rows that need attention
             </label>
           </div>
-          <section className={`${panelClass} overflow-x-auto`} aria-label="Rows" tabIndex={0}>
+          <section className={`${panelClass} relative overflow-x-auto`} aria-label="Rows" tabIndex={0}>
             <ReportTable
               rows={parsed.rows}
               lineNumbers={parsed.lineNumbers}

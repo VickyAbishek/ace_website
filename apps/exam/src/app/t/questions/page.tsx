@@ -150,7 +150,7 @@ export default async function QuestionBankPage({ searchParams }: { searchParams:
       {'error' in result ? (
         <Alert tone="err">{messageForCode(result.error)}</Alert>
       ) : (
-        <section className={`${panelClass} overflow-x-auto`} aria-label="Questions" tabIndex={0}>
+        <section className={`${panelClass} relative overflow-x-auto`} aria-label="Questions" tabIndex={0}>
           {result.rows.length === 0 ? (
             <p className="p-5 text-sm text-ink-3">
               {filtered

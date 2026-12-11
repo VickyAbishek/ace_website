@@ -79,7 +79,7 @@ export default async function BatchPage({ params }: Props) {
         {list.length === 0 ? (
           <p className="p-5 text-sm text-ink-3">No members yet. Add a teacher first, then the students.</p>
         ) : (
-          <div className="overflow-x-auto" role="region" aria-label="Batch members" tabIndex={0}>
+          <div className="relative overflow-x-auto" role="region" aria-label="Batch members" tabIndex={0}>
             <table className={tableClass}>
               <thead>
                 <tr>

@@ -103,7 +103,7 @@ export default async function PeoplePage({ searchParams }: Props) {
 
       <nav
         aria-label="People lists"
-        className="flex gap-0.5 overflow-x-auto overflow-y-hidden border-b border-line"
+        className="flex gap-0.5 relative overflow-x-auto overflow-y-hidden border-b border-line"
       >
         {TABS.map((t, i) => (
           <Link
@@ -158,7 +158,7 @@ export default async function PeoplePage({ searchParams }: Props) {
         </Alert>
       ) : null}
 
-      <section className={`${panelClass} overflow-x-auto`} aria-label="People" tabIndex={0}>
+      <section className={`${panelClass} relative overflow-x-auto`} aria-label="People" tabIndex={0}>
         {rows.length === 0 ? (
           <p className="p-5 text-sm text-ink-3">
             {q || batchFilter

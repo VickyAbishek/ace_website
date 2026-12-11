@@ -142,7 +142,7 @@ export default async function AuditPage({ searchParams }: Props) {
         </button>
       </form>
 
-      <section className={`${panelClass} overflow-x-auto`} aria-label="Audit entries" tabIndex={0}>
+      <section className={`${panelClass} relative overflow-x-auto`} aria-label="Audit entries" tabIndex={0}>
         {rows.length === 0 ? (
           <p className="p-5 text-sm text-ink-3">No entries match these filters.</p>
         ) : (
