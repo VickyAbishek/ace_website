@@ -15,13 +15,15 @@ select results_eq(
   $$ select p.proname::text collate "default" from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'EXECUTE') order by 1 $$,
   $$ values ('admin_anonymise'::text), ('admin_approve'), ('admin_reject'), ('admin_set_role'), ('admin_set_status'),
-            ('admin_upsert_people'), ('my_status'), ('ping'), ('update_my_profile') $$,
+            ('admin_upsert_people'), ('create_question'), ('duplicate_question'), ('get_question_for_edit'),
+            ('import_questions'), ('my_status'), ('ping'), ('search_questions'), ('set_question_archived'),
+            ('update_my_profile'), ('update_question') $$,
   'authenticated can execute exactly the reviewed public RPCs (add new ones here deliberately)');
 
 select results_eq(
   $$ select p.proname::text collate "default" from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'private' and has_function_privilege('authenticated', p.oid, 'EXECUTE') order by 1 $$,
-  $$ values ('is_admin'::text), ('is_staff'), ('me'), ('my_batch_ids'), ('my_role'), ('shares_batch') $$,
+  $$ values ('can_view_media'::text), ('is_admin'), ('is_staff'), ('me'), ('my_batch_ids'), ('my_role'), ('shares_batch') $$,
   'authenticated can execute only the policy helpers in private');
 
 select is_empty(

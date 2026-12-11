@@ -61,3 +61,28 @@ insert into public.topics (subject_id, name) values
   ('00000000-0000-4000-c000-0000000000c1', 'Percentages'),
   ('00000000-0000-4000-c000-0000000000c1', 'Time and work'),
   ('00000000-0000-4000-c000-0000000000c2', 'Grammar');
+
+-- 5. Questions (Phase 2), written through the same path as the RPCs so keys and versions are consistent.
+--    t1 owns a bilingual single-correct and a numeric question; t2 owns a multiple-correct one.
+select private.insert_question(private.normalise_question(q.payload), q.owner)
+  from (values
+    ('00000000-0000-4000-a000-000000000011'::uuid, jsonb_build_object(
+      'type', 'single', 'subject_id', '00000000-0000-4000-c000-0000000000c1', 'difficulty', 2, 'tags', jsonb_build_array('Seed'),
+      'category_ids', (select jsonb_agg(id) from public.exam_categories where name = 'TNPSC Group 4'),
+      'stem', 'What is 20% of 150?', 'stem_ta', '150 இல் 20% என்ன?',
+      'explanation', '$0.2 \times 150 = 30$', 'explanation_ta', '$0.2 \times 150 = 30$',
+      'options', jsonb_build_array(
+        jsonb_build_object('text', '20', 'text_ta', '20'), jsonb_build_object('text', '30', 'text_ta', '30', 'correct', true),
+        jsonb_build_object('text', '35', 'text_ta', '35'), jsonb_build_object('text', '45', 'text_ta', '45')))),
+    ('00000000-0000-4000-a000-000000000011'::uuid, jsonb_build_object(
+      'type', 'numeric', 'subject_id', '00000000-0000-4000-c000-0000000000c1', 'difficulty', 3,
+      'stem', 'A can finish a job in 6 days and B in 3 days. In how many days do they finish it together?',
+      'numeric_min', 2, 'numeric_max', 2)),
+    ('00000000-0000-4000-a000-000000000012'::uuid, jsonb_build_object(
+      'type', 'multiple', 'subject_id', '00000000-0000-4000-c000-0000000000c2',
+      'category_ids', (select jsonb_agg(id) from public.exam_categories where name in ('TNPSC Group 4', 'TNPSC Group 2')),
+      'stem', 'Which of these are vowels (உயிர் எழுத்து)?',
+      'options', jsonb_build_array(
+        jsonb_build_object('text', 'அ', 'correct', true), jsonb_build_object('text', 'க'),
+        jsonb_build_object('text', 'இ', 'correct', true))))
+  ) as q(owner, payload);
