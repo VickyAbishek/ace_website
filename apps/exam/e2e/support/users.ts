@@ -5,6 +5,7 @@ export const PASSWORD = 'local-e2e-password';
 export const USERS = {
   admin: 'admin.a@example.com',
   teacher: 'teacher.t1@example.com',
+  teacher2: 'teacher.t2@example.com',
   student: 'student.s1@example.com',
   pending: 'pending.p1@example.com',
   disabled: 'disabled.d1@example.com',

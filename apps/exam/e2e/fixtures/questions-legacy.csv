@@ -1,0 +1,5 @@
+question_text_english,question_text_tamil,option_a_english,option_a_tamil,option_b_english,option_b_tamil,option_c_english,option_c_tamil,correct_option,subject_name
+Who wrote Thirukkural?,திருக்குறளை எழுதியவர் யார்?,Kambar,கம்பர்,Thiruvalluvar,திருவள்ளுவர்,Avvaiyar,ஔவையார்,B,General Tamil
+"What is 10% of 50, in rupees?",,5,,10,,15,,A,Maths
+Which number is prime?,,9,,11,,15,,"A;B",Maths
+What is 20% of 150?,,20,,30,,35,,B,Maths
