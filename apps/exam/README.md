@@ -36,6 +36,17 @@ Online tests for ACE students, at `exam.acegroupofinstitute.in`. Next.js 16 + Su
   private `question-media` bucket (≤ 1 MB, shrunk in the browser) and inserts `![image](media:<uuid>.webp)`.
 - Answer keys live in `private.question_keys`; only `get_question_for_edit` (staff, audited) returns them.
 
+## Test builder (Phase 3)
+
+- Teachers and admins: `/t/tests` (list), `/t/tests/new`, then the five builder steps at `/t/tests/<id>?step=…`, and
+  `/t/tests/<id>/preview` (the paper as a student sees it, without answers).
+- Seeded tests (`supabase/seed.sql`): T-DRAFT, T-UPCOMING (SSC), T-OPEN (B1 and s4), T-TNPSC, T-PRACTICE, all owned by t1,
+  and T-B2 owned by t2. Twelve "Seed sum n" questions feed smart pick.
+- Publishing freezes questions, versions and marks (database triggers, not just the UI). After that only the title,
+  instructions, a later closing time, marking mode (until someone starts), solutions visibility, extra batches or
+  students, and per-student exceptions can change; anything else means Duplicate.
+- Times are entered and shown in IST whatever the device's time zone.
+
 ## Deploying
 
 Vercel project `ace-exam`, root directory `apps/exam`. Preview deployments use the staging Supabase project; production uses prod.
