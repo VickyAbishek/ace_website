@@ -3,10 +3,15 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(10);
 
--- The private schema exists and the API roles cannot use it.
+-- The private schema exists and anon cannot use it.
 select has_schema('private');
 select ok(not has_schema_privilege('anon', 'private', 'USAGE'), 'anon cannot use the private schema');
-select ok(not has_schema_privilege('authenticated', 'private', 'USAGE'), 'authenticated cannot use the private schema');
+-- authenticated has USAGE only so RLS policies can call the private.* helpers (PLAN §6.5); it gets no table there.
+select is_empty(
+  $$ select table_name::text from information_schema.role_table_grants
+      where grantee in ('anon', 'authenticated') and table_schema = 'private' $$,
+  'the API roles have no privileges on any table in private'
+);
 
 -- Every table in public has row-level security on. Stays true as tables are added.
 select is_empty(
