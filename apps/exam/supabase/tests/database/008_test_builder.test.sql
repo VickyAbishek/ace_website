@@ -291,7 +291,7 @@ select is(tests.error_code(format($$ update public.tests set default_negative = 
   'TEST_LOCKED', 'TST-02: or change the marking scheme');
 select is(tests.error_code(format($$ update public.tests set status = 'draft' where id = %L $$, (select v from ids where k = 'ready'))),
   'TEST_LOCKED', 'a published test never returns to draft');
-select is(tests.error_code($$ truncate public.test_items $$), 'TEST_LOCKED', 'TST-02: or truncate items');
+select isnt(tests.error_code($$ truncate public.test_items $$), null, 'TST-02: or truncate items (the lock trigger, or since Phase 4 the answers that reference them)');
 
 -- ------------------------------------------------------------ versions: used in a published test → new version (QB-04 seam)
 select tests.authenticate_as('teacher.t1@example.com');

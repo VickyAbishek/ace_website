@@ -20,7 +20,9 @@ select results_eq(
             ('import_questions'), ('list_tests'), ('marking_presets'), ('my_status'), ('pick_questions'), ('ping'),
             ('preview_test'), ('publish_test'), ('save_test_draft'), ('search_assignable_students'), ('search_questions'),
             ('set_person_override'), ('set_question_archived'), ('set_test_archived'), ('set_test_assignments'),
-            ('test_assignees'), ('test_publish_checklist'), ('update_my_profile'), ('update_published_test'), ('update_question') $$,
+            ('student_dashboard'), ('student_get_paper'), ('student_get_result'), ('student_log_events'),
+            ('student_resume_attempt'), ('student_save_answers'), ('student_start_or_resume'), ('student_submit'),
+            ('student_test_overview'), ('test_assignees'), ('test_publish_checklist'), ('update_my_profile'), ('update_published_test'), ('update_question') $$,
   'authenticated can execute exactly the reviewed public RPCs (add new ones here deliberately)');
 
 select results_eq(

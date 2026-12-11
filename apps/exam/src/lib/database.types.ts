@@ -3,6 +3,173 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      attempt_answers: {
+        Row: {
+          attempt_id: string;
+          is_correct: boolean | null;
+          marked_for_review: boolean;
+          marks_awarded: number | null;
+          not_known: boolean;
+          numeric_value: number | null;
+          saved_at: string;
+          selected_option_ids: string[] | null;
+          test_item_id: string;
+          time_spent_ms: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt_id: string;
+          is_correct?: boolean | null;
+          marked_for_review?: boolean;
+          marks_awarded?: number | null;
+          not_known?: boolean;
+          numeric_value?: number | null;
+          saved_at?: string;
+          selected_option_ids?: string[] | null;
+          test_item_id: string;
+          time_spent_ms?: number;
+        };
+        Update: {
+          attempt_id?: string;
+          is_correct?: boolean | null;
+          marked_for_review?: boolean;
+          marks_awarded?: number | null;
+          not_known?: boolean;
+          numeric_value?: number | null;
+          saved_at?: string;
+          selected_option_ids?: string[] | null;
+          test_item_id?: string;
+          time_spent_ms?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'attempt_answers_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'attempts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attempt_answers_test_item_id_fkey';
+            columns: ['test_item_id'];
+            isOneToOne: false;
+            referencedRelation: 'test_items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      attempt_events: {
+        Row: {
+          at: string;
+          attempt_id: string;
+          id: number;
+          kind: string;
+          meta: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          at?: string;
+          attempt_id: string;
+          id?: never;
+          kind: string;
+          meta?: NonNullable<Json>;
+        };
+        Update: {
+          at?: string;
+          attempt_id?: string;
+          id?: never;
+          kind?: string;
+          meta?: NonNullable<Json>;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'attempt_events_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'attempts';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      attempts: {
+        Row: {
+          attempt_no: number;
+          deadline_at: string | null;
+          graded_at: string | null;
+          id: string;
+          item_order: string[];
+          max_score: number | null;
+          n_correct: number | null;
+          n_unanswered: number | null;
+          n_wrong: number | null;
+          option_order: NonNullable<Json>;
+          person_id: string;
+          score: number | null;
+          session_nonce: string;
+          source: string;
+          started_at: string;
+          status: Database['public']['Enums']['attempt_status'];
+          submitted_at: string | null;
+          test_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt_no: number;
+          deadline_at?: string | null;
+          graded_at?: string | null;
+          id?: string;
+          item_order: string[];
+          max_score?: number | null;
+          n_correct?: number | null;
+          n_unanswered?: number | null;
+          n_wrong?: number | null;
+          option_order?: NonNullable<Json>;
+          person_id: string;
+          score?: number | null;
+          session_nonce?: string;
+          source?: string;
+          started_at?: string;
+          status?: Database['public']['Enums']['attempt_status'];
+          submitted_at?: string | null;
+          test_id: string;
+        };
+        Update: {
+          attempt_no?: number;
+          deadline_at?: string | null;
+          graded_at?: string | null;
+          id?: string;
+          item_order?: string[];
+          max_score?: number | null;
+          n_correct?: number | null;
+          n_unanswered?: number | null;
+          n_wrong?: number | null;
+          option_order?: NonNullable<Json>;
+          person_id?: string;
+          score?: number | null;
+          session_nonce?: string;
+          source?: string;
+          started_at?: string;
+          status?: Database['public']['Enums']['attempt_status'];
+          submitted_at?: string | null;
+          test_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'attempts_person_id_fkey';
+            columns: ['person_id'];
+            isOneToOne: false;
+            referencedRelation: 'people';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'attempts_test_id_fkey';
+            columns: ['test_id'];
+            isOneToOne: false;
+            referencedRelation: 'tests';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       audit_log: {
         Row: {
           action: string;
@@ -888,6 +1055,18 @@ export type Database = {
         Args: { p_batch_ids: Json; p_person_ids: Json; p_test_id: string };
         Returns: Json;
       };
+      student_dashboard: { Args: Record<PropertyKey, never>; Returns: Json };
+      student_get_paper: { Args: { p_attempt_id: string; p_nonce: string }; Returns: Json };
+      student_get_result: { Args: { p_attempt_id: string }; Returns: Json };
+      student_log_events: { Args: { p_attempt_id: string; p_events: Json; p_nonce: string }; Returns: Json };
+      student_resume_attempt: { Args: { p_attempt_id: string }; Returns: Json };
+      student_save_answers: {
+        Args: { p_answers: Json; p_attempt_id: string; p_nonce: string };
+        Returns: Json;
+      };
+      student_start_or_resume: { Args: { p_test_id: string }; Returns: Json };
+      student_submit: { Args: { p_attempt_id: string; p_nonce: string }; Returns: Json };
+      student_test_overview: { Args: { p_test_id: string }; Returns: Json };
       test_assignees: { Args: { p_test_id: string }; Returns: Json };
       test_publish_checklist: { Args: { p_test_id: string }; Returns: Json };
       update_my_profile: {
@@ -899,6 +1078,7 @@ export type Database = {
     };
     Enums: {
       app_role: 'admin' | 'teacher' | 'student';
+      attempt_status: 'in_progress' | 'submitted' | 'auto_submitted';
       evaluation_mode: 'teacher' | 'instant';
       item_status: 'active' | 'dropped' | 'bonus';
       person_status: 'pending' | 'active' | 'disabled';
@@ -1016,6 +1196,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ['admin', 'teacher', 'student'],
+      attempt_status: ['in_progress', 'submitted', 'auto_submitted'],
       evaluation_mode: ['teacher', 'instant'],
       item_status: ['active', 'dropped', 'bonus'],
       person_status: ['pending', 'active', 'disabled'],
