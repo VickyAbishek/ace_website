@@ -1,6 +1,9 @@
 import { redirect } from 'next/navigation';
+import { homePathFor } from '@/lib/auth/routes';
+import { getMe } from '@/lib/auth/session';
 
-// Phase 1 routes signed-in people to /s, /t or /a by role; until then, start at sign-in.
-export default function Home() {
-  redirect('/login');
+/** Send each person to where they belong: sign-in, their role's home, or the pending/disabled page. */
+export default async function Home() {
+  const me = await getMe();
+  redirect(me ? homePathFor(me) : '/login');
 }

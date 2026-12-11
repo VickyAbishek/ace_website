@@ -1,7 +1,10 @@
 import Image from 'next/image';
 import logo from '@ace/ui/brand/logo.png';
 
-/** The ACE Institutes lockup: logo, condensed "ACE", red rule, "INSTITUTES" (mockup v3). */
+/**
+ * The ACE Institutes lockup: logo, condensed "ACE", red rule, "INSTITUTES" (mockup v3).
+ * Its accessible name is its visible text ("ACE INSTITUTES Exams"), so a link around it needs no aria-label.
+ */
 export function Lockup({ product }: { product?: string }) {
   return (
     <span className="inline-flex items-center gap-2.5 text-ink">
@@ -13,7 +16,6 @@ export function Lockup({ product }: { product?: string }) {
       {product ? (
         <span className="ml-2 border-l border-line pl-3 text-[15px] font-medium text-ink-3">{product}</span>
       ) : null}
-      <span className="sr-only">ACE Institutes{product ? ` ${product}` : ''}</span>
     </span>
   );
 }

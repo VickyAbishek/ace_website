@@ -28,6 +28,8 @@
   --color-flag-50: var(--ace-flag-50);
   --color-bad: var(--ace-bad);
   --color-bad-50: var(--ace-bad-50);
+  --color-info: var(--ace-info);
+  --color-info-50: var(--ace-info-50);
 
   --font-sans: var(--ace-font-sans);
   --font-serif: var(--ace-font-serif);
@@ -49,5 +51,49 @@
     outline: none;
     box-shadow: var(--ace-focus-ring);
     border-radius: 6px;
+  }
+}
+
+/* Sign-in art: one moment on arrival, the pencil comes in, shades an answer and lifts away (mockup v3). */
+@media (prefers-reduced-motion: no-preference) {
+  .sg-pencil {
+    animation: sg-pencil 2s 0.35s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+  .sg-fill {
+    animation: sg-fill 0.75s 0.95s ease-in both;
+  }
+}
+@keyframes sg-pencil {
+  0% {
+    transform: translate(70px, 0);
+  }
+  24% {
+    transform: translate(0, 0);
+  }
+  34% {
+    transform: translate(2px, -3px);
+  }
+  44% {
+    transform: translate(-1px, 3px);
+  }
+  54% {
+    transform: translate(2px, -3px);
+  }
+  64% {
+    transform: translate(-1px, 3px);
+  }
+  74% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(26px, -18px);
+  }
+}
+@keyframes sg-fill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
