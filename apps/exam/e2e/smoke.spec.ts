@@ -9,7 +9,7 @@ test.describe('Phase 0 shell', () => {
 
     await page.goto('/login');
     await expect(page.getByRole('heading', { level: 1, name: 'Sign in to your tests' })).toBeVisible();
-    await expect(page.getByText('ACE Institutes Exams', { exact: true })).toBeAttached();
+    await expect(page.getByText('INSTITUTES', { exact: true })).toBeVisible();
     expect(errors, 'CSP violations or runtime errors').toEqual([]);
   });
 
