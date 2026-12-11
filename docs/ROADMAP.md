@@ -11,7 +11,7 @@ Plan: `exam-platform/PLAN.md` · Tests: `exam-platform/TEST-PLAN.md` · Mockup: 
 - [x] Gate 0b: owner approves the HTML mockup (v3, 2026-12-10, DECISIONS D16)
 - [x] Repo and domains settled: this repo holds both apps; `www` = website, `exam.` = exam platform (DECISIONS D15)
 - [~] Phase 0: Monorepo, tooling, CI, Supabase local, Vercel deploy skeleton (done locally 2026-12-10: unit, pgTAP and E2E green on the local stack; first CI run waits for the push; Vercel and hosted Supabase deferred, see below)
-- [ ] Phase 1: Auth (Google), people and roles, batches, admin user management, audit log
+- [~] Phase 1: Auth (Google), people and roles, batches, admin user management, audit log (done locally 2026-12-11: pgTAP 113, unit 90, E2E 47 green; open: the supabase-js SEC suite, an admin_anonymise button, a real Google login in UAT)
 - [ ] Phase 2: Question bank (CRUD, versions, taxonomy, maths, images, CSV/XLSX import)
 - [ ] Phase 3: Test builder, scheduling, assignment, student preview, publish lock
 - [ ] Phase 4: Test taking (start/resume, timer, autosave, offline queue, submit, auto-submit)
@@ -46,4 +46,10 @@ Record any change to a plan here: date · phase · what changed · why.
 - 2026-12-10 · Phase 0 · `pnpm check` = lint + typecheck + unit tests; `pnpm check:full` adds pgTAP and E2E (they need Docker). · Lets `check` run on any machine before a commit; CI runs everything.
 - 2026-12-10 · Phase 0 · shadcn/ui and `supabase-test-helpers` move to Phase 1, with the first real components and the first users. · Nothing in Phase 0 uses them, and shadcn's init rewrites the theme, which is better done once the tokens are in place.
 - 2026-12-10 · Phase 0 · A first migration makes new tables and functions closed by default and creates the `private` schema; a pgTAP test guards it. · Fail closed from the first table.
+- 2026-12-11 · Phase 1 · No shadcn/ui: controls are small brand components on native elements (`<dialog>`, `<select>`, buttons) in `src/components/ui`. · DECISIONS D17.
+- 2026-12-11 · Phase 1 · pgTAP helpers are our own trimmed copy of basejump's `supabase-test-helpers` (`supabase/seeds/test_helpers.sql`, loaded on `db reset`), not the dbdev package. · No network install in CI, and production never gets the `tests` schema.
+- 2026-12-11 · Phase 1 · `authenticated` has USAGE on `private` (only the policy helpers are executable; no table grants). The baseline test was changed to check exactly that. · RLS policies run as the caller and must call `private.me()` and friends (PLAN §6.5).
+- 2026-12-11 · Phase 1 · A sign-in links to a people row only once its email is verified. · Security review: an unconfirmed email signup must not claim a pre-registered person.
+- 2026-12-11 · Phase 1 · CSV upsert creates students and teachers only, adds batches without removing any, and never changes an existing person's role or status. Admins are made on the People page. · The last-admin and self-change guards stay in one place.
+- 2026-12-11 · Phase 1 · Rejecting someone disables them with the admin's message; approving them later clears it. · The disabled page already shows the reason (ADM-16).
 - 2026-12-10 · Phases 0–3 · Owner's call: build several phases locally first; set up Vercel, hosted Supabase (staging/prod) and Google OAuth later, before the first staging test. · Faster iteration; infra is configured once the app is worth deploying. Phase acceptance meanwhile = local + CI green.

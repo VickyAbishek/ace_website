@@ -88,3 +88,10 @@ Two screen-only adjustments: darker reds (`#D93A2B`, `#C8321F`) wherever small t
 ### D16 · 2026-12-10 · Exam mockup v3 approved as the build reference
 The owner approved `docs/exam-platform/mockup.html`: the branded v3, with the Countdown dashboard and the exam-desk sign-in. Each screen fills
 the window, and a floating arrow steps through them. Phases 1 to 6 build their screens to match it.
+
+### D17 · 2026-12-11 · Exam UI uses native elements and brand recipes, not shadcn/ui
+Phase 1 builds its controls as a few small components in `apps/exam/src/components/ui` (button and chip class recipes, a `<dialog>` modal,
+a pending-aware submit button) on top of the `@ace/ui` tokens. Native `<dialog>` and `<select>` give focus trapping, Escape and keyboard
+use for free, so there is no Radix dependency, and the look is the approved mockup's rather than shadcn's restyled defaults.
+Revisit if a later phase needs a complex widget (combobox, date range) that native elements cannot do well.
+
