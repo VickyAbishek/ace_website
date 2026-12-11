@@ -27,12 +27,14 @@ begin
 end $$;
 
 -- Create an auth user (fires the link trigger) and return its id. Call as superuser.
-create or replace function tests.create_auth_user(p_email text, p_full_name text default null) returns uuid
-language plpgsql as $$
+-- Google sign-ins arrive with a verified email; pass p_verified => false to model an unconfirmed signup.
+create or replace function tests.create_auth_user(p_email text, p_full_name text default null, p_verified boolean default true)
+returns uuid language plpgsql as $$
 declare v_id uuid := gen_random_uuid();
 begin
-  insert into auth.users (instance_id, id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+  insert into auth.users (instance_id, id, aud, role, email, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
   values ('00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', p_email,
+          case when p_verified then now() end,
           '{"provider":"google","providers":["google"]}',
           case when p_full_name is null then '{}'::jsonb else jsonb_build_object('full_name', p_full_name) end,
           now(), now());

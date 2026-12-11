@@ -1,7 +1,7 @@
 -- Linking a Google sign-in to a person (PLAN §7; TEST-PLAN AUTH-01..05).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(15);
 
 -- AUTH-01: a pre-registered person is linked on first login, and the login is recorded.
 select tests.create_auth_user('prereg.r1@example.com', 'Ravi From Google');
@@ -40,6 +40,16 @@ update public.people set last_login_at = now() - interval '1 day' where email = 
 update auth.users set last_sign_in_at = now() where email = 'student.s2@example.com';
 select ok((select last_login_at > now() - interval '1 minute' from public.people where email = 'student.s2@example.com'),
           'a new sign-in refreshes last_login_at');
+
+-- An unverified email links nothing until it is confirmed (security review).
+insert into public.people (email, full_name, status) values ('unverified@example.com', 'Unverified', 'active');
+select tests.create_auth_user('unverified@example.com', 'Claimant', p_verified => false);
+select is((select auth_user_id from public.people where email = 'unverified@example.com'), null,
+          'an unverified email does not claim a pre-registered row');
+select is((select count(*)::int from public.people where email = 'unverified@example.com'), 1, 'and creates no row');
+update auth.users set email_confirmed_at = now() where email = 'unverified@example.com';
+select isnt((select auth_user_id from public.people where email = 'unverified@example.com'), null,
+            'confirming the email links it');
 
 -- AUTH-05: the trigger never blocks sign-in, even when it fails internally.
 alter table public.people add constraint __force_fail check (email::text <> 'broken@example.com') not valid;
