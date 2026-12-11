@@ -47,6 +47,17 @@ Online tests for ACE students, at `exam.acegroupofinstitute.in`. Next.js 16 + Su
   students, and per-student exceptions can change; anything else means Duplicate.
 - Times are entered and shown in IST whatever the device's time zone.
 
+## Taking a test (Phase 4)
+
+- Students: `/s` (dashboard), `/s/tests/<id>` (instructions and Start), `/s/attempt/<attempt id>` (the exam screen),
+  `/s/results/<attempt id>` (submitted; scores arrive with Phase 5).
+- Answers are kept in the browser (IndexedDB) and sent in batches; the pill in the header shows Saved, Saving… or
+  "Offline · N answers waiting". The timer runs from the server's clock, and the attempt is submitted at zero, on the
+  device and again by the database (`finalize-expired-attempts`, every minute, via pg_cron).
+- Opening the attempt in another tab or device moves it there; the first one shows "Opened elsewhere".
+- Sign in locally as `student.s1@example.com` / `local-e2e-password` and use T-OPEN or T-TNPSC (one attempt each; run
+  `pnpm db:reset` to try again). E2E builds a fresh test per flow (`e2e/support/api.ts`).
+
 ## Deploying
 
 Vercel project `ace-exam`, root directory `apps/exam`. Preview deployments use the staging Supabase project; production uses prod.

@@ -239,7 +239,7 @@ Use a real student JWT with supabase-js and call the API exactly as an attacker 
   or `rpc` against any `private.*` name → `FORBIDDEN` or not found.
 - SEC-18 **No grading code in the client:** after `next build`, grep `.next/static` for canary strings and for the grading SQL function names → none.
   (A JavaScript lint rule also forbids any scoring helper in `src/`.)
-- SEC-19 **Paper minimality:** the JSON keys returned by `student_get_paper` equal exactly the allow-list `{sections, items, id, stem, stem_ta, options[{id,text,text_ta}], media, marks, negative_marks, section_id, saved, not_known, answer_not_known_option, blank_penalty}`.
+- SEC-19 **Paper minimality:** the JSON returned by `student_get_paper` has exactly these keys: top level `{test, attempt, sections, items, saved, server_now}`; each item `{id, section_id, type, stem, stem_ta, options, media, marks, negative_marks}`; each option `{id, text, text_ta}`. Option E ("Answer not known") is `test.answer_not_known_option` plus a `not_known` flag on the saved answer, never an option row. No key, explanation, grading or classification field appears anywhere in the response.
   Any extra key fails the test, so new columns cannot leak by accident.
 - SEC-20: CI query: every table in `public` and `private` has `relrowsecurity = true`, and no policy uses `USING (true)` for `authenticated` on a content table. The build fails otherwise (the 2025 app shipped with RLS disabled).
 - SEC-21: gitleaks runs on every push and as a pre-commit hook; no `.env*` file except `*.example` is tracked; the app source contains no reference to a secret/service-role key.
