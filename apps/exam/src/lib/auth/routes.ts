@@ -50,6 +50,8 @@ export function safeNextPath(next: string | null | undefined): string | null {
   }
   if (url.origin !== base) return null;
   const path = url.pathname + url.search + url.hash;
+  // Dot segments can normalise into a protocol-relative path ('/.//evil.example' → '//evil.example'): check the output too.
+  if (!path.startsWith('/') || path.startsWith('//') || path.startsWith('/\\')) return null;
   if (path === '/login' || path.startsWith('/login?') || path.startsWith('/auth/')) return null;
   return path;
 }

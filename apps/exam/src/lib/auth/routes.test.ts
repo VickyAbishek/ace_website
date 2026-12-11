@@ -75,6 +75,9 @@ describe('safeNextPath', () => {
     '/login',
     '/auth/callback',
     '/a/../auth/callback', // normalised before the check
+    '/.//evil.example', // normalises to //evil.example
+    '/a/..//evil.example',
+    '/./\\evil.example',
   ])('drops an unsafe or pointless target: %s', (p) => {
     expect(safeNextPath(p)).toBeNull();
   });
