@@ -6,6 +6,7 @@ import { messageForAttemptCode } from '@/lib/attempt/errors';
 import { loadDashboard, type StudentTest } from '@/lib/attempt/queries';
 import { requireArea } from '@/lib/auth/session';
 import { formatDateTime } from '@/lib/format';
+import { formatScore } from '@/lib/results/format';
 import { describeRules, describeWindow } from './describe';
 
 export const metadata: Metadata = { title: 'My tests' };
@@ -68,7 +69,7 @@ export default async function StudentHome() {
       </section>
 
       {done.length ? (
-        <section className={`${panelClass} relative overflow-x-auto`} aria-labelledby="done-h">
+        <section className={`${panelClass} relative overflow-x-auto`} aria-labelledby="done-h" tabIndex={0}>
           <h2 id="done-h" className="p-[18px] pb-2 text-base font-semibold">
             Completed
           </h2>
@@ -90,7 +91,13 @@ export default async function StudentHome() {
                   </td>
                   <td>
                     <Link href={`/s/results/${t.last_attempt_id}`} className="text-sm">
-                      Awaiting results
+                      {t.last_result ? (
+                        <span className="font-semibold tabular-nums">
+                          {formatScore(t.last_result.score)} / {formatScore(t.last_result.max_score)}
+                        </span>
+                      ) : (
+                        'Awaiting results'
+                      )}
                     </Link>
                   </td>
                 </tr>
