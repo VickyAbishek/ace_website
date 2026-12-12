@@ -50,13 +50,26 @@ Online tests for ACE students, at `exam.acegroupofinstitute.in`. Next.js 16 + Su
 ## Taking a test (Phase 4)
 
 - Students: `/s` (dashboard), `/s/tests/<id>` (instructions and Start), `/s/attempt/<attempt id>` (the exam screen),
-  `/s/results/<attempt id>` (submitted; scores arrive with Phase 5).
+  `/s/results/<attempt id>` ("Awaiting results" until the test is evaluated and released).
 - Answers are kept in the browser (IndexedDB) and sent in batches; the pill in the header shows Saved, Saving… or
   "Offline · N answers waiting". The timer runs from the server's clock, and the attempt is submitted at zero, on the
   device and again by the database (`finalize-expired-attempts`, every minute, via pg_cron).
 - Opening the attempt in another tab or device moves it there; the first one shows "Opened elsewhere".
 - Sign in locally as `student.s1@example.com` / `local-e2e-password` and use T-OPEN or T-TNPSC (one attempt each; run
   `pnpm db:reset` to try again). E2E builds a fresh test per flow (`e2e/support/api.ts`).
+
+## Evaluation and results (Phase 5)
+
+- Staff: `/t/tests/<id>/evaluate` (Closed → Evaluated → Released), `/t/results` (every published test by phase), and
+  the dashboard's "Needs your action" queue (evaluate, re-evaluate, release).
+- Evaluation opens once nobody can still write: the window, every exception's extra time and any reopened attempt
+  have closed. Instant-mode tests are marked on submit and can be re-run after a key fix.
+- Fixing a key changes this test only. Drop removes a question from everyone's score and the total; bonus gives
+  everyone full marks. Each of these, and reopening an attempt, needs a reason, is audited, and asks for a re-run
+  before release.
+- Students see score, rank and sections once results are released (or straight away in instant mode), and the
+  answers and explanations only when solutions are on and the last student's time is up.
+- Seed: T-CLOSED (to evaluate), T-EVALUATED (to release), T-RELEASED (s1 sees 5.5 / 8, 1st of 2), T-INSTANT.
 
 ## Deploying
 
