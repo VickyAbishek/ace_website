@@ -69,6 +69,8 @@ export async function freshTest(opts: {
   durationMinutes?: number;
   answerNotKnown?: boolean;
   sections?: number;
+  /** Close the window this many seconds after it opens (default: 3 hours), for flows that evaluate. */
+  closesInSeconds?: number;
   /** Put the bank question whose text matches this first (lowest Q-number wins), e.g. the bilingual seed question. */
   include?: string;
 }): Promise<FreshTest> {
@@ -105,7 +107,9 @@ export async function freshTest(opts: {
     p_draft: {
       duration_minutes: opts.durationMinutes ?? 30,
       opens_at: opensAt.toISOString(),
-      closes_at: new Date(Date.now() + 3 * 3600_000).toISOString(),
+      closes_at: new Date(
+        opts.closesInSeconds ? opensAt.getTime() + opts.closesInSeconds * 1000 : Date.now() + 3 * 3600_000,
+      ).toISOString(),
       shuffle_options: false,
       ...(opts.answerNotKnown
         ? {
@@ -155,4 +159,40 @@ export async function select<T = Record<string, unknown>>(
   });
   if (!res.ok) throw new Error(`select ${table}: ${res.status}`);
   return (await res.json()) as T[];
+}
+
+/**
+ * Write and submit an attempt through the API as the student would: `pick(item, index)` returns the option to
+ * choose (null leaves it blank). Returns the attempt id.
+ */
+export async function writeAttempt(
+  role: SeededRole,
+  testId: string,
+  pick: (item: { id: string; options: { id: string }[] }, index: number) => string | null,
+): Promise<string> {
+  const started = await rpc<{ attempt_id: string; nonce: string }>(role, 'student_start_or_resume', {
+    p_test_id: testId,
+  });
+  const paper = await rpc<{ items: { id: string; options: { id: string }[] }[] }>(role, 'student_get_paper', {
+    p_attempt_id: started.attempt_id,
+    p_nonce: started.nonce,
+  });
+  const answers = paper.items.map((item, i) => {
+    const choice = pick(item, i);
+    return {
+      item_id: item.id,
+      selected: choice ? [choice] : null,
+      numeric: null,
+      not_known: false,
+      marked: false,
+      time_ms: 1000,
+    };
+  });
+  await rpc(role, 'student_save_answers', {
+    p_attempt_id: started.attempt_id,
+    p_nonce: started.nonce,
+    p_answers: answers,
+  });
+  await rpc(role, 'student_submit', { p_attempt_id: started.attempt_id, p_nonce: started.nonce });
+  return started.attempt_id;
 }
