@@ -87,13 +87,13 @@ select throws_ok($$ select public.create_test('{"title":"x"}') $$, '42501', null
 
 -- ------------------------------------------------------------ who reads what (§3: own/teaches; admin all)
 select tests.authenticate_as('teacher.t1@example.com');
-select is((select count(*)::int from public.tests), 5, 't1 reads the five tests they own, not t2''s');
+select is((select count(*)::int from public.tests), 9, 't1 reads the nine tests they own, not t2''s');
 select tests.authenticate_as('teacher.t2@example.com');
 select is((select array_agg(title) from public.tests), array['T-B2 SSC warm-up'], 't2 reads only their own test');
 select is(tests.error_code(format($$ select public.save_test_draft(%L, '{"title":"hijack"}') $$, tests.t('e1'))), 'NOT_FOUND',
   'TST-04: t2 cannot edit (or even see) t1''s draft');
 select tests.authenticate_as('admin.a@example.com');
-select is((select count(*)::int from public.tests), 6, 'an admin reads every test');
+select is((select count(*)::int from public.tests), 10, 'an admin reads every test');
 
 -- TST-04 with a test t1 can see but not edit: t2's draft assigned to t1's batch B1.
 select tests.authenticate_as('teacher.t2@example.com');

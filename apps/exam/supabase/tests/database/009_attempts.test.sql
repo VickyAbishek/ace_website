@@ -26,7 +26,7 @@ begin
          'closes_at', now() + interval '2 hours', 'max_attempts', 1, 'marking_preset', 'none', 'default_marks', 1,
          'default_negative', 0, 'answer_not_known_option', false, 'blank_penalty', 0, 'evaluation_mode', 'teacher',
          'shuffle_questions', false, 'shuffle_options', true, 'solutions_visible', true, 'evaluation_runs', 0,
-         'created_at', now(), 'updated_at', now()) || p);
+         'needs_reevaluation', false, 'created_at', now(), 'updated_at', now()) || p);
   insert into public.tests select r.*;
   insert into public.test_sections (id, test_id, title, position) values (s, v, 'Section 1', 1);
   insert into public.test_items (test_id, section_id, position, question_id, question_version_id, marks, negative_marks)
@@ -135,7 +135,8 @@ select tests.authenticate_as('student.s1@example.com');
 select tests.put('dash', public.student_dashboard());
 select is((select array_agg(x ->> 'title' order by x ->> 'title') from jsonb_array_elements(tests.get('dash') -> 'tests') x
             where x ->> 'title' like 'T-%'),
-  array['T-OPEN Live mock', 'T-PRACTICE Percentages drill', 'T-TNPSC Group 4 model test', 'T-UPCOMING Weekly mock 1'],
+  array['T-CLOSED Weekly mock 0', 'T-EVALUATED Unit test 2', 'T-INSTANT Quick check', 'T-OPEN Live mock',
+        'T-PRACTICE Percentages drill', 'T-RELEASED Unit test 1', 'T-TNPSC Group 4 model test', 'T-UPCOMING Weekly mock 1'],
   's1 sees the published tests assigned to B1, not the draft or B2''s test');
 select is((select x ->> 'state' from jsonb_array_elements(tests.get('dash') -> 'tests') x where x ->> 'id' = tests.t('e3')::text), 'open',
   'T-OPEN is open for s1');

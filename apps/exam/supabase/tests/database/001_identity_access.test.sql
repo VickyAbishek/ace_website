@@ -15,14 +15,16 @@ select results_eq(
   $$ select p.proname::text collate "default" from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'EXECUTE') order by 1 $$,
   $$ values ('admin_anonymise'::text), ('admin_approve'), ('admin_reject'), ('admin_set_role'), ('admin_set_status'),
-            ('admin_upsert_people'), ('clear_person_override'), ('create_question'), ('create_test'), ('delete_test'),
-            ('duplicate_question'), ('duplicate_test'), ('get_question_for_edit'), ('get_test'),
-            ('import_questions'), ('list_tests'), ('marking_presets'), ('my_status'), ('pick_questions'), ('ping'),
-            ('preview_test'), ('publish_test'), ('save_test_draft'), ('search_assignable_students'), ('search_questions'),
+            ('admin_upsert_people'), ('clear_person_override'), ('correct_item_key'), ('create_question'), ('create_test'),
+            ('delete_test'), ('duplicate_question'), ('duplicate_test'), ('get_evaluation'), ('get_question_for_edit'), ('get_test'),
+            ('import_questions'), ('list_results'), ('list_tests'), ('marking_presets'), ('my_status'), ('pick_questions'), ('ping'),
+            ('preview_test'), ('publish_test'), ('release_results'), ('reopen_attempt'), ('save_test_draft'),
+            ('search_assignable_students'), ('search_questions'), ('set_item_status'),
             ('set_person_override'), ('set_question_archived'), ('set_test_archived'), ('set_test_assignments'),
-            ('student_dashboard'), ('student_get_paper'), ('student_get_result'), ('student_log_events'),
+            ('staff_dashboard'), ('start_evaluation'), ('student_dashboard'), ('student_get_paper'), ('student_get_result'), ('student_log_events'),
             ('student_resume_attempt'), ('student_save_answers'), ('student_start_or_resume'), ('student_submit'),
-            ('student_test_overview'), ('test_assignees'), ('test_publish_checklist'), ('update_my_profile'), ('update_published_test'), ('update_question') $$,
+            ('student_test_overview'), ('test_assignees'), ('test_live_status'), ('test_publish_checklist'), ('unrelease_results'),
+            ('update_my_profile'), ('update_published_test'), ('update_question') $$,
   'authenticated can execute exactly the reviewed public RPCs (add new ones here deliberately)');
 
 select results_eq(

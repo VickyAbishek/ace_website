@@ -63,7 +63,7 @@ select throws_ok($$ select public.search_questions('{}') $$, '42501', null, 'ano
 
 -- ------------------------------------------------------------ create and key rules (QB-01, QB-02)
 select tests.authenticate_as('teacher.t1@example.com');
-select is((select count(*)::int from public.questions), 15, 'a teacher reads the whole bank');
+select is((select count(*)::int from public.questions), 23, 'a teacher reads the whole bank');
 select ok((public.create_question(tests.single('QB-01 fresh question')) ->> 'version_no') = '1', 'QB-01: create returns version 1');
 select is(tests.version_count(tests.qid('QB-01 fresh')), 1, 'QB-01: one version written');
 select is(cardinality((tests.key_of(tests.qid('QB-01 fresh'))).correct_option_ids), 1, 'QB-01: the key holds one option id');
@@ -98,7 +98,7 @@ select is(tests.error_code(format($$ select public.create_question(%L) $$, tests
   '{"topic_id":"00000000-0000-4000-c000-0000000000c2"}')), 'UNKNOWN_TOPIC', 'a topic must belong to the subject');
 select is(tests.error_code(format($$ select public.create_question(%L) $$, tests.single('bad media') ||
   '{"media":["../answer-b.png"]}')), 'INVALID_MEDIA', 'media names must be random UUIDs');
-select is((select count(*)::int from public.questions), 16, 'QB-01: refused creates leave no rows behind');
+select is((select count(*)::int from public.questions), 24, 'QB-01: refused creates leave no rows behind');
 
 -- ------------------------------------------------------------ versioning (QB-03, QB-04, QB-05)
 select ok(not (public.update_question(tests.qid('QB-01 fresh'), tests.single('QB-01 fresh question, edited', 3)) ->> 'new_version')::boolean,
@@ -153,10 +153,10 @@ select is((public.search_questions('{"q":"can finish","archived":true}') ->> 'to
 
 -- ------------------------------------------------------------ search and filters (QB-13, QB-14, QB-15)
 select is((public.search_questions('{"q":"20% OF"}') ->> 'total')::int, 2, 'QB-13: search is a case-insensitive substring');
-select is((public.search_questions('{"q":"உயிர்"}') ->> 'total')::int, 1, 'QB-13: Tamil search works');
+select is((public.search_questions('{"q":"உயிர்"}') ->> 'total')::int, 2, 'QB-13: Tamil search works (the vowels question and the Phase 5 bilingual fixture)');
 select is((public.search_questions(jsonb_build_object('category_id', (select id from public.exam_categories where name = 'TNPSC Group 2'))) ->> 'total')::int,
   1, 'QB-14: filter by one of several categories');
-select is((public.search_questions(jsonb_build_object('type', 'single', 'owner', 'me')) ->> 'total')::int, 14,
+select is((public.search_questions(jsonb_build_object('type', 'single', 'owner', 'me')) ->> 'total')::int, 21,
   'QB-13: filters combine with AND');
 select is((public.search_questions('{"q":"What is 20%","owner":"me"}') -> 'rows' -> 0 ->> 'tamil'), 'full', 'QB-15: full Tamil is flagged full');
 select is((public.search_questions('{"q":"QB-01"}') -> 'rows' -> 0 ->> 'tamil'), 'none', 'QB-15: no Tamil is flagged none');

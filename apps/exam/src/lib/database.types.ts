@@ -864,6 +864,7 @@ export type Database = {
           marking_preset: string;
           max_attempts: number | null;
           mode: Database['public']['Enums']['test_mode'];
+          needs_reevaluation: boolean;
           opens_at: string | null;
           owner_id: string;
           published_at: string | null;
@@ -896,6 +897,7 @@ export type Database = {
           marking_preset?: string;
           max_attempts?: number | null;
           mode?: Database['public']['Enums']['test_mode'];
+          needs_reevaluation?: boolean;
           opens_at?: string | null;
           owner_id: string;
           published_at?: string | null;
@@ -927,6 +929,7 @@ export type Database = {
           marking_preset?: string;
           max_attempts?: number | null;
           mode?: Database['public']['Enums']['test_mode'];
+          needs_reevaluation?: boolean;
           opens_at?: string | null;
           owner_id?: string;
           published_at?: string | null;
@@ -1027,14 +1030,17 @@ export type Database = {
       };
       admin_upsert_people: { Args: { p_dry_run?: boolean; p_rows: Json }; Returns: Json };
       clear_person_override: { Args: { p_person_id: string; p_test_id: string }; Returns: Json };
+      correct_item_key: { Args: { p_item_id: string; p_key: Json; p_reason: string }; Returns: Json };
       create_question: { Args: { p_payload: Json }; Returns: Json };
       create_test: { Args: { p_details: Json }; Returns: Json };
       delete_test: { Args: { p_test_id: string }; Returns: Json };
       duplicate_question: { Args: { p_question_id: string }; Returns: Json };
       duplicate_test: { Args: { p_test_id: string }; Returns: Json };
+      get_evaluation: { Args: { p_test_id: string }; Returns: Json };
       get_question_for_edit: { Args: { p_question_id: string }; Returns: Json };
       get_test: { Args: { p_test_id: string }; Returns: Json };
       import_questions: { Args: { p_dry_run?: boolean; p_options?: Json; p_rows: Json }; Returns: Json };
+      list_results: { Args: { p_filters?: Json }; Returns: Json };
       list_tests: { Args: { p_filters?: Json }; Returns: Json };
       marking_presets: { Args: Record<PropertyKey, never>; Returns: Json };
       my_status: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -1042,9 +1048,15 @@ export type Database = {
       ping: { Args: Record<PropertyKey, never>; Returns: Json };
       preview_test: { Args: { p_test_id: string }; Returns: Json };
       publish_test: { Args: { p_test_id: string }; Returns: Json };
+      release_results: { Args: { p_test_id: string }; Returns: Json };
+      reopen_attempt: {
+        Args: { p_attempt_id: string; p_extra_minutes: number; p_reason: string };
+        Returns: Json;
+      };
       save_test_draft: { Args: { p_draft: Json; p_test_id: string }; Returns: Json };
       search_assignable_students: { Args: { p_q: string }; Returns: Json };
       search_questions: { Args: { p_filters?: Json; p_page?: number }; Returns: Json };
+      set_item_status: { Args: { p_item_id: string; p_reason: string; p_status: string }; Returns: Json };
       set_person_override: {
         Args: { p_override: Json; p_person_id: string; p_test_id: string };
         Returns: Json;
@@ -1055,6 +1067,8 @@ export type Database = {
         Args: { p_batch_ids: Json; p_person_ids: Json; p_test_id: string };
         Returns: Json;
       };
+      staff_dashboard: { Args: Record<PropertyKey, never>; Returns: Json };
+      start_evaluation: { Args: { p_test_id: string }; Returns: Json };
       student_dashboard: { Args: Record<PropertyKey, never>; Returns: Json };
       student_get_paper: { Args: { p_attempt_id: string; p_nonce: string }; Returns: Json };
       student_get_result: { Args: { p_attempt_id: string }; Returns: Json };
@@ -1068,7 +1082,9 @@ export type Database = {
       student_submit: { Args: { p_attempt_id: string; p_nonce: string }; Returns: Json };
       student_test_overview: { Args: { p_test_id: string }; Returns: Json };
       test_assignees: { Args: { p_test_id: string }; Returns: Json };
+      test_live_status: { Args: { p_test_id: string }; Returns: Json };
       test_publish_checklist: { Args: { p_test_id: string }; Returns: Json };
+      unrelease_results: { Args: { p_test_id: string }; Returns: Json };
       update_my_profile: {
         Args: { p_full_name: string; p_phone: string; p_preferred_language: string };
         Returns: Json;

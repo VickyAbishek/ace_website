@@ -17,7 +17,7 @@ select tests.authenticate_as('student.s1@example.com');
 select is((select count(*)::int from storage.objects where bucket_id = 'question-media'), 0, 'a student cannot see an existing media object');
 
 select tests.authenticate_as('teacher.t1@example.com');
-select is((public.search_questions('{"archived":"x"}') ->> 'total')::int, 15, 'a malformed archived filter is treated as false, not a raw error');
+select is((public.search_questions('{"archived":"x"}') ->> 'total')::int, 23, 'a malformed archived filter is treated as false, not a raw error');
 select public.get_question_for_edit((select id from public.questions where number = 1));
 select public.get_question_for_edit((select id from public.questions where number = 3));
 reset role;

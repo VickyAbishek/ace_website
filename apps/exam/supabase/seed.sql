@@ -154,3 +154,131 @@ update public.test_items i set marks = t.default_marks, negative_marks = t.defau
   from public.tests t where t.id = i.test_id and t.id <> '00000000-0000-4000-e000-0000000000e1';
 update public.tests set status = 'published', published_at = now() - interval '2 days'
  where id <> '00000000-0000-4000-e000-0000000000e1';
+
+-- 8. Questions for the result fixtures (Phase 5), in General Tamil so Phase 3's Maths usage counts stay as they are.
+--    Explanations carry CANARY-EXPL-RES-n and the numeric key uses the canary range 7777.777-7777.778 (TEST-PLAN §2).
+select private.insert_question(private.normalise_question(jsonb_build_object(
+         'type', 'single', 'subject_id', '00000000-0000-4000-c000-0000000000c2', 'difficulty', 2,
+         'stem', format('Result check %s: which letter comes %s in the Tamil vowels?', n,
+                        (array['first', 'second', 'third', 'fourth', 'fifth', 'sixth'])[n]),
+         'explanation', format('CANARY-EXPL-RES-%s', n),
+         'options', jsonb_build_array(
+           jsonb_build_object('text', (array['அ', 'ஆ', 'இ', 'ஈ', 'உ', 'ஊ'])[n], 'correct', true),
+           jsonb_build_object('text', (array['க', 'ங', 'ச', 'ஞ', 'ட', 'ண'])[n]),
+           jsonb_build_object('text', (array['ப', 'ம', 'ய', 'ர', 'ல', 'வ'])[n]),
+           jsonb_build_object('text', (array['ழ', 'ள', 'ற', 'ன', 'ஜ', 'ஷ'])[n])))),
+       '00000000-0000-4000-a000-000000000011')
+  from generate_series(1, 6) n;
+select private.insert_question(private.normalise_question(q), '00000000-0000-4000-a000-000000000011')
+  from (values
+    (jsonb_build_object(
+      'type', 'single', 'subject_id', '00000000-0000-4000-c000-0000000000c2', 'difficulty', 1,
+      'stem', 'Result check bilingual: how many vowels does Tamil have?', 'stem_ta', 'தமிழில் எத்தனை உயிர் எழுத்துகள் உள்ளன?',
+      'explanation', 'CANARY-EXPL-RES-B: 12 (அ to ஔ)', 'explanation_ta', 'CANARY-EXPL-RES-B: 12 (அ முதல் ஔ வரை)',
+      'options', jsonb_build_array(
+        jsonb_build_object('text', '10', 'text_ta', '10'), jsonb_build_object('text', '12', 'text_ta', '12', 'correct', true),
+        jsonb_build_object('text', '18', 'text_ta', '18'), jsonb_build_object('text', '247', 'text_ta', '247')))),
+    (jsonb_build_object(
+      'type', 'numeric', 'subject_id', '00000000-0000-4000-c000-0000000000c2', 'difficulty', 3,
+      'stem', 'Result check numeric: enter 7777.7775', 'explanation', 'CANARY-EXPL-RES-N',
+      'numeric_min', 7777.777, 'numeric_max', 7777.778))
+  ) as x(q);
+
+-- 9. Tests with results (Phase 5): T-CLOSED (closed, not evaluated), T-EVALUATED (evaluated, not released),
+--    T-RELEASED (evaluated and released) with attempts by s1 and s2, and T-INSTANT (instant marking, open).
+--    T-RELEASED has two sections and the bilingual and numeric questions, so the review shows Tamil and a numeric key.
+insert into public.tests (id, title, owner_id, category_id, mode, duration_minutes, opens_at, closes_at, marking_preset,
+                          default_marks, default_negative, answer_not_known_option, blank_penalty, evaluation_mode, max_attempts) values
+  ('00000000-0000-4000-e000-0000000000e7', 'T-CLOSED Weekly mock 0', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() - interval '1 day 2 hours',
+   now() - interval '1 day', 'ssc', 2, 0.5, false, 0, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000e8', 'T-EVALUATED Unit test 2', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() - interval '3 days 2 hours',
+   now() - interval '3 days', 'ssc', 2, 0.5, false, 0, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000e9', 'T-RELEASED Unit test 1', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() - interval '5 days 2 hours',
+   now() - interval '5 days', 'ssc', 2, 0.5, false, 0, 'teacher', 1),
+  ('00000000-0000-4000-e000-0000000000ea', 'T-INSTANT Quick check', '00000000-0000-4000-a000-000000000011',
+   (select id from public.exam_categories where name = 'TNPSC Group 4'), 'exam', 30, now() - interval '1 hour',
+   now() + interval '2 hours', 'none', 1, 0, false, 0, 'instant', 1);
+
+insert into public.test_sections (id, test_id, title, position) values
+  ('00000000-0000-4000-e100-0000000000e7', '00000000-0000-4000-e000-0000000000e7', 'Section 1', 1),
+  ('00000000-0000-4000-e100-0000000000e8', '00000000-0000-4000-e000-0000000000e8', 'Section 1', 1),
+  ('00000000-0000-4000-e100-0000000000e9', '00000000-0000-4000-e000-0000000000e9', 'Arithmetic', 1),
+  ('00000000-0000-4000-e101-0000000000e9', '00000000-0000-4000-e000-0000000000e9', 'Sums', 2),
+  ('00000000-0000-4000-e100-0000000000ea', '00000000-0000-4000-e000-0000000000ea', 'Section 1', 1);
+
+insert into public.test_items (test_id, section_id, position, question_id, question_version_id)
+select x.test_id, x.section_id, row_number() over (partition by x.section_id order by x.sort), q.id, q.current_version_id
+  from (values
+    ('00000000-0000-4000-e000-0000000000e7'::uuid, '00000000-0000-4000-e100-0000000000e7'::uuid, '^Result check (1|2|3|4):', 1),
+    ('00000000-0000-4000-e000-0000000000e8', '00000000-0000-4000-e100-0000000000e8', '^Result check (3|4|5|6):', 1),
+    ('00000000-0000-4000-e000-0000000000e9', '00000000-0000-4000-e100-0000000000e9', '^Result check bilingual', 1),
+    ('00000000-0000-4000-e000-0000000000e9', '00000000-0000-4000-e100-0000000000e9', '^Result check numeric', 2),
+    ('00000000-0000-4000-e000-0000000000e9', '00000000-0000-4000-e101-0000000000e9', '^Result check (1|2):', 3),
+    ('00000000-0000-4000-e000-0000000000ea', '00000000-0000-4000-e100-0000000000ea', '^Result check (1|2|5|6):', 1)
+  ) as x(test_id, section_id, pattern, sort)
+  join public.questions q on true
+  join public.question_versions v on v.id = q.current_version_id
+ where v.stem ~ x.pattern;
+
+insert into public.test_assignments (test_id, batch_id, person_id)
+select ('00000000-0000-4000-e000-0000000000' || t)::uuid, '00000000-0000-4000-b000-0000000000b1', null
+  from unnest(array['e7', 'e8', 'e9', 'ea']) t;
+
+update public.test_items i set marks = t.default_marks, negative_marks = t.default_negative
+  from public.tests t where t.id = i.test_id and t.status = 'draft' and t.id <> '00000000-0000-4000-e000-0000000000e1';
+update public.tests set status = 'published', published_at = opens_at - interval '1 day'
+ where status = 'draft' and id <> '00000000-0000-4000-e000-0000000000e1';
+
+-- Attempts: s1 and s2 on each closed test. Pattern letters per item in paper order: C correct, W wrong, B blank.
+insert into public.attempts (id, test_id, person_id, attempt_no, status, started_at, deadline_at, submitted_at,
+                             item_order, option_order)
+select x.id, t.id, x.person_id, 1, 'submitted', t.opens_at + interval '5 minutes', t.opens_at + interval '35 minutes',
+       t.opens_at + interval '30 minutes',
+       (select array_agg(i.id order by s.position, i.position) from public.test_items i
+          join public.test_sections s on s.id = i.section_id where i.test_id = t.id),
+       (select coalesce(jsonb_object_agg(i.id, (select jsonb_agg(o -> 'id') from jsonb_array_elements(v.options) o)), '{}'::jsonb)
+          from public.test_items i join public.question_versions v on v.id = i.question_version_id
+         where i.test_id = t.id and jsonb_array_length(v.options) > 0)
+  from (values
+    ('00000000-0000-4000-f000-0000000000e7'::uuid, '00000000-0000-4000-e000-0000000000e7'::uuid, '00000000-0000-4000-a000-000000000021'::uuid),
+    ('00000000-0000-4000-f001-0000000000e7', '00000000-0000-4000-e000-0000000000e7', '00000000-0000-4000-a000-000000000022'),
+    ('00000000-0000-4000-f000-0000000000e8', '00000000-0000-4000-e000-0000000000e8', '00000000-0000-4000-a000-000000000021'),
+    ('00000000-0000-4000-f001-0000000000e8', '00000000-0000-4000-e000-0000000000e8', '00000000-0000-4000-a000-000000000022'),
+    ('00000000-0000-4000-f000-0000000000e9', '00000000-0000-4000-e000-0000000000e9', '00000000-0000-4000-a000-000000000021'),
+    ('00000000-0000-4000-f001-0000000000e9', '00000000-0000-4000-e000-0000000000e9', '00000000-0000-4000-a000-000000000022')
+  ) as x(id, test_id, person_id)
+  join public.tests t on t.id = x.test_id;
+
+insert into public.attempt_answers (attempt_id, test_item_id, selected_option_ids, numeric_value, time_spent_ms, saved_at)
+select a.id, i.id,
+       case when q.type <> 'numeric' and p.c = 'C' then k.correct_option_ids
+            when q.type <> 'numeric' and p.c = 'W' then array[(
+              select o ->> 'id' from jsonb_array_elements(v.options) o
+               where not (o ->> 'id') = any (k.correct_option_ids) limit 1)] end,
+       case when q.type = 'numeric' and p.c = 'C' then k.numeric_min
+            when q.type = 'numeric' and p.c = 'W' then k.numeric_min + 1 end,
+       20000 + 5000 * x.n, a.submitted_at - interval '1 minute'
+  from (values
+    ('00000000-0000-4000-f000-0000000000e7'::uuid, 'CCCW'), ('00000000-0000-4000-f001-0000000000e7', 'CWBC'),
+    ('00000000-0000-4000-f000-0000000000e8', 'CCWB'), ('00000000-0000-4000-f001-0000000000e8', 'WWCC'),
+    ('00000000-0000-4000-f000-0000000000e9', 'CCCW'), ('00000000-0000-4000-f001-0000000000e9', 'CWBC')
+  ) as pat(attempt_id, pattern)
+  join public.attempts a on a.id = pat.attempt_id
+  cross join lateral unnest(a.item_order) with ordinality x(item_id, n)
+  join public.test_items i on i.id = x.item_id
+  join public.question_versions v on v.id = i.question_version_id
+  join public.questions q on q.id = i.question_id
+  join private.question_keys k on k.version_id = v.id
+  cross join lateral (select substr(pat.pattern, x.n::int, 1) as c) p
+ where p.c <> 'B';
+
+-- Grade T-EVALUATED and T-RELEASED as "Start evaluation" would, then release T-RELEASED.
+select private.evaluate_attempts(id) from public.tests
+ where id in ('00000000-0000-4000-e000-0000000000e8', '00000000-0000-4000-e000-0000000000e9');
+update public.tests set evaluated_at = closes_at + interval '1 hour', evaluated_by = owner_id, evaluation_runs = 1
+ where id in ('00000000-0000-4000-e000-0000000000e8', '00000000-0000-4000-e000-0000000000e9');
+update public.tests set results_released_at = closes_at + interval '2 hours'
+ where id = '00000000-0000-4000-e000-0000000000e9';
