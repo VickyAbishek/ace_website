@@ -57,6 +57,11 @@ export function PublishedTest({ detail, batches }: Props) {
         <span className={chipClass(chip.tone)}>{chip.label}</span>
         {t.category_name ? <span className={chipClass('info')}>{t.category_name}</span> : null}
         <span className="flex-1" />
+        {t.status === 'published' ? (
+          <Link href={`/t/tests/${t.id}/evaluate`} className={buttonClass('ink')}>
+            Evaluation and results
+          </Link>
+        ) : null}
         <Link href={`/t/tests/${t.id}/preview`} className={buttonClass()}>
           Preview as student
         </Link>

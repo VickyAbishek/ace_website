@@ -38,6 +38,14 @@ const TEST_ERRORS: Record<string, (detail: string) => string> = {
     'This test is published, so its questions and marks are locked. Duplicate it to make a changed copy.',
   TEST_IS_OPEN: () => 'Students may be writing this test now. Archive it after it closes.',
   PUBLISH_BLOCKED: () => 'This test is not ready yet. Fix the items in the checklist and publish again.',
+  TEST_NOT_CLOSED: () =>
+    'Students can still write this test (its window, an exception or a reopened attempt). Evaluate it after the last one closes.',
+  NOT_EVALUATED: () =>
+    'Evaluate the test first. If you changed a key or a question since, run the evaluation again.',
+  INVALID_KEY: () =>
+    "Choose the correct answer from this question's options (exactly one for single-answer questions).",
+  INVALID_MINUTES: () => 'Give 1 to 600 minutes.',
+  ATTEMPT_IN_PROGRESS: () => 'This student is already writing another attempt of this test.',
 };
 
 export function describeTestError(code: string): string {
