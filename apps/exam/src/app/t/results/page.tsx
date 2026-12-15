@@ -14,6 +14,7 @@ import { requireArea } from '@/lib/auth/session';
 import { messageForCode } from '@/lib/errors';
 import { formatDateTime } from '@/lib/format';
 import { loadTaxonomy } from '@/lib/questions/queries';
+import { findStudents } from '@/lib/reports/queries';
 import { formatScore } from '@/lib/results/format';
 import { type ResultPhase, listResults } from '@/lib/results/queries';
 import { loadBatches } from '@/lib/tests/queries';
@@ -48,10 +49,12 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
   const q = one(params.q);
   const category = uuid(one(params.category));
   const batch = uuid(one(params.batch));
-  const [result, taxonomy, batches] = await Promise.all([
+  const student = one(params.student)?.slice(0, 100);
+  const [result, taxonomy, batches, students] = await Promise.all([
     listResults({ phase, q, category_id: category, batch_id: batch }),
     loadTaxonomy(),
     loadBatches(),
+    student ? findStudents(student) : Promise.resolve(null),
   ]);
 
   const href = (p: string | undefined) => {
@@ -67,6 +70,45 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <h1 className="font-serif text-[28px] leading-tight font-bold tracking-tight">Results</h1>
+
+      <section className={`${panelClass} flex flex-col gap-3 p-[18px]`} aria-labelledby="lookup-h">
+        <h2 id="lookup-h" className="text-base font-semibold">
+          Find a student
+        </h2>
+        <form method="get" className="flex flex-wrap gap-2" role="search" aria-label="Find a student">
+          <label className="min-w-[220px] flex-1">
+            <span className="sr-only">Name, roll number or email</span>
+            <input
+              name="student"
+              defaultValue={student}
+              placeholder="Name, roll number or email"
+              minLength={2}
+              className={inputClass}
+            />
+          </label>
+          <button className={buttonClass()}>Find</button>
+        </form>
+        {students ? (
+          !students.data ? (
+            <Alert tone="err">{messageForCode(students.error)}</Alert>
+          ) : students.data.rows.length === 0 ? (
+            <p className="text-sm text-ink-3">No student you can see matches “{student}”.</p>
+          ) : (
+            <ul className="flex flex-col divide-y divide-line-2">
+              {students.data.rows.map((p) => (
+                <li key={p.id} className="flex flex-wrap items-baseline gap-x-2 py-2">
+                  <Link href={`/t/people/${p.id}`} className="font-semibold text-ink">
+                    {p.full_name}
+                  </Link>
+                  <span className="text-sm text-ink-3">
+                    {[p.roll_no, p.batches.join(', ')].filter(Boolean).join(' · ')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )
+        ) : null}
+      </section>
 
       <nav aria-label="Result views" className="flex flex-wrap gap-1 border-b border-line">
         {VIEWS.map((v) => (
@@ -134,6 +176,9 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
                 <th scope="col" className="text-right!">
                   Average
                 </th>
+                <th scope="col">
+                  <span className="sr-only">Report</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -165,6 +210,11 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
                     <td className="text-right tabular-nums">{t.submitted}</td>
                     <td className="text-right tabular-nums">
                       {t.average === null ? '–' : `${formatScore(t.average)} / ${formatScore(t.max_score)}`}
+                    </td>
+                    <td className="text-right">
+                      <Link href={`/t/tests/${t.id}/report`} className="text-sm whitespace-nowrap">
+                        Report
+                      </Link>
                     </td>
                   </tr>
                 );

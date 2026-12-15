@@ -11,6 +11,7 @@ const STAFF: Item[] = [
   { href: '/t/questions/import', label: 'Import questions' },
   { href: '/t/tests', label: 'Tests' },
   { href: '/t/results', label: 'Results' },
+  { href: '/t/batches', label: 'Batch reports' },
 ];
 
 function NavLink({ item, active }: { item: Item; active: boolean }) {

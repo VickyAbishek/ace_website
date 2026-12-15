@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Alert } from '@/components/ui/alert';
-import { chipClass, panelClass, tableClass } from '@/components/ui/styles';
+import { buttonClass, chipClass, panelClass, tableClass } from '@/components/ui/styles';
 import { requireArea } from '@/lib/auth/session';
 import { messageForCode } from '@/lib/errors';
 import { formatDateTime } from '@/lib/format';
@@ -45,6 +45,9 @@ export default async function EvaluatePage({ params }: { params: Promise<{ id: s
           <h1 className="font-serif text-[28px] leading-tight font-bold tracking-tight">Evaluation</h1>
         </div>
         {t.evaluation_mode === 'instant' ? <span className={chipClass('info')}>Marked on submit</span> : null}
+        <Link href={`/t/tests/${t.id}/report`} className={buttonClass('default', 'sm')}>
+          {graded ? 'View report' : 'Report'}
+        </Link>
       </div>
 
       {t.evaluation_mode === 'teacher' ? (
@@ -118,7 +121,12 @@ export default async function EvaluatePage({ params }: { params: Promise<{ id: s
           </thead>
           <tbody>
             {ev.items.map((item) => (
-              <tr key={item.id} data-flagged={item.flagged || undefined}>
+              <tr
+                key={item.id}
+                id={`item-${item.id}`}
+                className="scroll-mt-20 target:bg-warn-50"
+                data-flagged={item.flagged || undefined}
+              >
                 <td className="tabular-nums">{item.number}</td>
                 <td className="max-w-[420px]">
                   <span className="line-clamp-2">{item.stem}</span>
