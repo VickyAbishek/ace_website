@@ -101,3 +101,9 @@ Question text is markdown rendered by `react-markdown` with `remark-gfm` and `re
 from the private bucket. XLSX import uses `read-excel-file` (first sheet, computed formula values) and the template uses `write-excel-file`,
 both maintained and dependency-light, instead of SheetJS (whose npm package is stale; current builds ship from its own CDN).
 
+### D19 · 2026-12-15 · Reports are SQL RPCs over first attempts; CSV is a route handler with a BOM
+Every report (`report_test`, `report_items`, `report_person`, `report_batch`) is one `SECURITY DEFINER` RPC that checks access itself
+and reads first attempts only, so it can never disagree with ranks or the evaluation screen. Before a test is evaluated they return
+submission counts and nothing else. Charts are server-rendered HTML/SVG with no chart library (one series each, a table view beside them).
+The student table's CSV comes from `/t/tests/:id/report/export`, a route handler that calls `report_test` as the signed-in user:
+UTF-8 with a BOM for Excel and Tamil, RFC 4180 quoting, and text cells that start with `= + - @` prefixed with `'` (CSV injection).
