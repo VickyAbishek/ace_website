@@ -161,6 +161,27 @@ export async function select<T = Record<string, unknown>>(
   return (await res.json()) as T[];
 }
 
+/** Insert one row through PostgREST as a seeded person (RLS applies); returns the inserted row. */
+export async function insertRow<T = Record<string, unknown>>(
+  role: SeededRole,
+  table: string,
+  row: Record<string, unknown>,
+): Promise<T> {
+  const { url, key } = env();
+  const res = await fetch(`${url}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${await tokenFor(role)}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation',
+    },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) throw new Error(`insert ${table}: ${res.status}`);
+  return ((await res.json()) as T[])[0]!;
+}
+
 /**
  * Write and submit an attempt through the API as the student would: `pick(item, index)` returns the option to
  * choose (null leaves it blank). Returns the attempt id.
