@@ -1036,6 +1036,7 @@ export type Database = {
       delete_test: { Args: { p_test_id: string }; Returns: Json };
       duplicate_question: { Args: { p_question_id: string }; Returns: Json };
       duplicate_test: { Args: { p_test_id: string }; Returns: Json };
+      find_students: { Args: { p_q: string }; Returns: Json };
       get_evaluation: { Args: { p_test_id: string }; Returns: Json };
       get_question_for_edit: { Args: { p_question_id: string }; Returns: Json };
       get_test: { Args: { p_test_id: string }; Returns: Json };
@@ -1053,6 +1054,10 @@ export type Database = {
         Args: { p_attempt_id: string; p_extra_minutes: number; p_reason: string };
         Returns: Json;
       };
+      report_batch: { Args: { p_batch_id: string }; Returns: Json };
+      report_items: { Args: { p_test_id: string }; Returns: Json };
+      report_person: { Args: { p_person_id: string }; Returns: Json };
+      report_test: { Args: { p_test_id: string }; Returns: Json };
       save_test_draft: { Args: { p_draft: Json; p_test_id: string }; Returns: Json };
       search_assignable_students: { Args: { p_q: string }; Returns: Json };
       search_questions: { Args: { p_filters?: Json; p_page?: number }; Returns: Json };

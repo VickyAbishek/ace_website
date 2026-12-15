@@ -3,7 +3,7 @@
 -- T-TNPSC (e4, open) and T-PRACTICE (e5); t2 owns T-B2 (e6, B2). Test tN uses "Seed sum" questions 2N-1 … 2N+2.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(107);
+select plan(108);
 
 create function tests.t(p text) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-e000-0000000000' || p)::uuid;
@@ -124,9 +124,22 @@ select is(tests.pick('{"count":5,"avoid_used_days":30}') - 'questions' - 'server
 select is(tests.picked(tests.pick('{"count":5,"avoid_used_days":30}')),
   tests.sorted(array[tests.first_q(), tests.sum_q(1), tests.sum_q(2), tests.sum_q(11), tests.sum_q(12)]),
   'TST-11: repeats are the least recently used');
+-- "Seen" means a real attempt (Phase 6): s1 (B1) has written each published test with Seed sums 3-12.
+reset role;
+insert into public.attempts (test_id, person_id, attempt_no, status, started_at, submitted_at, item_order)
+select t.id, tests.person_id('student.s1@example.com'), 1, 'submitted', now() - interval '1 hour', now(),
+       array(select i.id from public.test_items i where i.test_id = t.id order by i.position)
+  from public.tests t where t.id in (tests.t('e2'), tests.t('e3'), tests.t('e4'), tests.t('e5'));
+select tests.authenticate_as('teacher.t1@example.com');
 select is(tests.picked(tests.pick(jsonb_build_object('count', 3, 'avoid_seen', true, 'test_id', (select v from ids where k = 't2draft')))),
   tests.sorted(array[tests.first_q(), tests.sum_q(1), tests.sum_q(2)]),
   'TST-11: "avoid seen" skips questions B1''s students were already given');
+reset role;
+delete from public.attempts where person_id = tests.person_id('student.s1@example.com')
+   and test_id in (tests.t('e2'), tests.t('e3'), tests.t('e4'), tests.t('e5'));
+select tests.authenticate_as('teacher.t1@example.com');
+select is((tests.pick(jsonb_build_object('count', 3, 'avoid_seen', true, 'test_id', (select v from ids where k = 't2draft'))) ->> 'fresh')::int,
+  13, 'TST-11: a test merely assigned to the batch, with no attempt, does not count as seen');
 insert into ids select 'b2only', (public.create_test('{"title":"B2 only"}') ->> 'test_id')::uuid;
 select public.set_test_assignments((select v from ids where k = 'b2only'), '["00000000-0000-4000-b000-0000000000b2"]', '[]');
 select is((tests.pick(jsonb_build_object('count', 3, 'avoid_seen', true, 'test_id', (select v from ids where k = 'b2only'))) ->> 'fresh')::int,
