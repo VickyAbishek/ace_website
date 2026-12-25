@@ -143,7 +143,6 @@ export interface PersonReport {
     id: string;
     full_name: string;
     roll_no: string | null;
-    email: string;
     status: 'pending' | 'active' | 'disabled';
     batches: { id: string; name: string }[];
   };
