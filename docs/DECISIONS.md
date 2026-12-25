@@ -113,11 +113,14 @@ The owner accepts the current TNPSC preset (+1.5 / 0, option E, −0.5 for blank
 and can be changed later in a new migration, and teachers can always override marks per test, so this no longer blocks anything.
 
 ### D21 · 2026-12-25 · Owner answers on cheating, release, review, language and location
-- **Cheating is not our concern.** No proctoring, copy blocking or tab-switch penalties. Behaviour events stay as passive logs only.
-  The app itself must still never send answers early (SECURITY-REVIEW A1 stays in scope, at Medium rather than High).
-- **Results come out at a set time after the window closes.** Example: a 30-minute test open 16:00–18:00 releases at 18:30. Students
-  start at any time inside the window. The test gets a `results_release_at` (default: latest close + 30 min); at that time pg_cron
-  grades and releases with no teacher action. Teachers can still fix keys afterwards (re-evaluation), and release early or late by hand.
+- **Assume students will try to cheat.** The owner's early "not our concern" answer applied to the first trial test only and is
+  withdrawn. Security stays strict: nothing about answers reaches a student before release (SECURITY-REVIEW A1 stays High), and
+  behaviour events are kept so stronger anti-cheating (proctoring options, per-test settings) can be added for later batches.
+- **No manual evaluation step.** Teachers never have to click "Evaluate" or "Release". When a test is scheduled, the teacher also sets
+  its results publication time (`results_release_at`, default: latest close + 30 min; example: a 30-minute test open 16:00-18:00
+  publishes at 18:30). Students start at any time inside the window. At the publication time pg_cron grades every attempt and
+  releases. The evaluation screen stays for exceptions only: fixing a key or dropping a question (re-grades and re-publishes
+  automatically) and publishing early or holding results back.
 - **At release, students see their score and the full review:** their answer and the correct answer for every question (explanations
   too, where written). The owner's "marks only" answer is overridden by this decision; `solutions_visible` stays on by default.
 - **The mark report must be downloadable.** The Phase 6 CSV export covers this.
