@@ -2,6 +2,9 @@
 -- Every seeded login uses the password below with the local-only email provider (E2E storageState).
 -- Emails use example.com, which is reserved and never delivers mail.
 
+-- 0. Seeded logins use the email provider, so let them link (production never runs this; SECURITY-REVIEW N1).
+insert into private.settings (key, value) values ('email_links', 'on');
+
 -- 1. People known before they sign in (the link trigger attaches their auth user below).
 insert into public.people (id, email, full_name, role, status, roll_no, status_reason) values
   ('00000000-0000-4000-a000-0000000000a1', 'admin.a@example.com',   'Anitha Admin',   'admin',   'active',   null,  null),
