@@ -177,7 +177,7 @@ select private.evaluate_attempts(tests.uid('inst2'));
 
 -- REL-06: a question with an image, on a released test.
 select tests.su($$ select private.insert_question(private.normalise_question(jsonb_build_object(
-  'type', 'single', 'subject_id', '00000000-0000-4000-c000-0000000000c1', 'stem', 'Media fixture: which shape?',
+  'type', 'single', 'subject_id', '00000000-0000-4000-c000-0000000000c1', 'stem', 'Media fixture: which shape? ![](media:11111111-2222-4333-8444-555555555555.png)',
   'media', jsonb_build_array('11111111-2222-4333-8444-555555555555.png'),
   'options', jsonb_build_array(jsonb_build_object('text', 'Square', 'correct', true), jsonb_build_object('text', 'Circle')))),
   '00000000-0000-4000-a000-000000000011') $$);
