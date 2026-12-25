@@ -111,3 +111,16 @@ UTF-8 with a BOM for Excel and Tamil, RFC 4180 quoting, and text cells that star
 ### D20 · 2026-12-25 · TNPSC preset values stand as placeholders
 The owner accepts the current TNPSC preset (+1.5 / 0, option E, −0.5 for blank) for v1. The values live in `public.marking_presets()`
 and can be changed later in a new migration, and teachers can always override marks per test, so this no longer blocks anything.
+
+### D21 · 2026-12-25 · Owner answers on cheating, release, review, language and location
+- **Cheating is not our concern.** No proctoring, copy blocking or tab-switch penalties. Behaviour events stay as passive logs only.
+  The app itself must still never send answers early (SECURITY-REVIEW A1 stays in scope, at Medium rather than High).
+- **Results come out at a set time after the window closes.** Example: a 30-minute test open 16:00–18:00 releases at 18:30. Students
+  start at any time inside the window. The test gets a `results_release_at` (default: latest close + 30 min); at that time pg_cron
+  grades and releases with no teacher action. Teachers can still fix keys afterwards (re-evaluation), and release early or late by hand.
+- **At release, students see their score and the full review:** their answer and the correct answer for every question (explanations
+  too, where written). The owner's "marks only" answer is overridden by this decision; `solutions_visible` stays on by default.
+- **The mark report must be downloadable.** The Phase 6 CSV export covers this.
+- **Language:** one course uses English or Tamil; every other course is English only. Per-question Tamil fields stay optional; no change.
+- **Location:** most students take tests from home on their own devices; nothing is restricted by IP or place.
+- **Sample papers:** a full question set, answer key and student answer sheet will come from Madhan (owner action).
