@@ -282,3 +282,8 @@ update public.tests set evaluated_at = closes_at + interval '1 hour', evaluated_
  where id in ('00000000-0000-4000-e000-0000000000e8', '00000000-0000-4000-e000-0000000000e9');
 update public.tests set results_released_at = closes_at + interval '2 hours'
  where id = '00000000-0000-4000-e000-0000000000e9';
+
+-- Phase 6b: the seed tests model fixed result states (closed, evaluated, released), so automatic publication is
+-- off for them; otherwise pg_cron would publish T-CLOSED and T-EVALUATED a minute after `db reset`.
+-- Scheduled release is covered by pgTAP 012_scheduled_release.
+update public.tests set results_release_at = null where results_release_at is not null;
