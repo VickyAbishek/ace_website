@@ -27,6 +27,8 @@ import { createClient } from '@/lib/supabase/client';
 
 export const DEBOUNCE_MS = 1500;
 export const FLUSH_EVERY_MS = 5000;
+/** How long Submit waits for a background save that is already running. */
+export const SUBMIT_WAIT_MS = 10_000;
 
 export type Phase = 'loading' | 'ready' | 'replaced' | 'error';
 export type SaveState = 'saved' | 'saving' | 'offline' | 'failed';
@@ -323,7 +325,18 @@ export function useAttempt(attemptId: string) {
   }, []);
 
   // ---------------------------------------------------------------- submitting
-  const submit = useCallback(async (): Promise<string | null> => {
+  /**
+   * Submit. `last` is the time spent on the question on screen, which no move away from it has recorded.
+   * A background flush already running is awaited, so its answers are not reported as missing.
+   */
+  const submit = useCallback(async (last?: { itemId: string; timeMs: number }): Promise<string | null> => {
+    const q = queue.current;
+    if (q && last && last.timeMs >= 1000) {
+      await q.put(toSavePayload(last.itemId, answers[last.itemId] ?? EMPTY_ANSWER, last.timeMs));
+    }
+    for (let waited = 0; inFlight.current && waited < SUBMIT_WAIT_MS; waited += 100) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
     const synced = await flush();
     if (!synced && (queue.current?.size ?? 0) > 0) {
       return isOnline()
@@ -342,7 +355,7 @@ export function useAttempt(attemptId: string) {
     syncClock((data as { server_now?: string } | null)?.server_now);
     finish();
     return null;
-  }, [attemptId, finish, flush, supabase, syncClock]);
+  }, [answers, attemptId, finish, flush, supabase, syncClock]);
 
   return {
     phase,

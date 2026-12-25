@@ -55,7 +55,18 @@ export function ExamScreen({ attemptId, defaultLang }: { attemptId: string; defa
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, []);
-  const { submit } = a;
+  const { submit: submitAttempt } = a;
+  const itemOnScreen = a.items[current]?.id;
+  // The question on screen has had no move away from it, so its time goes in with the submit.
+  const submit = useCallback(
+    () =>
+      submitAttempt(
+        itemOnScreen && enteredAt.current
+          ? { itemId: itemOnScreen, timeMs: Date.now() - enteredAt.current }
+          : undefined,
+      ),
+    [itemOnScreen, submitAttempt],
+  );
   useEffect(() => {
     if (a.phase !== 'ready' || remaining === null || remaining > 0 || autoSubmitted.current) return;
     autoSubmitted.current = true;
@@ -319,7 +330,7 @@ export function ExamScreen({ attemptId, defaultLang }: { attemptId: string; defa
         waiting={a.waiting}
         online={online}
         remaining={remaining}
-        onSubmit={a.submit}
+        onSubmit={submit}
       />
     </div>
   );

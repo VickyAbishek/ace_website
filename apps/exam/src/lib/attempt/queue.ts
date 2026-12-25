@@ -46,11 +46,13 @@ export class AnswerQueue {
 
   async put(payload: SavePayload): Promise<void> {
     this.seq += 1;
+    // The server adds time_ms to its total, so time from a change this one replaces must not be lost.
+    const carried = this.entries.get(payload.item_id)?.payload.time_ms ?? 0;
     const entry: QueueEntry = {
       key: `${this.attemptId}:${payload.item_id}`,
       attemptId: this.attemptId,
       seq: this.seq,
-      payload,
+      payload: { ...payload, time_ms: carried + payload.time_ms },
     };
     this.entries.delete(payload.item_id); // re-insert so the map keeps "last changed" order
     this.entries.set(payload.item_id, entry);
@@ -67,6 +69,15 @@ export class AnswerQueue {
     const done = sent.filter((e) => this.entries.get(e.payload.item_id)?.seq === e.seq);
     for (const e of done) this.entries.delete(e.payload.item_id);
     if (done.length) await this.store.remove(done.map((e) => e.key));
+    // A newer change carried the sent time forward; the server has it now, so keep only the rest.
+    for (const e of sent) {
+      const current = this.entries.get(e.payload.item_id);
+      if (!current || current.seq === e.seq) continue;
+      const rest = Math.max(0, current.payload.time_ms - e.payload.time_ms);
+      const updated: QueueEntry = { ...current, payload: { ...current.payload, time_ms: rest } };
+      this.entries.set(e.payload.item_id, updated);
+      await this.store.put(updated);
+    }
   }
 
   /** The server refused these for good (a format problem, or the time is up): stop retrying them. */

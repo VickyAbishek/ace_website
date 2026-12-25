@@ -13,6 +13,35 @@ const p = (item: string, sel: string): SavePayload => ({
 
 /** ATT-15: the offline queue. */
 describe('AnswerQueue', () => {
+  const t = (item: string, sel: string, ms: number): SavePayload => ({ ...p(item, sel), time_ms: ms });
+
+  it('adds up time from a replaced, unsent change (SECURITY-REVIEW A5)', async () => {
+    const q = await AnswerQueue.open('att-1', memoryStore());
+    await q.put(t('a', '1', 10_000));
+    await q.put(t('a', '2', 0));
+    expect(q.pending()[0]?.payload).toMatchObject({ selected: ['2'], time_ms: 10_000 });
+  });
+
+  it('never counts time twice when a sent change is replaced before its ack', async () => {
+    const q = await AnswerQueue.open('att-1', memoryStore());
+    await q.put(t('a', '1', 10_000));
+    const sent = q.pending();
+    await q.put(t('a', '2', 3_000)); // the 10 s are in flight; the new entry carries 13 s
+    await q.ack(sent); // the server stored 10 s, so 3 s remain to send
+    expect(q.pending().map((e) => e.payload)).toMatchObject([{ selected: ['2'], time_ms: 3_000 }]);
+  });
+
+  it('keeps the remaining time across a reload after an ack', async () => {
+    const store = memoryStore();
+    const q = await AnswerQueue.open('att-1', store);
+    await q.put(t('a', '1', 10_000));
+    const sent = q.pending();
+    await q.put(t('a', '2', 3_000));
+    await q.ack(sent);
+    const again = await AnswerQueue.open('att-1', store);
+    expect(again.pending()[0]?.payload.time_ms).toBe(3_000);
+  });
+
   it('keeps only the latest value per item, in the order items were last changed', async () => {
     const q = await AnswerQueue.open('att-1', memoryStore());
     await q.put(p('a', '1'));
