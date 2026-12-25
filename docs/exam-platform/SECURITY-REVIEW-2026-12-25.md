@@ -70,3 +70,19 @@ small. **Fix with A1:** compute media on the server from `stem` + options, store
 3. A3, then A7 + N2 together in `reopen_attempt`
 4. P1, P2, P3, A5, A6
 5. N1 goes on the Phase 7 launch checklist (blocked on hosted Supabase)
+
+## 5. Fix status (2026-12-25, all verified locally: pgTAP 671, unit 238, E2E 98 green)
+
+| # | Status | Commit subject |
+|---|---|---|
+| A1 + N3 | Fixed | `fix(exam): students get only stem and option images while writing` (migration `20261225100000_paper_media`, pgTAP 013) |
+| A2 | Fixed | `feat(exam): results grade and publish automatically at a set time` (trigger `attempts_flag_late_close`, pgTAP 012) |
+| A3 | Fixed | `fix(exam): refuse a blank numeric key bound instead of saving 0` (`src/lib/evaluation/key.ts`, unit test) |
+| A4 | Fixed | `fix(exam): no stale scores after a key fix or drop` (pgTAP 014) |
+| A5 | Fixed | `fix(exam): keep every second of question time through the offline queue` (queue unit tests) |
+| A6 | Fixed | `fix(exam): render Tamil answer options with RichText in the result review` (component test) |
+| A7 + N2 | Fixed | `fix(exam): refuse reopening on archived tests or after solutions were seen` (pgTAP 015). Extra minutes extend writing time, not the start window: by design, no change |
+| P1-P3 | Fixed | `fix(exam): report fixes for cancelled exams, batch counts and email` (pgTAP 016) |
+| N1 | Fixed in the database; launch item stays | `fix(exam): only Google sign-ins claim people outside local and CI` (pgTAP 017). PLAN §11 still turns the email provider off |
+| P4 | Not changed | Cosmetic, not re-verified |
+| A7.3 | Not changed | Bonus items still count wrong guesses against accuracy (statistics only, not security) |

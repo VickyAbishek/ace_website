@@ -127,3 +127,10 @@ and can be changed later in a new migration, and teachers can always override ma
 - **Language:** one course uses English or Tamil; every other course is English only. Per-question Tamil fields stay optional; no change.
 - **Location:** most students take tests from home on their own devices; nothing is restricted by IP or place.
 - **Sample papers:** a full question set, answer key and student answer sheet will come from Madhan (owner action).
+
+### D22 · 2026-12-25 · Security review fixes: reopen, images and sign-in rules
+- An attempt cannot be reopened once its student could see the solutions (`SOLUTIONS_SEEN`), nor on an archived test.
+  To give such a student another go, hide solutions first.
+- Which images a student may open comes from the question text on the server: stem and option images while writing,
+  plus explanation images once solutions are visible. A name listed in `media` but referenced nowhere is never served to students.
+- Only Google sign-ins claim or create people unless `private.settings.email_links = on`, which only the local/CI seed sets.
