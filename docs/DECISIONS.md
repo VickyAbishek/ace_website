@@ -107,3 +107,7 @@ and reads first attempts only, so it can never disagree with ranks or the evalua
 submission counts and nothing else. Charts are server-rendered HTML/SVG with no chart library (one series each, a table view beside them).
 The student table's CSV comes from `/t/tests/:id/report/export`, a route handler that calls `report_test` as the signed-in user:
 UTF-8 with a BOM for Excel and Tamil, RFC 4180 quoting, and text cells that start with `= + - @` prefixed with `'` (CSV injection).
+
+### D20 · 2026-12-25 · TNPSC preset values stand as placeholders
+The owner accepts the current TNPSC preset (+1.5 / 0, option E, −0.5 for blank) for v1. The values live in `public.marking_presets()`
+and can be changed later in a new migration, and teachers can always override marks per test, so this no longer blocks anything.
