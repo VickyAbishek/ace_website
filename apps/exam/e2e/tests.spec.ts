@@ -90,6 +90,8 @@ test.describe('data changes (chromium only)', () => {
     await page.getByLabel('Closes (IST)').fill(istLocal(3));
     await page.getByLabel('Duration in minutes').fill('60');
     await expect(page.getByText(/\+1 \/ −0\.333 each/)).toBeVisible();
+    // D21: the results publication time is set with the schedule.
+    await page.getByLabel(/Results publish at \(IST\)/).fill(istLocal(4));
 
     // Assign: batch B1 and s4 directly.
     await page.getByRole('button', { name: 'Next: assign' }).click();
@@ -107,6 +109,7 @@ test.describe('data changes (chromium only)', () => {
 
     await expect(page.getByText('Published: questions and marks are locked.')).toBeVisible();
     await expect(page.getByText('Scheduled', { exact: true })).toBeVisible();
+    await expect(page.getByText('Results publish', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Next:/ })).toHaveCount(0);
 
     // Preview as a student: questions and marks, no answers.

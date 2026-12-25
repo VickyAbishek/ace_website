@@ -4,7 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 // Locally the Supabase URL and key live in .env.local; CI sets them in the job environment.
 if (existsSync('.env.local')) process.loadEnvFile('.env.local');
 
-const PORT = 3100;
+// E2E_PORT lets the suite run beside another app on 3100.
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 const FULL_MATRIX = process.env.E2E_FULL === '1'; // nightly: adds WebKit (TEST-PLAN §8)
 
 /** E2E runs against a production build (`next build && next start`), never `next dev` (TEST-PLAN §1). */
