@@ -75,9 +75,9 @@ function ReviewCard({ item, media }: { item: ReviewItem; media: Record<string, s
                     {o.text}
                   </RichText>
                   {o.text_ta && o.text_ta !== o.text ? (
-                    <span lang="ta" className="block text-ink-2">
+                    <RichText inline mediaUrls={media} lang="ta" className="block text-ink-2">
                       {o.text_ta}
-                    </span>
+                    </RichText>
                   ) : null}
                 </span>
                 <span className="text-xs font-semibold">
