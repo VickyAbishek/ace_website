@@ -87,6 +87,7 @@ export const rulesSchema = z.object({
   duration_minutes: nullableInt(1, 1440, 'Duration must be 1 to 1,440 minutes.'),
   opens_at: isoOrNull,
   closes_at: isoOrNull,
+  results_release_at: isoOrNull,
   late_entry_minutes: nullableInt(0, 1440, 'Late entry must be 0 to 1,440 minutes.'),
   max_attempts: nullableInt(1, 100, 'Attempts must be 1 to 100.'),
   shuffle_questions: z.boolean(),

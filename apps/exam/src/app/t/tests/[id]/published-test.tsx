@@ -199,6 +199,7 @@ function ChangesPanel({
   const [title, setTitle] = useState(t.title);
   const [instructions, setInstructions] = useState(t.instructions ?? '');
   const [closes, setCloses] = useState(isoToIstLocal(t.closes_at));
+  const [releases, setReleases] = useState(isoToIstLocal(t.results_release_at));
   const [evaluation, setEvaluation] = useState(t.evaluation_mode);
   const [solutions, setSolutions] = useState(t.solutions_visible);
   const [error, setError] = useState<string | null>(null);
@@ -212,6 +213,11 @@ function ChangesPanel({
       const iso = istLocalToIso(closes);
       if (!iso) return setError('Enter a valid closing date and time.');
       patch.closes_at = iso;
+    }
+    if (releases !== isoToIstLocal(t.results_release_at)) {
+      const iso = releases ? istLocalToIso(releases) : '';
+      if (iso === null) return setError('Enter a valid date and time for results.');
+      patch.results_release_at = iso;
     }
     if (evaluation !== t.evaluation_mode) patch.evaluation_mode = evaluation;
     if (solutions !== t.solutions_visible) patch.solutions_visible = solutions;
@@ -252,6 +258,17 @@ function ChangesPanel({
           onChange={(e) => setCloses(e.target.value)}
         />
       </label>
+      {t.mode === 'exam' && evaluation === 'teacher' ? (
+        <label>
+          <span className={labelClass}>Results publish at (IST), blank = hold until you publish by hand</span>
+          <input
+            type="datetime-local"
+            className={`${inputClass} tabular-nums`}
+            value={releases}
+            onChange={(e) => setReleases(e.target.value)}
+          />
+        </label>
+      ) : null}
       {t.mode === 'exam' ? (
         <fieldset className="flex flex-col gap-1 text-sm">
           <legend className={labelClass}>Papers are marked</legend>
@@ -262,7 +279,7 @@ function ChangesPanel({
               checked={evaluation === 'teacher'}
               onChange={() => setEvaluation('teacher')}
             />
-            When I click “Start evaluation”
+            Automatically, at the results time
           </label>
           <label className="flex min-h-9 items-center gap-2">
             <input

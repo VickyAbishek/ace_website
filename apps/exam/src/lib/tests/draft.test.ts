@@ -147,6 +147,7 @@ describe('validation', () => {
     duration_minutes: 60,
     opens_at: '2026-12-20T04:00:00.000Z',
     closes_at: '2026-12-20T05:30:00.000Z',
+    results_release_at: null,
     late_entry_minutes: 15,
     max_attempts: 1,
     shuffle_questions: true,

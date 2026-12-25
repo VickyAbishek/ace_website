@@ -6,6 +6,7 @@ const source: RulesSource = {
   duration_minutes: 60,
   opens_at: '2026-12-20T04:00:00.000Z',
   closes_at: '2026-12-20T05:30:00.000Z',
+  results_release_at: '2026-12-20T06:00:00.000Z',
   late_entry_minutes: 15,
   max_attempts: 1,
   shuffle_questions: true,
@@ -20,6 +21,22 @@ const source: RulesSource = {
 };
 
 describe('rules form', () => {
+  it('shows the results publication time in IST', () => {
+    expect(rulesFormFrom(source).releases).toBe('2026-12-20T11:30');
+  });
+
+  it('refuses a publication time before the close', () => {
+    const r = rulesFromForm({ ...rulesFormFrom(source), releases: '2026-12-20T10:59' });
+    expect(r).toEqual({ ok: false, message: 'Results must publish after the test closes.' });
+  });
+
+  it('leaves the publication time empty for practice, and blank means the default', () => {
+    const practice = rulesFromForm({ ...rulesFormFrom(source), mode: 'practice' });
+    expect(practice.ok && practice.value.results_release_at).toBeNull();
+    const blank = rulesFromForm({ ...rulesFormFrom(source), releases: '' });
+    expect(blank.ok && blank.value.results_release_at).toBeNull();
+  });
+
   it('shows times in IST and round-trips', () => {
     const f = rulesFormFrom(source);
     expect(f.opens).toBe('2026-12-20T09:30');

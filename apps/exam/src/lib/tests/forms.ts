@@ -10,6 +10,8 @@ export interface RulesForm {
   duration: string;
   opens: string; // "2026-12-20T09:30" IST
   closes: string;
+  /** When results publish (IST); blank = the close + 30 minutes. */
+  releases: string;
   lateEntry: string;
   attempts: string;
   shuffle_questions: boolean;
@@ -28,6 +30,7 @@ export interface RulesSource extends Marking {
   duration_minutes: number | null;
   opens_at: string | null;
   closes_at: string | null;
+  results_release_at: string | null;
   late_entry_minutes: number | null;
   max_attempts: number | null;
   shuffle_questions: boolean;
@@ -44,6 +47,7 @@ export function rulesFormFrom(t: RulesSource): RulesForm {
     duration: str(t.duration_minutes),
     opens: isoToIstLocal(t.opens_at),
     closes: isoToIstLocal(t.closes_at),
+    releases: isoToIstLocal(t.results_release_at),
     lateEntry: str(t.late_entry_minutes),
     attempts: str(t.max_attempts),
     shuffle_questions: t.shuffle_questions,
@@ -84,12 +88,15 @@ export function rulesFromForm(f: RulesForm): RulesResult {
     return { ok: false, message: 'Enter a valid opening date and time.' };
   if (f.closes && !istLocalToIso(f.closes))
     return { ok: false, message: 'Enter a valid closing date and time.' };
+  if (f.releases && !istLocalToIso(f.releases))
+    return { ok: false, message: 'Enter a valid date and time for results.' };
   const practice = f.mode === 'practice';
   const candidate = {
     mode: f.mode,
     duration_minutes: intOrNull(f.duration),
     opens_at: f.opens ? istLocalToIso(f.opens) : null,
     closes_at: f.closes ? istLocalToIso(f.closes) : null,
+    results_release_at: !practice && f.releases ? istLocalToIso(f.releases) : null,
     late_entry_minutes: intOrNull(f.lateEntry),
     max_attempts: practice ? intOrNull(f.attempts) : (intOrNull(f.attempts) ?? 1),
     shuffle_questions: f.shuffle_questions,
@@ -106,6 +113,10 @@ export function rulesFromForm(f: RulesForm): RulesResult {
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? 'Check the rules.' };
   if (parsed.data.opens_at && parsed.data.closes_at && parsed.data.closes_at <= parsed.data.opens_at) {
     return { ok: false, message: 'The test must close after it opens.' };
+  }
+  const { closes_at, results_release_at } = parsed.data;
+  if (closes_at && results_release_at && results_release_at < closes_at) {
+    return { ok: false, message: 'Results must publish after the test closes.' };
   }
   return { ok: true, value: parsed.data };
 }

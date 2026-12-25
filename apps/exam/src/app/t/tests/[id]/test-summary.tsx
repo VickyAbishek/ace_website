@@ -27,6 +27,9 @@ export function TestSummary({ detail }: { detail: TestDetail }) {
     ],
     ['Opens', `${formatDateTime(t.opens_at)} IST`],
     ['Closes', t.closes_at ? `${formatDateTime(t.closes_at)} IST` : 'Open-ended'],
+    ...(t.mode === 'exam' && t.evaluation_mode === 'teacher'
+      ? [['Results publish', t.results_release_at ? `${formatDateTime(t.results_release_at)} IST` : 'By hand'] as [string, string]]
+      : []),
     [
       'Duration',
       t.duration_minutes

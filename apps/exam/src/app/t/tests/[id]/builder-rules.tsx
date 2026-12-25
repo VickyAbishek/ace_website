@@ -56,6 +56,17 @@ export function RulesStep({ value: f, presets, questions, overrides, onChange }:
                 onChange={(e) => set('closes', e.target.value)}
               />
             </label>
+            {practice ? null : (
+              <label className="sm:col-span-2">
+                <span className={labelClass}>Results publish at (IST), blank = 30 minutes after closing</span>
+                <input
+                  type="datetime-local"
+                  className={`${inputClass} tabular-nums`}
+                  value={f.releases}
+                  onChange={(e) => set('releases', e.target.value)}
+                />
+              </label>
+            )}
             <label>
               <span className={labelClass}>Duration in minutes{practice ? ', blank = untimed' : ''}</span>
               <input
@@ -214,8 +225,8 @@ export function RulesStep({ value: f, presets, questions, overrides, onChange }:
               [
                 [
                   'teacher',
-                  'When I click “Start evaluation”',
-                  'Nothing is marked while the test runs. After it closes you evaluate, check flagged questions, then release.',
+                  'Automatically, at the results time',
+                  'Nothing is marked while the test runs. At the results time every paper is marked and results publish on their own. You can still fix a key or hold results back.',
                 ],
                 ['instant', 'As each student submits', 'For practice tests. Scores appear straight away.'],
               ] as const

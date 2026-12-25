@@ -23,6 +23,7 @@ export interface TestRow {
   duration_minutes: number | null;
   opens_at: string | null;
   closes_at: string | null;
+  results_release_at: string | null;
   late_entry_minutes: number | null;
   max_attempts: number | null;
   shuffle_questions: boolean;

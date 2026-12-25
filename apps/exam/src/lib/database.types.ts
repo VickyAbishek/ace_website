@@ -868,6 +868,7 @@ export type Database = {
           opens_at: string | null;
           owner_id: string;
           published_at: string | null;
+          results_release_at: string | null;
           results_released_at: string | null;
           shuffle_options: boolean;
           shuffle_questions: boolean;
@@ -901,6 +902,7 @@ export type Database = {
           opens_at?: string | null;
           owner_id: string;
           published_at?: string | null;
+          results_release_at?: string | null;
           results_released_at?: string | null;
           shuffle_options?: boolean;
           shuffle_questions?: boolean;
@@ -933,6 +935,7 @@ export type Database = {
           opens_at?: string | null;
           owner_id?: string;
           published_at?: string | null;
+          results_release_at?: string | null;
           results_released_at?: string | null;
           shuffle_options?: boolean;
           shuffle_questions?: boolean;
