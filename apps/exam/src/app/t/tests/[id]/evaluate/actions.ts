@@ -1,5 +1,6 @@
 'use server';
 
+import { keySchema } from '@/lib/evaluation/key';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { actorFor } from '@/lib/auth/session';
@@ -59,11 +60,6 @@ export async function setSolutionsVisible(testId: string, visible: boolean): Pro
   return run(testId, 'update_published_test', { p_test_id: testId, p_patch: { solutions_visible: visible } });
 }
 
-const keySchema = z.union([
-  z.object({ correct_option_ids: z.array(z.string().min(1).max(40)).min(1).max(6) }),
-  z.object({ numeric_min: z.coerce.number().finite(), numeric_max: z.coerce.number().finite() }),
-  z.null(),
-]);
 
 /** A corrected key for this test only, or null to go back to the question's key. */
 export async function correctKey(
