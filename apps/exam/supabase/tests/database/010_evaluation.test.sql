@@ -358,8 +358,11 @@ select tests.authenticate_as('teacher.t1@example.com');
 select lives_ok(format($$ select public.release_results(%L) $$, tests.uid('flow')), 'released again');
 
 -- ------------------------------------------------------------ EVL-14: reopening after evaluation
+-- SECURITY-REVIEW N2: a student who could see the solutions cannot be reopened, so they are hidden first.
+select public.update_published_test(tests.uid('flow'), '{"solutions_visible": false}');
 select lives_ok(format($$ select public.reopen_attempt(%L, 15, 'Network failed') $$, tests.uid('f_s2')),
   'the owner reopens s2''s attempt for 15 minutes');
+select public.update_published_test(tests.uid('flow'), '{"solutions_visible": true}');
 select ok((tests.tst(tests.uid('flow'))).needs_reevaluation, 'EVL-14: the test now needs re-evaluation');
 select is(tests.audits('ATTEMPT_REOPENED', tests.uid('f_s2')), 1, 'the reopen is audited');
 select is(tests.error_code(format($$ select public.release_results(%L) $$, tests.uid('flow'))), 'NOT_EVALUATED',

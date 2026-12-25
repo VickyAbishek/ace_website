@@ -46,6 +46,7 @@ const TEST_ERRORS: Record<string, (detail: string) => string> = {
     "Choose the correct answer from this question's options (exactly one for single-answer questions).",
   INVALID_MINUTES: () => 'Give 1 to 600 minutes.',
   ATTEMPT_IN_PROGRESS: () => 'This student is already writing another attempt of this test.',
+  SOLUTIONS_SEEN: () => 'This student could already see the answers, so the attempt cannot be reopened.',
 };
 
 export function describeTestError(code: string): string {
