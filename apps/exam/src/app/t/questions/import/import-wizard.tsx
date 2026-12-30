@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { buttonClass, chipClass, labelClass, panelClass, selectClass } from '@/components/ui/styles';
+import { messageForError } from '@/lib/errors';
 import { messageForQuestionError } from '@/lib/questions/errors';
 import {
   parseImportFile,
@@ -14,10 +15,17 @@ import {
   type ImportRow,
   type ParsedFile,
 } from '@/lib/questions/import-file';
-import { QUESTION_TYPES, TYPE_LABEL } from '@/lib/questions/payload';
+import {
+  applyMatches,
+  findUnknownNames,
+  nameKey,
+  type NameMatches,
+  type UnknownName,
+} from '@/lib/questions/import-names';
 import type { Taxonomy } from '@/lib/questions/queries';
 import { createClient } from '@/lib/supabase/client';
 import { isImportReport, ReportTable, type ImportReport } from './import-report';
+import { NameFixes } from './name-fixes';
 
 type Step = 'upload' | 'check' | 'done';
 
@@ -52,21 +60,24 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
   const [parsed, setParsed] = useState<ParsedFile | null>(null);
   const [report, setReport] = useState<ImportReport | null>(null);
   const [skipDuplicates, setSkipDuplicates] = useState(true);
-  const [createTopics, setCreateTopics] = useState(false);
+  // Subjects and topics created during this import join the lists straight away.
+  const [known, setKnown] = useState<Taxonomy>(taxonomy);
+  const [matches, setMatches] = useState<NameMatches>({});
+  const [creating, setCreating] = useState<string | null>(null);
   const [onlyProblems, setOnlyProblems] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  async function run(
-    rows: ImportRow[],
-    dryRun: boolean,
-    name: string,
-    topics = createTopics,
-  ): Promise<ImportReport | null> {
+  // The rows as they will be imported: the file's rows with every matched name replaced.
+  const rows = useMemo(() => (parsed ? applyMatches(parsed.rows, matches) : []), [parsed, matches]);
+  const unknown = useMemo(() => findUnknownNames(rows, known), [rows, known]);
+
+  async function run(rows: ImportRow[], dryRun: boolean, name: string): Promise<ImportReport | null> {
     const { data, error: rpcError } = await createClient().rpc('import_questions', {
       p_rows: rows as never,
       p_dry_run: dryRun,
-      p_options: { skip_duplicates: skipDuplicates, create_missing_topics: topics, filename: name },
+      // Names are fixed on this screen first, so the import itself never creates a topic.
+      p_options: { skip_duplicates: skipDuplicates, create_missing_topics: false, filename: name },
     });
     if (rpcError || !isImportReport(data)) {
       setError(messageForQuestionError(rpcError));
@@ -75,11 +86,7 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
     return data;
   }
 
-  function check(
-    nextFile: File | null = file,
-    nextDefaults: ImportDefaults = defaults,
-    topics = createTopics,
-  ) {
+  function check(nextFile: File | null = file, nextDefaults: ImportDefaults = defaults) {
     if (!nextFile) return;
     setError(null);
     setReport(null);
@@ -92,7 +99,7 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
         return;
       }
       setParsed(result);
-      const dry = await run(result.rows, true, nextFile.name, topics);
+      const dry = await run(applyMatches(result.rows, matches), true, nextFile.name);
       if (dry) {
         setReport(dry);
         setOnlyProblems(dry.summary.errors + dry.summary.duplicates > 0);
@@ -101,11 +108,57 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
     });
   }
 
+  /** Check the rows again after a name was matched or created (the file itself is not read again). */
+  function recheck(nextRows: ImportRow[]) {
+    if (!file) return;
+    setError(null);
+    startTransition(async () => {
+      const dry = await run(nextRows, true, file.name);
+      if (dry) setReport(dry);
+    });
+  }
+
+  function matchName(u: UnknownName, existing: string) {
+    if (!parsed) return;
+    const next = { ...matches, [nameKey(u.kind, u.name, u.subject)]: existing };
+    setMatches(next);
+    recheck(applyMatches(parsed.rows, next));
+  }
+
+  /** Admins only: add the subject or topic now (the database checks the role), then check again. */
+  function createName(u: UnknownName) {
+    const key = nameKey(u.kind, u.name, u.subject);
+    const subjectId = known.subjects.find((x) => x.name === u.subject)?.id;
+    if (u.kind === 'topic' && !subjectId) return;
+    setCreating(key);
+    setError(null);
+    startTransition(async () => {
+      const supabase = createClient();
+      if (u.kind === 'subject') {
+        const { data, error: e } = await supabase.from('subjects').insert({ name: u.name }).select('id, name').single();
+        if (e || !data) return setError(messageForError(e));
+        setKnown((k) => ({ ...k, subjects: [...k.subjects, data] }));
+      } else {
+        const { data, error: e } = await supabase
+          .from('topics')
+          .insert({ subject_id: subjectId!, name: u.name })
+          .select('id, subject_id, name')
+          .single();
+        if (e || !data) return setError(messageForError(e));
+        setKnown((k) => ({ ...k, topics: [...k.topics, data] }));
+      }
+      if (file) {
+        const dry = await run(rows, true, file.name);
+        if (dry) setReport(dry);
+      }
+    });
+  }
+
   function commit() {
     if (!parsed || !file) return;
     setError(null);
     startTransition(async () => {
-      const result = await run(parsed.rows, false, file.name);
+      const result = await run(rows, false, file.name);
       if (!result) return;
       setReport(result);
       if (result.committed) setStep('done');
@@ -195,6 +248,7 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
                 setFile(null);
                 setParsed(null);
                 setReport(null);
+                setMatches({});
               }}
             >
               Import another file
@@ -249,41 +303,22 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
               </span>
             ) : null}
           </div>
-          <div className="grid gap-3 border-t border-line-2 pt-3 sm:grid-cols-3">
+          <div className="grid gap-3 border-t border-line-2 pt-3 sm:grid-cols-2">
             <DefaultSelect
-              label="Exam category (if blank)"
+              label="Exam category for rows that leave it empty"
               value={defaults.category}
               onChange={(v) => setDefault({ category: v })}
-              options={taxonomy.categories.map((c) => c.name)}
+              options={known.categories.map((c) => c.name)}
+              noneLabel="None: no exam category"
             />
             <DefaultSelect
-              label="Subject (if blank)"
+              label="Subject for rows that leave it empty"
               value={defaults.subject}
               onChange={(v) => setDefault({ subject: v })}
-              options={taxonomy.subjects.map((x) => x.name)}
-            />
-            <DefaultSelect
-              label="Question type (if blank)"
-              value={defaults.type}
-              onChange={(v) => setDefault({ type: v ?? 'single' })}
-              options={QUESTION_TYPES.map((t) => t)}
-              labels={TYPE_LABEL}
-              noneLabel={null}
+              options={known.subjects.map((x) => x.name)}
+              noneLabel="None: every row must name one"
             />
           </div>
-          {isAdmin ? (
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={createTopics}
-                onChange={(e) => {
-                  setCreateTopics(e.target.checked);
-                  if (file) check(file, defaults, e.target.checked);
-                }}
-              />
-              Create topics that don&apos;t exist yet (admins only; subjects are never created)
-            </label>
-          ) : null}
         </section>
       )}
 
@@ -295,10 +330,20 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
 
       {step === 'check' && parsed && report ? (
         <>
+          <NameFixes
+            unknown={unknown}
+            canCreate={isAdmin}
+            disabled={pending}
+            creating={pending ? creating : null}
+            onMatch={matchName}
+            onCreate={createName}
+          />
           {report.summary.errors ? (
             <Alert tone="err">
-              Fix the {report.summary.errors} red {report.summary.errors === 1 ? 'row' : 'rows'} in your file
-              and upload it again. Nothing is saved until you press Import.
+              {unknown.length
+                ? 'Fix the names above first. Anything still red after that needs fixing in your file: upload it again.'
+                : `Fix the ${report.summary.errors} red ${report.summary.errors === 1 ? 'row' : 'rows'} in your file and upload it again.`}{' '}
+              Nothing is saved until you press Import.
             </Alert>
           ) : (
             <Alert tone="ok">Every row can be imported. Nothing is saved until you press Import.</Alert>
@@ -315,7 +360,7 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
           </div>
           <section className={`${panelClass} relative overflow-x-auto`} aria-label="Rows" tabIndex={0}>
             <ReportTable
-              rows={parsed.rows}
+              rows={rows}
               lineNumbers={parsed.lineNumbers}
               report={report}
               onlyProblems={onlyProblems}
@@ -351,6 +396,7 @@ export function ImportWizard({ taxonomy, isAdmin }: { taxonomy: Taxonomy; isAdmi
               className={buttonClass('primary')}
               onClick={commit}
               disabled={pending || report.summary.errors > 0 || willImport === 0}
+              aria-busy={pending}
             >
               {pending
                 ? 'Importing…'
@@ -368,15 +414,14 @@ function DefaultSelect({
   value,
   onChange,
   options,
-  labels,
-  noneLabel = 'None: the file must say',
+  noneLabel,
 }: {
   label: string;
   value: string | undefined;
   onChange: (v: string | undefined) => void;
   options: string[];
-  labels?: Record<string, string>;
-  noneLabel?: string | null;
+  /** What an empty choice means for rows that leave the column empty. */
+  noneLabel: string;
 }) {
   const id = `default-${label.split(' ')[0]!.toLowerCase()}`;
   return (
@@ -390,10 +435,10 @@ function DefaultSelect({
         onChange={(e) => onChange(e.target.value || undefined)}
         className={selectClass}
       >
-        {noneLabel === null ? null : <option value="">{noneLabel}</option>}
+        <option value="">{noneLabel}</option>
         {options.map((o) => (
           <option key={o} value={o}>
-            {labels?.[o] ?? o}
+            {o}
           </option>
         ))}
       </select>

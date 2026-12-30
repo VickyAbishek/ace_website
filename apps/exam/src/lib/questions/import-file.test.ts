@@ -108,7 +108,15 @@ describe('limits (IMP-03)', () => {
 describe('template', () => {
   it('round-trips through the parser', () => {
     const r = parseCsvText(templateCsv());
-    expect(r.ok && r.rows.map((x) => x.type)).toEqual(['single', 'multiple', 'numeric']);
-    expect(r.ok && r.rows[1]!.correct).toBe('A;C');
+    if (!r.ok) throw new Error(r.error);
+    expect(r.ignoredColumns).toEqual([]);
+    // No type column: every row is a one-correct-answer question.
+    expect(r.rows.map((x) => x.type)).toEqual(['single', 'single']);
+    expect(r.rows[0]!.stem).toBe('What is 20% of 150?');
+    expect(r.rows[0]!.stem_ta).toBe('150 இல் 20% என்ன?');
+    expect(r.rows[0]!.options).toHaveLength(4);
+    expect(r.rows[1]!.categories).toEqual(['TNPSC Group 4', 'TNPSC Group 2']);
+    expect(r.rows[1]!.fixed_order).toBe(true);
+    expect(r.rows[1]!.tags).toEqual([]);
   });
 });
