@@ -49,7 +49,7 @@ export function ApproveControls({ person, batches }: { person: Person; batches: 
             value={batch}
             onChange={(e) => setBatch(e.target.value)}
           >
-            <option value="">{role === 'student' ? 'Choose batch…' : 'No batch'}</option>
+            <option value="">No batch (add one later)</option>
             {batches.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -57,7 +57,7 @@ export function ApproveControls({ person, batches }: { person: Person; batches: 
             ))}
           </select>
         </div>
-        <SubmitButton size="sm" pendingText="Approving…" disabled={role === 'student' && !batch}>
+        <SubmitButton size="sm" pendingText="Approving…">
           Approve
         </SubmitButton>
         <div className="basis-full empty:hidden">

@@ -48,8 +48,7 @@ export async function approvePerson(_prev: FormState, form: FormData): Promise<F
     batchId: form.get('batchId') ?? '',
   });
   if (!parsed.success) return INVALID;
-  if (parsed.data.role === 'student' && !parsed.data.batchId)
-    return { ok: false, message: 'Choose a batch for this student.' };
+  // A batch is optional: a student without one still gets tests assigned to them by name.
 
   const supabase = await createClient();
   const { error } = await supabase.rpc('admin_approve', {
