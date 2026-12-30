@@ -134,3 +134,18 @@ and can be changed later in a new migration, and teachers can always override ma
 - Which images a student may open comes from the question text on the server: stem and option images while writing,
   plus explanation images once solutions are visible. A name listed in `media` but referenced nowhere is never served to students.
 - Only Google sign-ins claim or create people unless `private.settings.email_links = on`, which only the local/CI seed sets.
+
+### D23 · 2026-12-30 · Loading skeletons on every page; not-found pages answer 200
+- Every page has a `loading.tsx` skeleton and the root layout shows a top progress bar, so slow Supabase round trips never
+  look like a dead click. Action buttons show a spinner through `aria-busy`.
+- Cost: a page streams behind its skeleton, so when it finds a record missing or forbidden (`notFound()`) the HTTP status
+  is already `200`. The person still gets the not-found screen with no data, and Next.js adds `noindex`. Access stays
+  enforced by RLS; E2E checks the not-found screen instead of the status. Route handlers (CSV exports) still return `404`.
+
+### D24 · 2026-12-30 · Question import: one-answer template; names fixed on screen
+- The template carries only what a one-correct-answer question needs (categories, subject, topic, difficulty, question,
+  options A–D, correct, explanation), with fixed_order and the Tamil columns at the far right. Type, tags, numeric range
+  and options E–F are still read when a file has them.
+- Unrecognised names are grouped (one entry per name, with its row count) and fixed once for every row: match to an
+  existing name (closest suggested), or, for admins, create the subject or topic. An unknown exam category is matched or
+  left out; categories are still added on the Taxonomy page. The import itself no longer creates topics.
