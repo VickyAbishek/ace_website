@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Form from 'next/form';
 import Link from 'next/link';
 import { Alert } from '@/components/ui/alert';
 import {
@@ -117,7 +118,7 @@ export default async function PeoplePage({ searchParams }: Props) {
         ))}
       </nav>
 
-      <form className="flex flex-wrap items-end gap-2" role="search">
+      <Form action="/a/people" data-navigates className="flex flex-wrap items-end gap-2" role="search">
         <input type="hidden" name="tab" value={tab} />
         <div className="w-full max-w-xs">
           <label htmlFor="q" className="sr-only">
@@ -147,7 +148,7 @@ export default async function PeoplePage({ searchParams }: Props) {
         <button type="submit" className={buttonClass()}>
           Search
         </button>
-      </form>
+      </Form>
 
       {tab === 'pending' ? (
         <Alert tone="info">

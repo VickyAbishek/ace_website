@@ -119,6 +119,7 @@ export function ImportWizard() {
             className={buttonClass('ink')}
             onClick={check}
             disabled={!text.trim() || pending}
+            aria-busy={pending && !report}
           >
             {pending && !report ? 'Checking…' : 'Check file'}
           </button>
@@ -151,6 +152,7 @@ export function ImportWizard() {
                 className={buttonClass('primary')}
                 onClick={commit}
                 disabled={s.errors > 0 || pending}
+                aria-busy={pending}
               >
                 {pending
                   ? 'Saving…'

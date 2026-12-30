@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
+import { useBusyAction } from '@/lib/ui/use-busy-action';
 import { Alert } from '@/components/ui/alert';
 import { Dialog } from '@/components/ui/dialog';
 import { buttonClass } from '@/components/ui/styles';
@@ -28,11 +29,11 @@ interface Props {
 /** What the teacher can do next, with the reason when they can't (PLAN §8.6). */
 export function EvaluationActions(p: Props) {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const { pending, run, isBusy } = useBusyAction<'evaluate' | 'release' | 'unrelease' | 'solutions'>();
   const [message, setMessage] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
 
-  const act = (fn: () => Promise<ActionResult>, done: string, after?: () => void) =>
-    start(async () => {
+  const act = (key: 'evaluate' | 'release' | 'unrelease' | 'solutions', fn: () => Promise<ActionResult>, done: string, after?: () => void) =>
+    run(key, async () => {
       const res = await fn();
       if (res.ok) {
         setMessage({ tone: 'ok', text: done });
@@ -93,6 +94,7 @@ export function EvaluationActions(p: Props) {
             label={evaluated || p.mode === 'instant' ? 'Re-evaluate' : 'Start evaluation'}
             variant={!evaluated || p.needsReevaluation ? 'primary' : 'default'}
             disabled={blocked || pending}
+            busy={isBusy('evaluate')}
             title={evaluated ? 'Evaluate again?' : 'Start evaluation?'}
             body={
               evaluated
@@ -101,6 +103,7 @@ export function EvaluationActions(p: Props) {
             }
             onConfirm={() =>
               act(
+                'evaluate',
                 () => startEvaluation(p.testId),
                 'Evaluated. Check the flagged questions, then release results.',
               )
@@ -111,13 +114,14 @@ export function EvaluationActions(p: Props) {
               label="Release results to students"
               variant="ink"
               disabled={pending || p.needsReevaluation}
+              busy={isBusy('release')}
               title="Release results?"
               body={
                 p.solutionsVisible
                   ? 'Students see their scores, ranks and, once everyone has finished, the answers and explanations.'
                   : 'Students see their scores and ranks. Answers stay hidden (solutions are off).'
               }
-              onConfirm={() => act(() => setReleased(p.testId, true), 'Results released.')}
+              onConfirm={() => act('release', () => setReleased(p.testId, true), 'Results released.')}
             />
           ) : null}
           {p.releasedAt ? (
@@ -125,9 +129,10 @@ export function EvaluationActions(p: Props) {
               label="Unrelease"
               variant="ghost"
               disabled={pending}
+              busy={isBusy('unrelease')}
               title="Hide results again?"
               body="Students go back to seeing “Awaiting results” until you release again."
-              onConfirm={() => act(() => setReleased(p.testId, false), 'Results hidden from students.')}
+              onConfirm={() => act('unrelease', () => setReleased(p.testId, false), 'Results hidden from students.')}
             />
           ) : null}
           <label className="ml-auto flex min-h-10 items-center gap-2 text-sm">
@@ -138,6 +143,7 @@ export function EvaluationActions(p: Props) {
               disabled={pending}
               onChange={(e) =>
                 act(
+                  'solutions',
                   () => setSolutionsVisible(p.testId, e.target.checked),
                   e.target.checked ? 'Students will see the answers.' : 'Answers hidden from students.',
                 )
@@ -159,13 +165,15 @@ function ConfirmButton(p: {
   label: string;
   variant: Parameters<typeof buttonClass>[0];
   disabled: boolean;
+  /** This button's own action is running: show the spinner. */
+  busy?: boolean;
   title: string;
   body: string;
   onConfirm: () => void;
 }) {
   if (p.disabled) {
     return (
-      <button type="button" className={buttonClass(p.variant)} disabled>
+      <button type="button" className={buttonClass(p.variant)} disabled aria-busy={p.busy || undefined}>
         {p.label}
       </button>
     );

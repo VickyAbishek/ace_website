@@ -112,6 +112,7 @@ export function SubmitDialog(p: Props) {
               className={buttonClass('primary')}
               onClick={submit}
               disabled={busy || blocked}
+              aria-busy={busy}
             >
               {busy ? 'Submitting…' : 'Submit now'}
             </button>

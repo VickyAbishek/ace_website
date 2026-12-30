@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Form from 'next/form';
 import Link from 'next/link';
 import {
   buttonClass,
@@ -86,7 +87,7 @@ export default async function AuditPage({ searchParams }: Props) {
   return (
     <>
       <h1 className="font-serif text-[28px] leading-tight font-bold tracking-tight">Audit log</h1>
-      <form className="flex flex-wrap items-end gap-3" aria-label="Filter the audit log">
+      <Form action="/a/audit" data-navigates className="flex flex-wrap items-end gap-3" aria-label="Filter the audit log">
         <div className="w-52">
           <label htmlFor="actor" className={labelClass}>
             Who
@@ -140,7 +141,7 @@ export default async function AuditPage({ searchParams }: Props) {
         <button type="submit" className={buttonClass()}>
           Filter
         </button>
-      </form>
+      </Form>
 
       <section className={`${panelClass} relative overflow-x-auto`} aria-label="Audit entries" tabIndex={0}>
         {rows.length === 0 ? (

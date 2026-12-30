@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Form from 'next/form';
 import Link from 'next/link';
 import { Alert } from '@/components/ui/alert';
 import { buttonClass, chipClass, inputClass, panelClass, tableClass } from '@/components/ui/styles';
@@ -60,7 +61,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
         ))}
       </nav>
 
-      <form method="get" className="flex flex-wrap items-center gap-2" aria-label="Search tests">
+      <Form action="/t/tests" data-navigates className="flex flex-wrap items-center gap-2" aria-label="Search tests">
         {view ? <input type="hidden" name="view" value={view} /> : null}
         <label className="min-w-[240px] flex-1">
           <span className="sr-only">Search by title</span>
@@ -70,7 +71,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
           <input type="checkbox" name="mine" value="1" defaultChecked={mine} /> Only mine
         </label>
         <button className={buttonClass()}>Search</button>
-      </form>
+      </Form>
 
       {'error' in result ? (
         <Alert tone="err">{messageForCode(result.error)}</Alert>

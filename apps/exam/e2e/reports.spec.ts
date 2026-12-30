@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { insertRow } from './support/api';
 import { expectNoSeriousA11yIssues } from './support/axe';
+import { expectNotFound } from './support/not-found';
 import { storageStateFor } from './support/users';
 
 /** Phase 6: reports (TEST-PLAN RPT-05 download, RPT-06 empty states, RPT-08 UI slice; PLAN §8.7, §8.1a lookup). */
@@ -84,8 +85,9 @@ test.describe('teacher2', () => {
   test.use({ storageState: storageStateFor('teacher2') });
 
   test("RPT-03: another teacher's report is not found", async ({ page }) => {
-    const res = await page.goto(`/t/tests/${T_RELEASED}/report`);
-    expect(res?.status()).toBe(404);
+    await page.goto(`/t/tests/${T_RELEASED}/report`);
+    await expectNotFound(page);
+    await expect(page.getByRole('region', { name: /score/i })).toHaveCount(0);
     expect((await page.request.get(`/t/tests/${T_RELEASED}/report/export`)).status()).toBe(404);
   });
 });

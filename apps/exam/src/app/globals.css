@@ -98,6 +98,53 @@
   }
 }
 
+/*
+ * Loading feedback. Any button marked aria-busy="true" (SubmitButton, and every button that runs an action)
+ * shows a spinner before its label, so a slow round trip never looks like a dead click.
+ */
+button[aria-busy='true']::before,
+a[aria-busy='true']::before {
+  content: '';
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button[aria-busy='true']::before,
+  a[aria-busy='true']::before {
+    animation: ace-spin 0.7s linear infinite;
+  }
+  .ace-skeleton {
+    animation: ace-pulse 1.4s ease-in-out infinite;
+  }
+  .ace-nav-progress {
+    animation: ace-nav-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+  }
+}
+@keyframes ace-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ace-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+/* Fast at first, then slows towards 90%: it never claims to be finished before the page is. */
+@keyframes ace-nav-progress {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
 /* Tamil content always uses the Tamil face (QB-10); Inter has no Tamil glyphs. */
 :lang(ta) {
   font-family: var(--ace-font-tamil);

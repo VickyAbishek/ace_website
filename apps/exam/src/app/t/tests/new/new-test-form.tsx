@@ -40,7 +40,7 @@ export function NewTestForm({ categories }: { categories: { id: string; name: st
         </Alert>
       ) : null}
       <div className="flex max-w-[760px] justify-end">
-        <button className={buttonClass('ink')} disabled={pending}>
+        <button className={buttonClass('ink')} disabled={pending} aria-busy={pending}>
           {pending ? 'Creating…' : 'Create and add questions'}
         </button>
       </div>

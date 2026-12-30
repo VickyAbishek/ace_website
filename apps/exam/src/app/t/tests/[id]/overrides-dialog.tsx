@@ -30,6 +30,8 @@ function OverridesBody({ testId, close }: { testId: string; close: () => void })
   const [editing, setEditing] = useState<Assignee | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  /** The row whose exception is being cleared, so only its button spins. */
+  const [clearing, setClearing] = useState<string | null>(null);
 
   const load = () =>
     start(async () => {
@@ -111,7 +113,9 @@ function OverridesBody({ testId, close }: { testId: string; close: () => void })
                 type="button"
                 className={buttonClass('ghost', 'sm')}
                 disabled={pending}
-                onClick={() =>
+                aria-busy={pending && clearing === r.id}
+                onClick={() => {
+                  setClearing(r.id);
                   start(async () => {
                     const res = await clearOverride(testId, r.id);
                     if (!res.ok) setError(res.message);
@@ -119,8 +123,8 @@ function OverridesBody({ testId, close }: { testId: string; close: () => void })
                       load();
                       router.refresh();
                     }
-                  })
-                }
+                  });
+                }}
               >
                 Clear
               </button>
@@ -240,7 +244,7 @@ function OverrideForm({
         <button type="button" className={buttonClass('ghost')} onClick={() => onDone(false)}>
           Back
         </button>
-        <button className={buttonClass('primary')} disabled={pending}>
+        <button className={buttonClass('primary')} disabled={pending} aria-busy={pending}>
           {pending ? 'Saving…' : 'Save exception'}
         </button>
       </div>

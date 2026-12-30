@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
+import { useBusyAction } from '@/lib/ui/use-busy-action';
 import { Alert } from '@/components/ui/alert';
 import {
   buttonClass,
@@ -36,11 +37,11 @@ export function PublishedTest({ detail, batches }: Props) {
   const chip = PHASE_CHIP[t.phase];
   const editable = t.can_edit && t.status === 'published';
   const [message, setMessage] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
-  const [pending, start] = useTransition();
+  const { pending, run: runAction, isBusy } = useBusyAction<'duplicate' | 'archive' | 'save' | 'add'>();
 
-  const run = (fn: () => Promise<{ ok: boolean; message?: string }>, ok: string) => {
+  const run = (key: 'archive' | 'save' | 'add', fn: () => Promise<{ ok: boolean; message?: string }>, ok: string) => {
     setMessage(null);
-    start(async () => {
+    runAction(key, async () => {
       const res = await fn();
       if (!res.ok) setMessage({ tone: 'err', text: res.message ?? '' });
       else {
@@ -69,8 +70,9 @@ export function PublishedTest({ detail, batches }: Props) {
           type="button"
           className={buttonClass()}
           disabled={pending}
+          aria-busy={isBusy('duplicate')}
           onClick={() =>
-            start(async () => {
+            runAction('duplicate', async () => {
               const res = await duplicateTest(t.id);
               if (res.ok) router.push(`/t/tests/${res.testId}?step=details`);
               else setMessage({ tone: 'err', text: res.message });
@@ -84,8 +86,10 @@ export function PublishedTest({ detail, batches }: Props) {
             type="button"
             className={buttonClass('ghost')}
             disabled={pending}
+            aria-busy={isBusy('archive')}
             onClick={() =>
               run(
+                'archive',
                 () => setTestArchived(t.id, t.status !== 'archived'),
                 t.status === 'archived' ? 'Restored.' : 'Archived.',
               )
@@ -118,14 +122,16 @@ export function PublishedTest({ detail, batches }: Props) {
             <ChangesPanel
               detail={detail}
               pending={pending}
-              onSave={(patch) => run(() => updatePublished(t.id, patch), 'Saved.')}
+              busy={isBusy('save')}
+              onSave={(patch) => run('save', () => updatePublished(t.id, patch), 'Saved.')}
             />
             <AddPeoplePanel
               detail={detail}
               batches={batches}
               pending={pending}
+              busy={isBusy('add')}
               onAdd={(b, p) =>
-                run(() => updatePublished(t.id, { add_batch_ids: b, add_person_ids: p }), 'Added.')
+                run('add', () => updatePublished(t.id, { add_batch_ids: b, add_person_ids: p }), 'Added.')
               }
             />
             <section className={`${panelClass} flex flex-col gap-2 p-5`} aria-labelledby="exceptions-h">
@@ -189,10 +195,12 @@ function Paper({ detail }: { detail: TestDetail }) {
 function ChangesPanel({
   detail,
   pending,
+  busy,
   onSave,
 }: {
   detail: TestDetail;
   pending: boolean;
+  busy: boolean;
   onSave: (patch: Record<string, unknown>) => void;
 }) {
   const t = detail.test;
@@ -305,9 +313,10 @@ function ChangesPanel({
         type="button"
         className={buttonClass('primary', 'md', 'self-end')}
         disabled={pending}
+        aria-busy={busy}
         onClick={save}
       >
-        Save changes
+        {busy ? 'Saving…' : 'Save changes'}
       </button>
     </section>
   );
@@ -317,11 +326,13 @@ function AddPeoplePanel({
   detail,
   batches,
   pending,
+  busy,
   onAdd,
 }: {
   detail: TestDetail;
   batches: { id: string; name: string }[];
   pending: boolean;
+  busy: boolean;
   onAdd: (batchIds: string[], personIds: string[]) => void;
 }) {
   const assignedBatches = new Set(detail.assignments.batches.map((b) => b.id));
@@ -359,6 +370,7 @@ function AddPeoplePanel({
         type="button"
         className={buttonClass('primary', 'md', 'self-end')}
         disabled={pending || (batchIds.length === 0 && fresh.length === 0)}
+        aria-busy={busy}
         onClick={() => {
           onAdd(
             batchIds,
@@ -368,7 +380,7 @@ function AddPeoplePanel({
           setPeople([]);
         }}
       >
-        Add to test
+        {busy ? 'Adding…' : 'Add to test'}
       </button>
     </section>
   );

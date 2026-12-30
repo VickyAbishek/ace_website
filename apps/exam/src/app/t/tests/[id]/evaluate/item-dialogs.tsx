@@ -137,8 +137,8 @@ function KeyForm({ testId, item, close }: { testId: string; item: EvaluationItem
         <button type="button" className={buttonClass()} onClick={close}>
           Cancel
         </button>
-        <button type="submit" className={buttonClass('primary')} disabled={pending}>
-          Save key
+        <button type="submit" className={buttonClass('primary')} disabled={pending} aria-busy={pending}>
+          {pending ? 'Saving…' : 'Save key'}
         </button>
       </div>
     </form>
@@ -199,8 +199,8 @@ function StatusForm({ testId, item, close }: { testId: string; item: EvaluationI
         <button type="button" className={buttonClass()} onClick={close}>
           Cancel
         </button>
-        <button type="submit" className={buttonClass('primary')} disabled={pending || status === item.status}>
-          Save
+        <button type="submit" className={buttonClass('primary')} disabled={pending || status === item.status} aria-busy={pending}>
+          {pending ? 'Saving…' : 'Save'}
         </button>
       </div>
     </form>

@@ -53,6 +53,7 @@ export function StartForm({ testId, label }: { testId: string; label: string }) 
         type="button"
         className={`${buttonClass('primary', 'lg')} self-start`}
         disabled={!read || busy}
+        aria-busy={busy}
         onClick={start}
       >
         {busy ? 'Starting…' : label}

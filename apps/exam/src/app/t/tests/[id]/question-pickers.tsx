@@ -175,7 +175,7 @@ export function SmartPick({ testId, taxonomy, sectionTitle, exclude, onAdd }: Pi
         </Alert>
       ) : null}
       <div className="flex justify-end">
-        <button type="button" className={buttonClass('primary')} disabled={pending} onClick={pick}>
+        <button type="button" className={buttonClass('primary')} disabled={pending} aria-busy={pending} onClick={pick}>
           {pending ? 'Picking…' : `Add ${count || 'N'} to ${sectionTitle || 'this section'}`}
         </button>
       </div>
@@ -264,7 +264,7 @@ export function BankPicker({ taxonomy, sectionTitle, inTest, onAdd }: BankProps)
             ))}
           </select>
         </div>
-        <button className={buttonClass('default', 'md', 'self-end')} disabled={pending}>
+        <button className={buttonClass('default', 'md', 'self-end')} disabled={pending} aria-busy={pending}>
           {pending ? 'Searching…' : 'Search'}
         </button>
       </form>

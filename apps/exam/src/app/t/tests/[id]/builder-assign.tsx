@@ -102,7 +102,7 @@ export function StudentPicker({
           <span className={labelClass}>Find by name, email or roll number</span>
           <input className={inputClass} value={q} minLength={2} onChange={(e) => setQ(e.target.value)} />
         </label>
-        <button className={buttonClass()} disabled={pending || q.trim().length < 2}>
+        <button className={buttonClass()} disabled={pending || q.trim().length < 2} aria-busy={pending}>
           {pending ? 'Finding…' : 'Find'}
         </button>
       </form>

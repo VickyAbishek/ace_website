@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Form from 'next/form';
 import Link from 'next/link';
 import { Alert } from '@/components/ui/alert';
 import {
@@ -75,7 +76,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
         <h2 id="lookup-h" className="text-base font-semibold">
           Find a student
         </h2>
-        <form method="get" className="flex flex-wrap gap-2" role="search" aria-label="Find a student">
+        <Form action="/t/results" data-navigates className="flex flex-wrap gap-2" role="search" aria-label="Find a student">
           <label className="min-w-[220px] flex-1">
             <span className="sr-only">Name, roll number or email</span>
             <input
@@ -87,7 +88,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
             />
           </label>
           <button className={buttonClass()}>Find</button>
-        </form>
+        </Form>
         {students ? (
           !students.data ? (
             <Alert tone="err">{messageForCode(students.error)}</Alert>
@@ -123,7 +124,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
         ))}
       </nav>
 
-      <form method="get" className="flex flex-wrap items-end gap-2" aria-label="Filter results">
+      <Form action="/t/results" data-navigates className="flex flex-wrap items-end gap-2" aria-label="Filter results">
         {phase ? <input type="hidden" name="phase" value={phase} /> : null}
         <label className="min-w-[220px] flex-1">
           <span className="sr-only">Search by title</span>
@@ -152,7 +153,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
           </select>
         </label>
         <button className={buttonClass()}>Filter</button>
-      </form>
+      </Form>
 
       {!result.data ? (
         <Alert tone="err">{messageForCode(result.error)}</Alert>

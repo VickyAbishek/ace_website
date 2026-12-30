@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { freshTest, rpc, writeAttempt } from './support/api';
 import { expectNoSeriousA11yIssues } from './support/axe';
+import { expectNotFound } from './support/not-found';
 import { pageAs, storageStateFor } from './support/users';
 
 /** Phase 5: evaluation, release and results (TEST-PLAN EVL-16, EVL-19, REL-07, SEC-15, UI-01). */
@@ -152,8 +153,9 @@ test.describe('student', () => {
     await expect(review.getByText('Your answer').first()).toBeVisible();
     await expectNoSeriousA11yIssues(page);
 
-    const other = await page.goto(`/s/results/${s2Attempt(T_RELEASED)}`);
-    expect(other?.status()).toBe(404);
+    await page.goto(`/s/results/${s2Attempt(T_RELEASED)}`);
+    await expectNotFound(page);
+    await expect(page.getByRole('region', { name: 'Your score' })).toHaveCount(0);
   });
 
   test('SEC-15: keys and explanations reach the browser only for the released test', async ({ page }) => {

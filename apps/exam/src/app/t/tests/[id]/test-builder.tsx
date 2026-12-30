@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
+import { useBusyAction } from '@/lib/ui/use-busy-action';
 import { Alert } from '@/components/ui/alert';
 import { buttonClass, chipClass } from '@/components/ui/styles';
 import type { Taxonomy } from '@/lib/questions/queries';
@@ -62,7 +63,7 @@ export function TestBuilder({ detail, step, presets, taxonomy, batches }: Props)
   const [people, setPeople] = useState<PersonPick[]>(detail.assignments.people);
   const [dirty, setDirty] = useState<Dirty>(CLEAN);
   const [message, setMessage] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
-  const [pending, start] = useTransition();
+  const { pending, run, isBusy } = useBusyAction<'save' | 'next' | 'step'>();
 
   const marking = markingOf(rules);
   const sum = totals(sections, marking);
@@ -104,9 +105,9 @@ export function TestBuilder({ detail, step, presets, taxonomy, batches }: Props)
     return true;
   }
 
-  function go(next: BuilderStep) {
+  function go(next: BuilderStep, key: 'next' | 'step' = 'step') {
     setMessage(null);
-    start(async () => {
+    run(key, async () => {
       if (!(await save())) return;
       router.replace(`/t/tests/${t.id}?step=${next}`, { scroll: false });
       router.refresh();
@@ -115,7 +116,7 @@ export function TestBuilder({ detail, step, presets, taxonomy, batches }: Props)
 
   function saveNow() {
     setMessage(null);
-    start(async () => {
+    run('save', async () => {
       if (await save()) {
         setMessage({ tone: 'ok', text: 'Saved.' });
         router.refresh();
@@ -153,16 +154,18 @@ export function TestBuilder({ detail, step, presets, taxonomy, batches }: Props)
               className={buttonClass('default')}
               onClick={saveNow}
               disabled={pending || !anyDirty}
+              aria-busy={isBusy('save')}
             >
-              {pending ? 'Saving…' : anyDirty ? 'Save' : 'Saved'}
+              {isBusy('save') ? 'Saving…' : anyDirty ? 'Save' : 'Saved'}
             </button>
           ) : null}
           {nextStep ? (
             <button
               type="button"
               className={buttonClass('ink')}
-              onClick={() => go(nextStep.id)}
+              onClick={() => go(nextStep.id, 'next')}
               disabled={pending}
+              aria-busy={isBusy('next')}
             >
               Next: {nextStep.label.toLowerCase()}
             </button>

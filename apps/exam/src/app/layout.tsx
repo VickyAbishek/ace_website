@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
+import { NavigationProgress } from '@/components/shell/navigation-progress';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -15,7 +17,13 @@ export const dynamic = 'force-dynamic';
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {/* useSearchParams needs a Suspense boundary; the bar itself never suspends anything else. */}
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
+        {children}
+      </body>
     </html>
   );
 }

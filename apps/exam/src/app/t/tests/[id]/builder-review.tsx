@@ -117,6 +117,7 @@ export function ReviewStep({ detail, dirty, pending, onGo, onSave }: Props) {
                     type="button"
                     className={buttonClass('primary')}
                     disabled={busy}
+                    aria-busy={busy}
                     onClick={() => publish(close)}
                   >
                     {busy ? 'Publishing…' : 'Publish test'}
@@ -137,8 +138,8 @@ export function ReviewStep({ detail, dirty, pending, onGo, onSave }: Props) {
                   <button type="button" className={buttonClass('ghost')} onClick={close}>
                     Keep it
                   </button>
-                  <button type="button" className={buttonClass('danger')} disabled={busy} onClick={remove}>
-                    Delete draft
+                  <button type="button" className={buttonClass('danger')} disabled={busy} aria-busy={busy} onClick={remove}>
+                    {busy ? 'Deleting…' : 'Delete draft'}
                   </button>
                 </div>
               </>

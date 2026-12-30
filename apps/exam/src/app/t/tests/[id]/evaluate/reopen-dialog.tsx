@@ -75,8 +75,8 @@ function ReopenForm({ testId, attemptId, close }: { testId: string; attemptId: s
         <button type="button" className={buttonClass()} onClick={close}>
           Cancel
         </button>
-        <button type="submit" className={buttonClass('primary')} disabled={pending}>
-          Reopen
+        <button type="submit" className={buttonClass('primary')} disabled={pending} aria-busy={pending}>
+          {pending ? 'Reopening…' : 'Reopen'}
         </button>
       </div>
     </form>
