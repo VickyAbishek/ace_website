@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Form from 'next/form';
 import Link from 'next/link';
 import { Alert } from '@/components/ui/alert';
 import {
@@ -14,7 +15,7 @@ import {
 import { requireArea } from '@/lib/auth/session';
 import { messageForCode } from '@/lib/errors';
 import { formatDate } from '@/lib/format';
-import { DIFFICULTY_LABEL, QUESTION_TYPES, TYPE_LABEL } from '@/lib/questions/payload';
+import { DIFFICULTY_LABEL, QUESTION_TYPES, TYPE_LABEL, TYPE_SHORT } from '@/lib/questions/payload';
 import { loadTaxonomy, searchBank, type BankFilters, type BankRow } from '@/lib/questions/queries';
 
 export const metadata: Metadata = { title: 'Question bank' };
@@ -75,7 +76,7 @@ export default async function QuestionBankPage({ searchParams }: { searchParams:
         </Link>
       </div>
 
-      <form method="get" className="flex flex-wrap items-end gap-2" aria-label="Filter questions">
+      <Form action="/t/questions" data-navigates className="flex flex-wrap items-end gap-2" aria-label="Filter questions">
         {archived ? <input type="hidden" name="view" value="archived" /> : null}
         <div className="min-w-[240px] flex-1">
           <label htmlFor="q" className="sr-only">
@@ -132,7 +133,7 @@ export default async function QuestionBankPage({ searchParams }: { searchParams:
             Clear
           </Link>
         ) : null}
-      </form>
+      </Form>
 
       <nav aria-label="Bank views" className="flex gap-1 text-sm">
         <Link href="/t/questions" aria-current={archived ? undefined : 'page'} className={viewTab}>
@@ -259,11 +260,7 @@ function BankTable({ rows }: { rows: BankRow[] }) {
                 </div>
               </td>
               <td>
-                {tone ? (
-                  <span className={chipClass(tone)}>{TYPE_LABEL[r.type].split(' ')[0]}</span>
-                ) : (
-                  'Single'
-                )}
+                {tone ? <span className={chipClass(tone)}>{TYPE_SHORT[r.type]}</span> : TYPE_SHORT[r.type]}
               </td>
               <td>
                 {r.subject}

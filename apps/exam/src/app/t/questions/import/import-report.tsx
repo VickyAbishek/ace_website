@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { chipClass, tableClass } from '@/components/ui/styles';
 import { describeQuestionError } from '@/lib/questions/errors';
 import type { ImportRow } from '@/lib/questions/import-file';
+import { TYPE_SHORT } from '@/lib/questions/payload';
 
 export interface ImportReportRow {
   row: number;
@@ -26,7 +27,7 @@ export function isImportReport(v: unknown): v is ImportReport {
   return typeof v === 'object' && v !== null && 'summary' in v && Array.isArray((v as ImportReport).rows);
 }
 
-const TYPE_SHORT: Record<string, string> = { single: 'Single', multiple: 'Multiple', numeric: 'Numeric' };
+const TYPE_NAMES: Record<string, string> = TYPE_SHORT;
 
 function Key({ row }: { row: ImportRow }) {
   if (row.type.toLowerCase().startsWith('num') || row.type.toLowerCase() === 'nat') {
@@ -91,7 +92,7 @@ export function ReportTable({ rows, lineNumbers, report, onlyProblems }: ReportT
                   <span className="text-ink-3">(empty)</span>
                 )}
               </td>
-              <td>{TYPE_SHORT[row.type.toLowerCase()] ?? row.type}</td>
+              <td>{TYPE_NAMES[row.type.toLowerCase()] ?? row.type}</td>
               <td>
                 <Key row={row} />
               </td>

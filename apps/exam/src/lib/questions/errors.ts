@@ -7,7 +7,7 @@ import { codeOf, messageForCode } from '@/lib/errors';
 const QUESTION_ERRORS: Record<string, (detail: string) => string> = {
   ROW_INVALID: () => 'This row could not be read.',
   INVALID_TYPE: (d) =>
-    d ? `"${d}" is not a question type. Use single, multiple or numeric.` : 'Choose a question type.',
+    d ? `"${d}" is not a question type. Leave the type column empty for one correct answer, or use multiple or numeric.` : 'Choose a question type.',
   STEM_REQUIRED: () => 'Question text is missing.',
   TEXT_TOO_LONG: () =>
     'Some text is too long. Keep questions and explanations under 10,000 characters and options under 2,000.',
@@ -36,7 +36,7 @@ const QUESTION_ERRORS: Record<string, (detail: string) => string> = {
     'The correct answer is missing. Put the option letter in "correct", for example B or A;C.',
   CORRECT_INVALID: (d) => `"${d}" is not an option letter. Use A to F, and separate several with ";".`,
   CORRECT_EMPTY_OPTION: (d) => `The answer ${d} points at an empty option.`,
-  KEY_SINGLE_NEEDS_ONE: () => 'A single-correct question needs exactly one answer.',
+  KEY_SINGLE_NEEDS_ONE: () => 'This question has one correct answer: put a single letter in "correct", for example B.',
   KEY_MULTIPLE_NEEDS_ONE: () => 'Mark at least one correct answer.',
   KEY_NUMERIC_RANGE: () => 'Enter the correct number, or a range where the lowest is not above the highest.',
   NUMERIC_HAS_OPTIONS: () =>

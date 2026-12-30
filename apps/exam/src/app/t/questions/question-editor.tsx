@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useBusyAction } from '@/lib/ui/use-busy-action';
+import { useEffect, useRef, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { buttonClass, panelClass } from '@/components/ui/styles';
 import {
@@ -44,7 +45,9 @@ export function QuestionEditor(props: EditorProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<Notice>(null);
   const [dirty, setDirty] = useState(false);
-  const [pending, startTransition] = useTransition();
+  const { pending, run, isBusy } = useBusyAction<'save' | 'duplicate' | 'archive'>();
+  // Nearly every question has one correct answer, so the type switch stays folded away unless it is in use.
+  const [showTypes, setShowTypes] = useState(props.initial.type !== 'single');
   const fileInput = useRef<HTMLInputElement>(null);
   const imageResolver = useRef<((md: string | null) => void) | null>(null);
   const readOnly = !canEdit || archived;
@@ -100,7 +103,7 @@ export function QuestionEditor(props: EditorProps) {
 
   function save() {
     setNotice(null);
-    startTransition(async () => {
+    run('save', async () => {
       const result = await saveQuestion(questionId, q);
       if (!result.ok) {
         setErrors(result.fields ?? {});
@@ -124,7 +127,7 @@ export function QuestionEditor(props: EditorProps) {
   }
 
   function duplicate() {
-    startTransition(async () => {
+    run('duplicate', async () => {
       const result = await duplicateQuestion(questionId!);
       if (!result.ok) setNotice({ tone: 'err', text: result.message });
       else router.push(`/t/questions/${result.questionId}?copied=1`);
@@ -132,7 +135,7 @@ export function QuestionEditor(props: EditorProps) {
   }
 
   function archive(next: boolean) {
-    startTransition(async () => {
+    run('archive', async () => {
       const result = await setQuestionArchived(questionId!, next);
       if (!result.ok) setNotice({ tone: 'err', text: result.message });
       else router.refresh();
@@ -160,12 +163,13 @@ export function QuestionEditor(props: EditorProps) {
             className={buttonClass('ghost')}
             onClick={() => archive(!archived)}
             disabled={pending}
+            aria-busy={isBusy('archive')}
           >
             {archived ? 'Restore' : 'Archive'}
           </button>
         ) : null}
         {questionId ? (
-          <button type="button" className={buttonClass()} onClick={duplicate} disabled={pending}>
+          <button type="button" className={buttonClass()} onClick={duplicate} disabled={pending} aria-busy={isBusy('duplicate')}>
             Duplicate
           </button>
         ) : null}
@@ -174,8 +178,8 @@ export function QuestionEditor(props: EditorProps) {
             <Link href="/t/questions" className={buttonClass()}>
               Cancel
             </Link>
-            <button type="button" className={buttonClass('primary')} onClick={save} disabled={pending}>
-              {pending ? 'Saving…' : saveLabel}
+            <button type="button" className={buttonClass('primary')} onClick={save} disabled={pending} aria-busy={isBusy('save')}>
+              {isBusy('save') ? 'Saving…' : saveLabel}
             </button>
           </>
         )}
@@ -205,25 +209,40 @@ export function QuestionEditor(props: EditorProps) {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <fieldset className={`${panelClass} flex flex-col gap-4 p-[18px]`} disabled={readOnly}>
           <legend className="sr-only">Question content</legend>
-          <div
-            role="radiogroup"
-            aria-label="Question type"
-            className="inline-flex flex-wrap gap-0.5 self-start rounded-[8px] bg-sunk p-0.5"
-          >
-            {QUESTION_TYPES.map((t) => (
-              <button
-                key={t}
-                type="button"
-                role="radio"
-                aria-checked={q.type === t}
-                onClick={() => changeType(t)}
-                disabled={readOnly || (inUse && t !== q.type)}
-                className="min-h-8 rounded-[6px] px-3 text-[13px] font-semibold text-ink-3 aria-checked:bg-surface aria-checked:text-ink aria-checked:shadow-sm disabled:opacity-50"
-              >
-                {TYPE_LABEL[t]}
-              </button>
-            ))}
-          </div>
+          {showTypes ? (
+            <div
+              role="radiogroup"
+              aria-label="Answer type"
+              className="inline-flex flex-wrap gap-0.5 self-start rounded-[8px] bg-sunk p-0.5"
+            >
+              {QUESTION_TYPES.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  role="radio"
+                  aria-checked={q.type === t}
+                  onClick={() => changeType(t)}
+                  disabled={readOnly || (inUse && t !== q.type)}
+                  className="min-h-8 rounded-[6px] px-3 text-[13px] font-semibold text-ink-3 aria-checked:bg-surface aria-checked:text-ink aria-checked:shadow-sm disabled:opacity-50"
+                >
+                  {TYPE_LABEL[t]}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-ink-3">
+              Students choose one answer.{' '}
+              {readOnly ? null : (
+                <button
+                  type="button"
+                  className="font-semibold text-brand-700 underline underline-offset-2"
+                  onClick={() => setShowTypes(true)}
+                >
+                  Other answer types
+                </button>
+              )}
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center gap-3">
             <LangSwitch

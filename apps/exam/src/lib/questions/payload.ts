@@ -9,10 +9,18 @@ import { z } from 'zod';
 export const QUESTION_TYPES = ['single', 'multiple', 'numeric'] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 
+/** Plain words for staff: almost every question is "one answer", so the others read as exceptions. */
 export const TYPE_LABEL: Record<QuestionType, string> = {
-  single: 'Single correct',
-  multiple: 'Multiple correct',
-  numeric: 'Numeric',
+  single: 'One correct answer',
+  multiple: 'More than one correct answer',
+  numeric: 'Number answer',
+};
+
+/** Short form for chips and table cells. */
+export const TYPE_SHORT: Record<QuestionType, string> = {
+  single: 'One answer',
+  multiple: 'Many answers',
+  numeric: 'Number',
 };
 
 export const DIFFICULTY_LABEL: Record<number, string> = {

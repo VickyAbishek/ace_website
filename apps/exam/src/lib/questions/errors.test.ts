@@ -6,7 +6,7 @@ describe('describeQuestionError', () => {
     ['NUMERIC_USE_DOT:11,5', 'Use a dot for decimals: "11.5".'],
     ['UNKNOWN_CATEGORY:Moon Exam;Sun', 'No exam category named "Moon Exam", "Sun".'],
     ['CORRECT_EMPTY_OPTION:E', 'The answer E points at an empty option.'],
-    ['KEY_SINGLE_NEEDS_ONE', 'A single-correct question needs exactly one answer.'],
+    ['KEY_SINGLE_NEEDS_ONE', 'This question has one correct answer: put a single letter in "correct", for example B.'],
     ['UNKNOWN_SUBJECT:(blank)', 'Choose a subject.'],
   ])('%s', (code, text) => {
     expect(describeQuestionError(code)).toBe(text);
